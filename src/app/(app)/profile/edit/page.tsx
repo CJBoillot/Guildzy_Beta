@@ -491,6 +491,48 @@ async function Forms({
             label="Discord handle"
             hidden={profile.hidden}
           />
+          <Field
+            label="Where you are (optional)"
+            hint="Country and state help players find others nearby. Your zip or postal code is never shown to anyone."
+          >
+            <div className="flex flex-wrap gap-3">
+              <input
+                type="text"
+                name="country"
+                maxLength={56}
+                placeholder="Country"
+                autoComplete="country-name"
+                defaultValue={profile.country ?? ""}
+                className={`${inputClass} flex-1 basis-40`}
+                aria-label="Country"
+              />
+              <input
+                type="text"
+                name="state"
+                maxLength={56}
+                placeholder="State or region"
+                autoComplete="address-level1"
+                defaultValue={profile.state ?? ""}
+                className={`${inputClass} flex-1 basis-40`}
+                aria-label="State or region"
+              />
+              <input
+                type="text"
+                name="postal_code"
+                maxLength={12}
+                placeholder="Zip or postal code"
+                autoComplete="postal-code"
+                defaultValue={profile.postalCode ?? ""}
+                className={`${inputClass} flex-1 basis-40`}
+                aria-label="Zip or postal code"
+              />
+            </div>
+          </Field>
+          <HideToggle
+            field="location"
+            label="country and state"
+            hidden={profile.hidden}
+          />
           <Field label="Alts">
             <HideToggle field="alts" label="alts" hidden={profile.hidden} />
           </Field>

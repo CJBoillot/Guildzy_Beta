@@ -93,6 +93,14 @@ export const players = pgTable(
     mentorTeach: boolean("mentor_teach"),
     mentorLearn: boolean("mentor_learn"),
 
+    // Where the player is. The postal code is never shown to other players.
+    country: text("country"),
+    state: text("state"),
+    postalCode: text("postal_code"),
+
+    /** Test profiles loaded from seeds/profiles.json; removable in one step. */
+    isSeed: boolean("is_seed").notNull().default(false),
+
     /** Keys of fields the player hides from other players. */
     hidden: text("hidden")
       .array()

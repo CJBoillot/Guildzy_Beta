@@ -1,0 +1,2700 @@
+[
+  {
+    "first_name": "Mara_seed",
+    "last_name": "Holloway_seed",
+    "display_name": "Mara_seed Holloway_seed",
+    "handle": "mara-seed-holloway-seed",
+    "email": "mara-seed-holloway-seed@seed.invalid",
+    "tier": 1,
+    "country": "United States",
+    "state": "California",
+    "zip_code": "95814",
+    "gender": null,
+    "age_bracket": null,
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": null,
+    "style_talkative": null,
+    "style_silly": null,
+    "hidden": [],
+    "game": {
+      "slug": "wow-forever",
+      "region": null,
+      "experience": null,
+      "looking_for": [],
+      "modes": []
+    },
+    "characters": []
+  },
+  {
+    "first_name": "Kenji_seed",
+    "last_name": "Aokimori_seed",
+    "display_name": "Kenji_seed Aokimori_seed",
+    "handle": "kenji-seed-aokimori-seed",
+    "email": "kenji-seed-aokimori-seed@seed.invalid",
+    "tier": 1,
+    "country": "United States",
+    "state": "Indiana",
+    "zip_code": "46204",
+    "gender": null,
+    "age_bracket": null,
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": null,
+    "style_talkative": null,
+    "style_silly": null,
+    "hidden": [],
+    "game": {
+      "slug": "wow-forever",
+      "region": null,
+      "experience": null,
+      "looking_for": [],
+      "modes": []
+    },
+    "characters": []
+  },
+  {
+    "first_name": "Amara_seed",
+    "last_name": "Nwafelo_seed",
+    "display_name": "Amara_seed Nwafelo_seed",
+    "handle": "amara-seed-nwafelo-seed",
+    "email": "amara-seed-nwafelo-seed@seed.invalid",
+    "tier": 1,
+    "country": "United States",
+    "state": "Tennessee",
+    "zip_code": "37201",
+    "gender": null,
+    "age_bracket": null,
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": null,
+    "style_talkative": null,
+    "style_silly": null,
+    "hidden": [],
+    "game": {
+      "slug": "wow-forever",
+      "region": null,
+      "experience": null,
+      "looking_for": [],
+      "modes": []
+    },
+    "characters": []
+  },
+  {
+    "first_name": "Diego_seed",
+    "last_name": "Valmora_seed",
+    "display_name": "Diego_seed Valmora_seed",
+    "handle": "diego-seed-valmora-seed",
+    "email": "diego-seed-valmora-seed@seed.invalid",
+    "tier": 1,
+    "country": "United States",
+    "state": "Ohio",
+    "zip_code": "43215",
+    "gender": null,
+    "age_bracket": null,
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": null,
+    "style_talkative": null,
+    "style_silly": null,
+    "hidden": [],
+    "game": {
+      "slug": "wow-forever",
+      "region": null,
+      "experience": null,
+      "looking_for": [],
+      "modes": []
+    },
+    "characters": []
+  },
+  {
+    "first_name": "Ines_seed",
+    "last_name": "Delariva_seed",
+    "display_name": "Ines_seed Delariva_seed",
+    "handle": "ines-seed-delariva-seed",
+    "email": "ines-seed-delariva-seed@seed.invalid",
+    "tier": 1,
+    "country": "United States",
+    "state": "Washington",
+    "zip_code": "98101",
+    "gender": null,
+    "age_bracket": null,
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": null,
+    "style_talkative": null,
+    "style_silly": null,
+    "hidden": [],
+    "game": {
+      "slug": "wow-forever",
+      "region": null,
+      "experience": null,
+      "looking_for": [],
+      "modes": []
+    },
+    "characters": []
+  },
+  {
+    "first_name": "Luka_seed",
+    "last_name": "Vukelic_seed",
+    "display_name": "Luka_seed Vukelic_seed",
+    "handle": "luka-seed-vukelic-seed",
+    "email": "luka-seed-vukelic-seed@seed.invalid",
+    "tier": 1,
+    "country": "Brazil",
+    "state": "São Paulo",
+    "zip_code": "01001-000",
+    "gender": null,
+    "age_bracket": null,
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": null,
+    "style_talkative": null,
+    "style_silly": null,
+    "hidden": [],
+    "game": {
+      "slug": "wow-forever",
+      "region": null,
+      "experience": null,
+      "looking_for": [],
+      "modes": []
+    },
+    "characters": []
+  },
+  {
+    "first_name": "Mei_seed",
+    "last_name": "Linqiao_seed",
+    "display_name": "Mei_seed Linqiao_seed",
+    "handle": "mei-seed-linqiao-seed",
+    "email": "mei-seed-linqiao-seed@seed.invalid",
+    "tier": 1,
+    "country": "United States",
+    "state": "Texas",
+    "zip_code": "75201",
+    "gender": null,
+    "age_bracket": null,
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": null,
+    "style_talkative": null,
+    "style_silly": null,
+    "hidden": [],
+    "game": {
+      "slug": "wow-forever",
+      "region": null,
+      "experience": null,
+      "looking_for": [],
+      "modes": []
+    },
+    "characters": []
+  },
+  {
+    "first_name": "Noor_seed",
+    "last_name": "Almarin_seed",
+    "display_name": "Noor_seed Almarin_seed",
+    "handle": "noor-seed-almarin-seed",
+    "email": "noor-seed-almarin-seed@seed.invalid",
+    "tier": 1,
+    "country": "United States",
+    "state": "North Carolina",
+    "zip_code": "27601",
+    "gender": null,
+    "age_bracket": null,
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": null,
+    "style_talkative": null,
+    "style_silly": null,
+    "hidden": [],
+    "game": {
+      "slug": "wow-forever",
+      "region": null,
+      "experience": null,
+      "looking_for": [],
+      "modes": []
+    },
+    "characters": []
+  },
+  {
+    "first_name": "Theo_seed",
+    "last_name": "Ashcombe_seed",
+    "display_name": "Theo_seed Ashcombe_seed",
+    "handle": "theo-seed-ashcombe-seed",
+    "email": "theo-seed-ashcombe-seed@seed.invalid",
+    "tier": 1,
+    "country": "United States",
+    "state": "New York",
+    "zip_code": "12207",
+    "gender": null,
+    "age_bracket": null,
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": null,
+    "style_talkative": null,
+    "style_silly": null,
+    "hidden": [],
+    "game": {
+      "slug": "wow-forever",
+      "region": null,
+      "experience": null,
+      "looking_for": [],
+      "modes": []
+    },
+    "characters": []
+  },
+  {
+    "first_name": "Priya_seed",
+    "last_name": "Ravindel_seed",
+    "display_name": "Priya_seed Ravindel_seed",
+    "handle": "priya-seed-ravindel-seed",
+    "email": "priya-seed-ravindel-seed@seed.invalid",
+    "tier": 1,
+    "country": "United States",
+    "state": "Minnesota",
+    "zip_code": "55401",
+    "gender": null,
+    "age_bracket": null,
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": null,
+    "style_talkative": null,
+    "style_silly": null,
+    "hidden": [],
+    "game": {
+      "slug": "wow-forever",
+      "region": null,
+      "experience": null,
+      "looking_for": [],
+      "modes": []
+    },
+    "characters": []
+  },
+  {
+    "first_name": "Elena_seed",
+    "last_name": "Moravec_seed",
+    "display_name": "Elena_seed Moravec_seed",
+    "handle": "elena-seed-moravec-seed",
+    "email": "elena-seed-moravec-seed@seed.invalid",
+    "tier": 2,
+    "country": "United Kingdom",
+    "state": "Scotland",
+    "zip_code": "EH1 1YZ",
+    "gender": "woman",
+    "age_bracket": "18-24",
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": 0,
+    "style_talkative": 0,
+    "style_silly": 0,
+    "hidden": [],
+    "game": {
+      "slug": "wow-forever",
+      "region": "eu",
+      "experience": "beginner",
+      "looking_for": [
+        "guild"
+      ],
+      "modes": []
+    },
+    "characters": [
+      {
+        "first_name": "Aelvar_seed",
+        "surname": "Ashveil_seed",
+        "is_main": true,
+        "class": "druid",
+        "role": [
+          "healer"
+        ],
+        "faction": "alliance",
+        "ruleset": "normal"
+      }
+    ]
+  },
+  {
+    "first_name": "Jonas_seed",
+    "last_name": "Falkner_seed",
+    "display_name": "Jonas_seed Falkner_seed",
+    "handle": "jonas-seed-falkner-seed",
+    "email": "jonas-seed-falkner-seed@seed.invalid",
+    "tier": 2,
+    "country": "United States",
+    "state": "New Mexico",
+    "zip_code": "87102",
+    "gender": "man",
+    "age_bracket": "45-54",
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": 35,
+    "style_talkative": 55,
+    "style_silly": 65,
+    "hidden": [
+      "gender",
+      "age_bracket"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "us",
+      "experience": "apprentice",
+      "looking_for": [
+        "raid_team"
+      ],
+      "modes": []
+    },
+    "characters": [
+      {
+        "first_name": "Brindle_seed",
+        "surname": "Nightfen_seed",
+        "is_main": true,
+        "class": "warrior",
+        "role": [
+          "tank"
+        ],
+        "faction": "horde",
+        "ruleset": "normal"
+      }
+    ]
+  },
+  {
+    "first_name": "Zuri_seed",
+    "last_name": "Adeyemi_seed",
+    "display_name": "Zuri_seed Adeyemi_seed",
+    "handle": "zuri-seed-adeyemi-seed",
+    "email": "zuri-seed-adeyemi-seed@seed.invalid",
+    "tier": 2,
+    "country": "United States",
+    "state": "Michigan",
+    "zip_code": "48226",
+    "gender": "nonbinary",
+    "age_bracket": "25-34",
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": 70,
+    "style_talkative": 5,
+    "style_silly": 25,
+    "hidden": [
+      "gender",
+      "age_bracket"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "us",
+      "experience": "journeyman",
+      "looking_for": [
+        "casual_group"
+      ],
+      "modes": []
+    },
+    "characters": [
+      {
+        "first_name": "Caelith_seed",
+        "surname": "Ravencrest_seed",
+        "is_main": true,
+        "class": "shaman",
+        "role": [
+          "healer"
+        ],
+        "faction": "alliance",
+        "ruleset": "pvp"
+      }
+    ]
+  },
+  {
+    "first_name": "Rafael_seed",
+    "last_name": "Monteluz_seed",
+    "display_name": "Rafael_seed Monteluz_seed",
+    "handle": "rafael-seed-monteluz-seed",
+    "email": "rafael-seed-monteluz-seed@seed.invalid",
+    "tier": 2,
+    "country": "United States",
+    "state": "New York",
+    "zip_code": "10001",
+    "gender": "undisclosed",
+    "age_bracket": "55+",
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": 0,
+    "style_talkative": 60,
+    "style_silly": 90,
+    "hidden": [
+      "gender",
+      "age_bracket"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "us",
+      "experience": "artisan",
+      "looking_for": [
+        "duo"
+      ],
+      "modes": []
+    },
+    "characters": [
+      {
+        "first_name": "Dorran_seed",
+        "surname": "Moonforge_seed",
+        "is_main": true,
+        "class": "druid",
+        "role": [
+          "damage"
+        ],
+        "faction": "horde",
+        "ruleset": "normal"
+      }
+    ]
+  },
+  {
+    "first_name": "Sora_seed",
+    "last_name": "Mizunagi_seed",
+    "display_name": "Sora_seed Mizunagi_seed",
+    "handle": "sora-seed-mizunagi-seed",
+    "email": "sora-seed-mizunagi-seed@seed.invalid",
+    "tier": 2,
+    "country": "Sweden",
+    "state": "Stockholm County",
+    "zip_code": "111 22",
+    "gender": "man",
+    "age_bracket": "35-44",
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": 35,
+    "style_talkative": 10,
+    "style_silly": 50,
+    "hidden": [
+      "gender",
+      "age_bracket",
+      "region"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "eu",
+      "experience": "master",
+      "looking_for": [
+        "guild",
+        "duo"
+      ],
+      "modes": []
+    },
+    "characters": [
+      {
+        "first_name": "Eryndra_seed",
+        "surname": "Ironbloom_seed",
+        "is_main": true,
+        "class": "rogue",
+        "role": [
+          "damage"
+        ],
+        "faction": "alliance",
+        "ruleset": "rp"
+      }
+    ]
+  },
+  {
+    "first_name": "Leila_seed",
+    "last_name": "Farzani_seed",
+    "display_name": "Leila_seed Farzani_seed",
+    "handle": "leila-seed-farzani-seed",
+    "email": "leila-seed-farzani-seed@seed.invalid",
+    "tier": 2,
+    "country": "Netherlands",
+    "state": "North Holland",
+    "zip_code": "1012 JS",
+    "gender": "woman",
+    "age_bracket": "18-24",
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": 70,
+    "style_talkative": 65,
+    "style_silly": 10,
+    "hidden": [
+      "gender",
+      "age_bracket"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "eu",
+      "experience": "beginner",
+      "looking_for": [
+        "guild"
+      ],
+      "modes": []
+    },
+    "characters": [
+      {
+        "first_name": "Faelok_seed",
+        "surname": "Sunshard_seed",
+        "is_main": true,
+        "class": "shaman",
+        "role": [
+          "damage"
+        ],
+        "faction": "horde",
+        "ruleset": "normal"
+      }
+    ]
+  },
+  {
+    "first_name": "Oscar_seed",
+    "last_name": "Lindholm_seed",
+    "display_name": "Oscar_seed Lindholm_seed",
+    "handle": "oscar-seed-lindholm-seed",
+    "email": "oscar-seed-lindholm-seed@seed.invalid",
+    "tier": 2,
+    "country": "United States",
+    "state": "Virginia",
+    "zip_code": "23219",
+    "gender": "man",
+    "age_bracket": "45-54",
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": 0,
+    "style_talkative": 15,
+    "style_silly": 75,
+    "hidden": [],
+    "game": {
+      "slug": "wow-forever",
+      "region": "us",
+      "experience": "apprentice",
+      "looking_for": [
+        "raid_team"
+      ],
+      "modes": []
+    },
+    "characters": [
+      {
+        "first_name": "Grivash_seed",
+        "surname": "Thornwatch_seed",
+        "is_main": true,
+        "class": "warlock",
+        "role": [
+          "damage"
+        ],
+        "faction": "alliance",
+        "ruleset": "rp-pvp"
+      }
+    ]
+  },
+  {
+    "first_name": "Nadia_seed",
+    "last_name": "Belovar_seed",
+    "display_name": "Nadia_seed Belovar_seed",
+    "handle": "nadia-seed-belovar-seed",
+    "email": "nadia-seed-belovar-seed@seed.invalid",
+    "tier": 2,
+    "country": "United States",
+    "state": "Florida",
+    "zip_code": "32801",
+    "gender": "woman",
+    "age_bracket": "25-34",
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": 35,
+    "style_talkative": 70,
+    "style_silly": 35,
+    "hidden": [
+      "gender",
+      "age_bracket"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "us",
+      "experience": "journeyman",
+      "looking_for": [
+        "casual_group"
+      ],
+      "modes": []
+    },
+    "characters": [
+      {
+        "first_name": "Helyra_seed",
+        "surname": "Mistwarden_seed",
+        "is_main": true,
+        "class": "warlock",
+        "role": [
+          "damage"
+        ],
+        "faction": "horde",
+        "ruleset": "normal"
+      }
+    ]
+  },
+  {
+    "first_name": "Avery_seed",
+    "last_name": "Thistlewood_seed",
+    "display_name": "Avery_seed Thistlewood_seed",
+    "handle": "avery-seed-thistlewood-seed",
+    "email": "avery-seed-thistlewood-seed@seed.invalid",
+    "tier": 2,
+    "country": "France",
+    "state": "Occitanie",
+    "zip_code": "31000",
+    "gender": "woman",
+    "age_bracket": "55+",
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": 70,
+    "style_talkative": 20,
+    "style_silly": 100,
+    "hidden": [
+      "gender",
+      "age_bracket"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "eu",
+      "experience": "artisan",
+      "looking_for": [
+        "duo"
+      ],
+      "modes": []
+    },
+    "characters": [
+      {
+        "first_name": "Ithran_seed",
+        "surname": "Deepgrove_seed",
+        "is_main": true,
+        "class": "mage",
+        "role": [
+          "damage"
+        ],
+        "faction": "alliance",
+        "ruleset": "pvp"
+      }
+    ]
+  },
+  {
+    "first_name": "Samir_seed",
+    "last_name": "Qadiri_seed",
+    "display_name": "Samir_seed Qadiri_seed",
+    "handle": "samir-seed-qadiri-seed",
+    "email": "samir-seed-qadiri-seed@seed.invalid",
+    "tier": 2,
+    "country": "United States",
+    "state": "Florida",
+    "zip_code": "33837",
+    "gender": "man",
+    "age_bracket": "35-44",
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": 0,
+    "style_talkative": 75,
+    "style_silly": 60,
+    "hidden": [
+      "gender",
+      "age_bracket",
+      "bio"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "us",
+      "experience": "master",
+      "looking_for": [
+        "guild",
+        "duo"
+      ],
+      "modes": []
+    },
+    "characters": [
+      {
+        "first_name": "Jorveth_seed",
+        "surname": "Emberfall_seed",
+        "is_main": true,
+        "class": "paladin",
+        "role": [
+          "damage"
+        ],
+        "faction": "horde",
+        "ruleset": "normal"
+      }
+    ]
+  },
+  {
+    "first_name": "Freya_seed",
+    "last_name": "Nordvik_seed",
+    "display_name": "Freya_seed Nordvik_seed",
+    "handle": "freya-seed-nordvik-seed",
+    "email": "freya-seed-nordvik-seed@seed.invalid",
+    "tier": 2,
+    "country": "Canada",
+    "state": "Ontario",
+    "zip_code": "M5V 2T6",
+    "gender": "nonbinary",
+    "age_bracket": "18-24",
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": 35,
+    "style_talkative": 25,
+    "style_silly": 20,
+    "hidden": [
+      "gender",
+      "age_bracket"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "us",
+      "experience": "beginner",
+      "looking_for": [
+        "guild"
+      ],
+      "modes": []
+    },
+    "characters": [
+      {
+        "first_name": "Kelvara_seed",
+        "surname": "Stormweave_seed",
+        "is_main": true,
+        "class": "warrior",
+        "role": [
+          "damage"
+        ],
+        "faction": "alliance",
+        "ruleset": "normal"
+      }
+    ]
+  },
+  {
+    "first_name": "Mateo_seed",
+    "last_name": "Rosales_seed",
+    "display_name": "Mateo_seed Rosales_seed",
+    "handle": "mateo-seed-rosales-seed",
+    "email": "mateo-seed-rosales-seed@seed.invalid",
+    "tier": 2,
+    "country": "United States",
+    "state": "Wisconsin",
+    "zip_code": "53703",
+    "gender": "undisclosed",
+    "age_bracket": "45-54",
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": 70,
+    "style_talkative": 80,
+    "style_silly": 85,
+    "hidden": [
+      "gender",
+      "age_bracket"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "us",
+      "experience": "apprentice",
+      "looking_for": [
+        "raid_team"
+      ],
+      "modes": []
+    },
+    "characters": [
+      {
+        "first_name": "Lurien_seed",
+        "surname": "Cloudspire_seed",
+        "is_main": true,
+        "class": "mage",
+        "role": [
+          "damage"
+        ],
+        "faction": "horde",
+        "ruleset": "normal"
+      }
+    ]
+  },
+  {
+    "first_name": "Anika_seed",
+    "last_name": "Deshmere_seed",
+    "display_name": "Anika_seed Deshmere_seed",
+    "handle": "anika-seed-deshmere-seed",
+    "email": "anika-seed-deshmere-seed@seed.invalid",
+    "tier": 2,
+    "country": "Germany",
+    "state": "Berlin",
+    "zip_code": "10115",
+    "gender": "man",
+    "age_bracket": "25-34",
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": 0,
+    "style_talkative": 30,
+    "style_silly": 45,
+    "hidden": [],
+    "game": {
+      "slug": "wow-forever",
+      "region": "eu",
+      "experience": "journeyman",
+      "looking_for": [
+        "casual_group"
+      ],
+      "modes": []
+    },
+    "characters": [
+      {
+        "first_name": "Morvash_seed",
+        "surname": "Frostbough_seed",
+        "is_main": true,
+        "class": "paladin",
+        "role": [
+          "healer"
+        ],
+        "faction": "alliance",
+        "ruleset": "pvp"
+      }
+    ]
+  },
+  {
+    "first_name": "Idris_seed",
+    "last_name": "Okafele_seed",
+    "display_name": "Idris_seed Okafele_seed",
+    "handle": "idris-seed-okafele-seed",
+    "email": "idris-seed-okafele-seed@seed.invalid",
+    "tier": 2,
+    "country": "New Zealand",
+    "state": "Auckland",
+    "zip_code": "1010",
+    "gender": "woman",
+    "age_bracket": "55+",
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": 35,
+    "style_talkative": 85,
+    "style_silly": 5,
+    "hidden": [
+      "gender",
+      "age_bracket"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "us",
+      "experience": "artisan",
+      "looking_for": [
+        "duo"
+      ],
+      "modes": []
+    },
+    "characters": [
+      {
+        "first_name": "Nyssara_seed",
+        "surname": "Duskhollow_seed",
+        "is_main": true,
+        "class": "mage",
+        "role": [
+          "damage"
+        ],
+        "faction": "horde",
+        "ruleset": "normal"
+      }
+    ]
+  },
+  {
+    "first_name": "Jun_seed",
+    "last_name": "Haewon_seed",
+    "display_name": "Jun_seed Haewon_seed",
+    "handle": "jun-seed-haewon-seed",
+    "email": "jun-seed-haewon-seed@seed.invalid",
+    "tier": 2,
+    "country": "Finland",
+    "state": "Uusimaa",
+    "zip_code": "00100",
+    "gender": "man",
+    "age_bracket": "35-44",
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": 70,
+    "style_talkative": 35,
+    "style_silly": 70,
+    "hidden": [
+      "gender",
+      "age_bracket"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "eu",
+      "experience": "master",
+      "looking_for": [
+        "guild",
+        "duo"
+      ],
+      "modes": []
+    },
+    "characters": [
+      {
+        "first_name": "Orveth_seed",
+        "surname": "Flintvale_seed",
+        "is_main": true,
+        "class": "paladin",
+        "role": [
+          "healer"
+        ],
+        "faction": "alliance",
+        "ruleset": "rp"
+      }
+    ]
+  },
+  {
+    "first_name": "Clara_seed",
+    "last_name": "Bellafonte_seed",
+    "display_name": "Clara_seed Bellafonte_seed",
+    "handle": "clara-seed-bellafonte-seed",
+    "email": "clara-seed-bellafonte-seed@seed.invalid",
+    "tier": 2,
+    "country": "United Kingdom",
+    "state": "England",
+    "zip_code": "SW1A 1AA",
+    "gender": "woman",
+    "age_bracket": "18-24",
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": 0,
+    "style_talkative": 90,
+    "style_silly": 30,
+    "hidden": [
+      "gender",
+      "age_bracket",
+      "alts"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "eu",
+      "experience": "beginner",
+      "looking_for": [
+        "guild"
+      ],
+      "modes": []
+    },
+    "characters": [
+      {
+        "first_name": "Phaelor_seed",
+        "surname": "Stonewhisper_seed",
+        "is_main": true,
+        "class": "warrior",
+        "role": [
+          "tank"
+        ],
+        "faction": "horde",
+        "ruleset": "normal"
+      }
+    ]
+  },
+  {
+    "first_name": "Rowan_seed",
+    "last_name": "Fenwick_seed",
+    "display_name": "Rowan_seed Fenwick_seed",
+    "handle": "rowan-seed-fenwick-seed",
+    "email": "rowan-seed-fenwick-seed@seed.invalid",
+    "tier": 2,
+    "country": "United States",
+    "state": "Colorado",
+    "zip_code": "80521",
+    "gender": "woman",
+    "age_bracket": "45-54",
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": 35,
+    "style_talkative": 40,
+    "style_silly": 95,
+    "hidden": [
+      "gender",
+      "age_bracket"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "us",
+      "experience": "apprentice",
+      "looking_for": [
+        "raid_team"
+      ],
+      "modes": []
+    },
+    "characters": [
+      {
+        "first_name": "Quenra_seed",
+        "surname": "Oakmantle_seed",
+        "is_main": true,
+        "class": "shaman",
+        "role": [
+          "healer"
+        ],
+        "faction": "alliance",
+        "ruleset": "rp-pvp"
+      }
+    ]
+  },
+  {
+    "first_name": "Yara_seed",
+    "last_name": "Haddarin_seed",
+    "display_name": "Yara_seed Haddarin_seed",
+    "handle": "yara-seed-haddarin-seed",
+    "email": "yara-seed-haddarin-seed@seed.invalid",
+    "tier": 2,
+    "country": "United States",
+    "state": "Utah",
+    "zip_code": "84101",
+    "gender": "man",
+    "age_bracket": "25-34",
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": 70,
+    "style_talkative": 95,
+    "style_silly": 55,
+    "hidden": [
+      "gender",
+      "age_bracket"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "us",
+      "experience": "journeyman",
+      "looking_for": [
+        "casual_group"
+      ],
+      "modes": []
+    },
+    "characters": [
+      {
+        "first_name": "Rhovan_seed",
+        "surname": "Starfen_seed",
+        "is_main": true,
+        "class": "rogue",
+        "role": [
+          "damage"
+        ],
+        "faction": "horde",
+        "ruleset": "normal"
+      }
+    ]
+  },
+  {
+    "first_name": "Emil_seed",
+    "last_name": "Stranvik_seed",
+    "display_name": "Emil_seed Stranvik_seed",
+    "handle": "emil-seed-stranvik-seed",
+    "email": "emil-seed-stranvik-seed@seed.invalid",
+    "tier": 2,
+    "country": "United States",
+    "state": "Maryland",
+    "zip_code": "21201",
+    "gender": "nonbinary",
+    "age_bracket": "55+",
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": 0,
+    "style_talkative": 45,
+    "style_silly": 15,
+    "hidden": [],
+    "game": {
+      "slug": "wow-forever",
+      "region": "us",
+      "experience": "artisan",
+      "looking_for": [
+        "duo"
+      ],
+      "modes": []
+    },
+    "characters": [
+      {
+        "first_name": "Sylvara_seed",
+        "surname": "Dawnroot_seed",
+        "is_main": true,
+        "class": "warrior",
+        "role": [
+          "damage"
+        ],
+        "faction": "alliance",
+        "ruleset": "pvp"
+      }
+    ]
+  },
+  {
+    "first_name": "Lucia_seed",
+    "last_name": "Maravento_seed",
+    "display_name": "Lucia_seed Maravento_seed",
+    "handle": "lucia-seed-maravento-seed",
+    "email": "lucia-seed-maravento-seed@seed.invalid",
+    "tier": 2,
+    "country": "Ireland",
+    "state": "County Dublin",
+    "zip_code": "D02 X285",
+    "gender": "undisclosed",
+    "age_bracket": "35-44",
+    "pronouns": null,
+    "bio": null,
+    "voice": null,
+    "discord": null,
+    "enjoys": [],
+    "group_sizes": [],
+    "mentor_teach": null,
+    "mentor_learn": null,
+    "style_competitive": 35,
+    "style_talkative": 100,
+    "style_silly": 80,
+    "hidden": [
+      "gender",
+      "age_bracket"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "eu",
+      "experience": "master",
+      "looking_for": [
+        "guild",
+        "duo"
+      ],
+      "modes": []
+    },
+    "characters": [
+      {
+        "first_name": "Thandor_seed",
+        "surname": "Silverwake_seed",
+        "is_main": true,
+        "class": "druid",
+        "role": [
+          "healer"
+        ],
+        "faction": "horde",
+        "ruleset": "normal"
+      }
+    ]
+  },
+  {
+    "first_name": "Arjun_seed",
+    "last_name": "Velan_seed",
+    "display_name": "Arjun_seed Velan_seed",
+    "handle": "arjun-seed-velan-seed",
+    "email": "arjun-seed-velan-seed@seed.invalid",
+    "tier": 3,
+    "country": "Australia",
+    "state": "Victoria",
+    "zip_code": "3000",
+    "gender": "man",
+    "age_bracket": "18-24",
+    "pronouns": "he/him",
+    "bio": "I am learning the ropes and would love a patient dungeon buddy. I read tooltips instead of rushing.",
+    "voice": "sometimes",
+    "discord": "arjun_seed_velan_seed_chat_seed",
+    "enjoys": [
+      "group_pve",
+      "story"
+    ],
+    "group_sizes": [
+      "duo",
+      "small"
+    ],
+    "mentor_teach": false,
+    "mentor_learn": true,
+    "style_competitive": 60,
+    "style_talkative": 50,
+    "style_silly": 40,
+    "hidden": [
+      "gender",
+      "age_bracket"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "us",
+      "experience": "beginner",
+      "looking_for": [
+        "duo",
+        "guild"
+      ],
+      "modes": [
+        "questing",
+        "dungeons"
+      ]
+    },
+    "characters": [
+      {
+        "first_name": "Ulyss_seed",
+        "surname": "Ashveil_seed",
+        "is_main": true,
+        "class": "priest",
+        "role": [
+          "healer"
+        ],
+        "faction": "alliance",
+        "ruleset": "normal"
+      },
+      {
+        "first_name": "Veyran_seed",
+        "surname": "Nightfen_seed",
+        "is_main": false,
+        "class": "shaman",
+        "role": [
+          "damage"
+        ],
+        "faction": "alliance",
+        "ruleset": "pvp"
+      }
+    ]
+  },
+  {
+    "first_name": "Imani_seed",
+    "last_name": "Kesaro_seed",
+    "display_name": "Imani_seed Kesaro_seed",
+    "handle": "imani-seed-kesaro-seed",
+    "email": "imani-seed-kesaro-seed@seed.invalid",
+    "tier": 3,
+    "country": "Spain",
+    "state": "Community of Madrid",
+    "zip_code": "28001",
+    "gender": "woman",
+    "age_bracket": "45-54",
+    "pronouns": "she/her",
+    "bio": "Give me a tight arena team and a reason to improve. I like reviewing mistakes after a loss.",
+    "voice": "always",
+    "discord": "imani_seed_kesaro_seed_chat_seed",
+    "enjoys": [
+      "pvp",
+      "competitive"
+    ],
+    "group_sizes": [
+      "duo",
+      "small"
+    ],
+    "mentor_teach": true,
+    "mentor_learn": false,
+    "style_competitive": 15,
+    "style_talkative": 0,
+    "style_silly": 0,
+    "hidden": [
+      "gender",
+      "age_bracket"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "eu",
+      "experience": "master",
+      "looking_for": [
+        "casual_group",
+        "duo"
+      ],
+      "modes": [
+        "pvp"
+      ]
+    },
+    "characters": [
+      {
+        "first_name": "Wyrnath_seed",
+        "surname": "Ravencrest_seed",
+        "is_main": true,
+        "class": "priest",
+        "role": [
+          "healer"
+        ],
+        "faction": "horde",
+        "ruleset": "pvp"
+      }
+    ]
+  },
+  {
+    "first_name": "Niko_seed",
+    "last_name": "Saarinen_seed",
+    "display_name": "Niko_seed Saarinen_seed",
+    "handle": "niko-seed-saarinen-seed",
+    "email": "niko-seed-saarinen-seed@seed.invalid",
+    "tier": 3,
+    "country": "Germany",
+    "state": "Bavaria",
+    "zip_code": "80331",
+    "gender": "man",
+    "age_bracket": "25-34",
+    "pronouns": "he/him",
+    "bio": "I collect recipes and wander off whenever I see a new herb. Happy to trade materials with friends.",
+    "voice": "never",
+    "discord": "niko_seed_saarinen_seed_chat_seed",
+    "enjoys": [
+      "crafting",
+      "exploring"
+    ],
+    "group_sizes": [
+      "solo",
+      "duo"
+    ],
+    "mentor_teach": true,
+    "mentor_learn": false,
+    "style_competitive": 85,
+    "style_talkative": 25,
+    "style_silly": 65,
+    "hidden": [
+      "gender",
+      "age_bracket"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "eu",
+      "experience": "artisan",
+      "looking_for": [
+        "duo"
+      ],
+      "modes": [
+        "professions",
+        "questing"
+      ]
+    },
+    "characters": [
+      {
+        "first_name": "Xelora_seed",
+        "surname": "Moonforge_seed",
+        "is_main": true,
+        "class": "rogue",
+        "role": [
+          "damage"
+        ],
+        "faction": "alliance",
+        "ruleset": "normal"
+      },
+      {
+        "first_name": "Ysand_seed",
+        "surname": "Ironbloom_seed",
+        "is_main": false,
+        "class": "warrior",
+        "role": [
+          "damage"
+        ],
+        "faction": "horde",
+        "ruleset": "rp-pvp"
+      },
+      {
+        "first_name": "Zorvak_seed",
+        "surname": "Sunshard_seed",
+        "is_main": false,
+        "class": "priest",
+        "role": [
+          "damage"
+        ],
+        "faction": "alliance",
+        "ruleset": "pvp"
+      }
+    ]
+  },
+  {
+    "first_name": "Esme_seed",
+    "last_name": "Valcourt_seed",
+    "display_name": "Esme_seed Valcourt_seed",
+    "handle": "esme-seed-valcourt-seed",
+    "email": "esme-seed-valcourt-seed@seed.invalid",
+    "tier": 3,
+    "country": "Canada",
+    "state": "British Columbia",
+    "zip_code": "V6B 1A1",
+    "gender": "woman",
+    "age_bracket": "55+",
+    "pronouns": "she/her",
+    "bio": "I write little stories for my character and enjoy tavern nights. Slow quests are my favorite.",
+    "voice": "sometimes",
+    "discord": "esme_seed_valcourt_seed_chat_seed",
+    "enjoys": [
+      "roleplay",
+      "story"
+    ],
+    "group_sizes": [
+      "small",
+      "large"
+    ],
+    "mentor_teach": false,
+    "mentor_learn": false,
+    "style_competitive": 100,
+    "style_talkative": 5,
+    "style_silly": 25,
+    "hidden": [
+      "gender",
+      "age_bracket",
+      "region"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "us",
+      "experience": "journeyman",
+      "looking_for": [
+        "guild"
+      ],
+      "modes": [
+        "roleplay",
+        "questing"
+      ]
+    },
+    "characters": [
+      {
+        "first_name": "Arvessa_seed",
+        "surname": "Thornwatch_seed",
+        "is_main": true,
+        "class": "warrior",
+        "role": [
+          "tank"
+        ],
+        "faction": "horde",
+        "ruleset": "rp"
+      }
+    ]
+  },
+  {
+    "first_name": "Tomas_seed",
+    "last_name": "Brzeznik_seed",
+    "display_name": "Tomas_seed Brzeznik_seed",
+    "handle": "tomas-seed-brzeznik-seed",
+    "email": "tomas-seed-brzeznik-seed@seed.invalid",
+    "tier": 3,
+    "country": "United States",
+    "state": "Oregon",
+    "zip_code": "97201",
+    "gender": "woman",
+    "age_bracket": "35-44",
+    "pronouns": "she/her",
+    "bio": "I want clean raid clears without the shouting. I can explain mechanics to newer players.",
+    "voice": "always",
+    "discord": "tomas_seed_brzeznik_seed_chat_seed",
+    "enjoys": [
+      "group_pve",
+      "competitive"
+    ],
+    "group_sizes": [
+      "small",
+      "large"
+    ],
+    "mentor_teach": true,
+    "mentor_learn": false,
+    "style_competitive": 5,
+    "style_talkative": 60,
+    "style_silly": 90,
+    "hidden": [],
+    "game": {
+      "slug": "wow-forever",
+      "region": "us",
+      "experience": "master",
+      "looking_for": [
+        "raid_team",
+        "guild"
+      ],
+      "modes": [
+        "raids",
+        "dungeons"
+      ]
+    },
+    "characters": [
+      {
+        "first_name": "Belthar_seed",
+        "surname": "Mistwarden_seed",
+        "is_main": true,
+        "class": "hunter",
+        "role": [
+          "damage"
+        ],
+        "faction": "alliance",
+        "ruleset": "normal"
+      },
+      {
+        "first_name": "Corvyn_seed",
+        "surname": "Deepgrove_seed",
+        "is_main": false,
+        "class": "shaman",
+        "role": [
+          "damage"
+        ],
+        "faction": "alliance",
+        "ruleset": "rp-pvp"
+      },
+      {
+        "first_name": "Drelka_seed",
+        "surname": "Emberfall_seed",
+        "is_main": false,
+        "class": "mage",
+        "role": [
+          "damage"
+        ],
+        "faction": "horde",
+        "ruleset": "pvp"
+      },
+      {
+        "first_name": "Elowren_seed",
+        "surname": "Stormweave_seed",
+        "is_main": false,
+        "class": "priest",
+        "role": [
+          "damage"
+        ],
+        "faction": "alliance",
+        "ruleset": "pvp"
+      }
+    ]
+  },
+  {
+    "first_name": "Amina_seed",
+    "last_name": "Elmazri_seed",
+    "display_name": "Amina_seed Elmazri_seed",
+    "handle": "amina-seed-elmazri-seed",
+    "email": "amina-seed-elmazri-seed@seed.invalid",
+    "tier": 3,
+    "country": "Mexico",
+    "state": "Jalisco",
+    "zip_code": "44100",
+    "gender": "man",
+    "age_bracket": "18-24",
+    "pronouns": "he/him",
+    "bio": "Mostly here for silly dungeon runs and terrible jokes. I never mind a wipe.",
+    "voice": "always",
+    "discord": "amina_seed_elmazri_seed_chat_seed",
+    "enjoys": [
+      "group_pve"
+    ],
+    "group_sizes": [
+      "small"
+    ],
+    "mentor_teach": false,
+    "mentor_learn": true,
+    "style_competitive": 75,
+    "style_talkative": 10,
+    "style_silly": 50,
+    "hidden": [
+      "gender",
+      "age_bracket"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "us",
+      "experience": "apprentice",
+      "looking_for": [
+        "casual_group"
+      ],
+      "modes": [
+        "dungeons"
+      ]
+    },
+    "characters": [
+      {
+        "first_name": "Fynric_seed",
+        "surname": "Cloudspire_seed",
+        "is_main": true,
+        "class": "druid",
+        "role": [
+          "tank"
+        ],
+        "faction": "horde",
+        "ruleset": "normal"
+      }
+    ]
+  },
+  {
+    "first_name": "Gael_seed",
+    "last_name": "Duvanel_seed",
+    "display_name": "Gael_seed Duvanel_seed",
+    "handle": "gael-seed-duvanel-seed",
+    "email": "gael-seed-duvanel-seed@seed.invalid",
+    "tier": 3,
+    "country": "Japan",
+    "state": "Tokyo",
+    "zip_code": "100-0001",
+    "gender": "nonbinary",
+    "age_bracket": "45-54",
+    "pronouns": "they/them",
+    "bio": "I enjoy roaming contested zones with a friend. Winning is nice but escaping together is better.",
+    "voice": "sometimes",
+    "discord": "gael_seed_duvanel_seed_chat_seed",
+    "enjoys": [
+      "pvp",
+      "exploring"
+    ],
+    "group_sizes": [
+      "duo"
+    ],
+    "mentor_teach": false,
+    "mentor_learn": false,
+    "style_competitive": 85,
+    "style_talkative": 65,
+    "style_silly": 10,
+    "hidden": [
+      "gender",
+      "age_bracket"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "us",
+      "experience": "journeyman",
+      "looking_for": [
+        "duo"
+      ],
+      "modes": [
+        "pvp",
+        "questing"
+      ]
+    },
+    "characters": [
+      {
+        "first_name": "Gorveth_seed",
+        "surname": "Frostbough_seed",
+        "is_main": true,
+        "class": "shaman",
+        "role": [
+          "healer"
+        ],
+        "faction": "alliance",
+        "ruleset": "pvp"
+      },
+      {
+        "first_name": "Halvessa_seed",
+        "surname": "Duskhollow_seed",
+        "is_main": false,
+        "class": "druid",
+        "role": [
+          "damage"
+        ],
+        "faction": "horde",
+        "ruleset": "rp-pvp"
+      }
+    ]
+  },
+  {
+    "first_name": "Ren_seed",
+    "last_name": "Itohara_seed",
+    "display_name": "Ren_seed Itohara_seed",
+    "handle": "ren-seed-itohara-seed",
+    "email": "ren-seed-itohara-seed@seed.invalid",
+    "tier": 3,
+    "country": "United States",
+    "state": "Texas",
+    "zip_code": "78701",
+    "gender": "undisclosed",
+    "age_bracket": "25-34",
+    "pronouns": "they/them",
+    "bio": "I am happiest finding hidden corners on my own. No rush to finish anything.",
+    "voice": "never",
+    "discord": "ren_seed_itohara_seed_chat_seed",
+    "enjoys": [
+      "exploring",
+      "story"
+    ],
+    "group_sizes": [
+      "solo"
+    ],
+    "mentor_teach": false,
+    "mentor_learn": true,
+    "style_competitive": 100,
+    "style_talkative": 35,
+    "style_silly": 75,
+    "hidden": [
+      "gender",
+      "age_bracket"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "us",
+      "experience": "beginner",
+      "looking_for": [],
+      "modes": [
+        "questing"
+      ]
+    },
+    "characters": [
+      {
+        "first_name": "Iridorn_seed",
+        "surname": "Flintvale_seed",
+        "is_main": true,
+        "class": "mage",
+        "role": [
+          "damage"
+        ],
+        "faction": "horde",
+        "ruleset": "normal"
+      }
+    ]
+  },
+  {
+    "first_name": "Alina_seed",
+    "last_name": "Dragomir_seed",
+    "display_name": "Alina_seed Dragomir_seed",
+    "handle": "alina-seed-dragomir-seed",
+    "email": "alina-seed-dragomir-seed@seed.invalid",
+    "tier": 3,
+    "country": "United States",
+    "state": "Washington",
+    "zip_code": "99201",
+    "gender": "man",
+    "age_bracket": "55+",
+    "pronouns": "he/him",
+    "bio": "I organize in-character expeditions and love unexpected encounters in the wild.",
+    "voice": "sometimes",
+    "discord": "alina_seed_dragomir_seed_chat_seed",
+    "enjoys": [
+      "roleplay",
+      "pvp"
+    ],
+    "group_sizes": [
+      "small",
+      "large"
+    ],
+    "mentor_teach": true,
+    "mentor_learn": false,
+    "style_competitive": 60,
+    "style_talkative": 70,
+    "style_silly": 35,
+    "hidden": [
+      "gender",
+      "age_bracket"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "us",
+      "experience": "artisan",
+      "looking_for": [
+        "guild"
+      ],
+      "modes": [
+        "roleplay",
+        "pvp"
+      ]
+    },
+    "characters": [
+      {
+        "first_name": "Jaxora_seed",
+        "surname": "Stonewhisper_seed",
+        "is_main": true,
+        "class": "hunter",
+        "role": [
+          "damage"
+        ],
+        "faction": "alliance",
+        "ruleset": "rp-pvp"
+      },
+      {
+        "first_name": "Kethril_seed",
+        "surname": "Oakmantle_seed",
+        "is_main": false,
+        "class": "mage",
+        "role": [
+          "damage"
+        ],
+        "faction": "horde",
+        "ruleset": "pvp"
+      },
+      {
+        "first_name": "Liorva_seed",
+        "surname": "Starfen_seed",
+        "is_main": false,
+        "class": "hunter",
+        "role": [
+          "damage"
+        ],
+        "faction": "horde",
+        "ruleset": "normal"
+      }
+    ]
+  },
+  {
+    "first_name": "Micah_seed",
+    "last_name": "Wrenford_seed",
+    "display_name": "Micah_seed Wrenford_seed",
+    "handle": "micah-seed-wrenford-seed",
+    "email": "micah-seed-wrenford-seed@seed.invalid",
+    "tier": 3,
+    "country": "Italy",
+    "state": "Lombardy",
+    "zip_code": "20121",
+    "gender": "woman",
+    "age_bracket": "35-44",
+    "pronouns": "she/her",
+    "bio": "I like steady raid progression and keeping a consistent schedule. Happy to help with preparation.",
+    "voice": "always",
+    "discord": "micah_seed_wrenford_seed_chat_seed",
+    "enjoys": [
+      "group_pve",
+      "competitive"
+    ],
+    "group_sizes": [
+      "large"
+    ],
+    "mentor_teach": true,
+    "mentor_learn": false,
+    "style_competitive": 15,
+    "style_talkative": 20,
+    "style_silly": 100,
+    "hidden": [
+      "gender",
+      "age_bracket",
+      "bio"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "eu",
+      "experience": "artisan",
+      "looking_for": [
+        "raid_team"
+      ],
+      "modes": [
+        "raids"
+      ]
+    },
+    "characters": [
+      {
+        "first_name": "Mavren_seed",
+        "surname": "Dawnroot_seed",
+        "is_main": true,
+        "class": "warlock",
+        "role": [
+          "damage"
+        ],
+        "faction": "horde",
+        "ruleset": "normal"
+      }
+    ]
+  },
+  {
+    "first_name": "Isabel_seed",
+    "last_name": "Solviera_seed",
+    "display_name": "Isabel_seed Solviera_seed",
+    "handle": "isabel-seed-solviera-seed",
+    "email": "isabel-seed-solviera-seed@seed.invalid",
+    "tier": 3,
+    "country": "United States",
+    "state": "Colorado",
+    "zip_code": "80202",
+    "gender": "man",
+    "age_bracket": "18-24",
+    "pronouns": "he/him",
+    "bio": "I log in after work to unwind and make useful gear. A friendly crafting guild would be great.",
+    "voice": "never",
+    "discord": "isabel_seed_solviera_seed_chat_seed",
+    "enjoys": [
+      "crafting",
+      "group_pve"
+    ],
+    "group_sizes": [
+      "solo",
+      "small"
+    ],
+    "mentor_teach": false,
+    "mentor_learn": true,
+    "style_competitive": 85,
+    "style_talkative": 25,
+    "style_silly": 60,
+    "hidden": [],
+    "game": {
+      "slug": "wow-forever",
+      "region": "us",
+      "experience": "apprentice",
+      "looking_for": [
+        "guild"
+      ],
+      "modes": [
+        "professions",
+        "dungeons"
+      ]
+    },
+    "characters": [
+      {
+        "first_name": "Norvessa_seed",
+        "surname": "Silverwake_seed",
+        "is_main": true,
+        "class": "paladin",
+        "role": [
+          "tank"
+        ],
+        "faction": "alliance",
+        "ruleset": "normal"
+      },
+      {
+        "first_name": "Othryn_seed",
+        "surname": "Ashveil_seed",
+        "is_main": false,
+        "class": "warrior",
+        "role": [
+          "damage"
+        ],
+        "faction": "alliance",
+        "ruleset": "pvp"
+      },
+      {
+        "first_name": "Pyralis_seed",
+        "surname": "Nightfen_seed",
+        "is_main": false,
+        "class": "hunter",
+        "role": [
+          "damage"
+        ],
+        "faction": "horde",
+        "ruleset": "normal"
+      },
+      {
+        "first_name": "Quelrin_seed",
+        "surname": "Ravencrest_seed",
+        "is_main": false,
+        "class": "mage",
+        "role": [
+          "damage"
+        ],
+        "faction": "horde",
+        "ruleset": "rp-pvp"
+      }
+    ]
+  },
+  {
+    "first_name": "Daan_seed",
+    "last_name": "Veldmeer_seed",
+    "display_name": "Daan_seed Veldmeer_seed",
+    "handle": "daan-seed-veldmeer-seed",
+    "email": "daan-seed-veldmeer-seed@seed.invalid",
+    "tier": 3,
+    "country": "France",
+    "state": "Île-de-France",
+    "zip_code": "75001",
+    "gender": "woman",
+    "age_bracket": "45-54",
+    "pronouns": "she/her",
+    "bio": "I love objective-based battlegrounds with people who communicate. I am still learning positioning.",
+    "voice": "always",
+    "discord": "daan_seed_veldmeer_seed_chat_seed",
+    "enjoys": [
+      "pvp",
+      "competitive"
+    ],
+    "group_sizes": [
+      "small",
+      "large"
+    ],
+    "mentor_teach": false,
+    "mentor_learn": true,
+    "style_competitive": 35,
+    "style_talkative": 25,
+    "style_silly": 20,
+    "hidden": [
+      "gender",
+      "age_bracket"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "eu",
+      "experience": "apprentice",
+      "looking_for": [
+        "guild",
+        "casual_group"
+      ],
+      "modes": [
+        "pvp"
+      ]
+    },
+    "characters": [
+      {
+        "first_name": "Rynvara_seed",
+        "surname": "Moonforge_seed",
+        "is_main": true,
+        "class": "paladin",
+        "role": [
+          "tank"
+        ],
+        "faction": "horde",
+        "ruleset": "pvp"
+      }
+    ]
+  },
+  {
+    "first_name": "Kai_seed",
+    "last_name": "Rainsford_seed",
+    "display_name": "Kai_seed Rainsford_seed",
+    "handle": "kai-seed-rainsford-seed",
+    "email": "kai-seed-rainsford-seed@seed.invalid",
+    "tier": 3,
+    "country": "United States",
+    "state": "Illinois",
+    "zip_code": "60601",
+    "gender": "woman",
+    "age_bracket": "25-34",
+    "pronouns": "she/her",
+    "bio": "I prefer reading every quest and sharing the journey with one other person.",
+    "voice": "sometimes",
+    "discord": "kai_seed_rainsford_seed_chat_seed",
+    "enjoys": [
+      "story",
+      "exploring"
+    ],
+    "group_sizes": [
+      "duo"
+    ],
+    "mentor_teach": false,
+    "mentor_learn": false,
+    "style_competitive": 60,
+    "style_talkative": 80,
+    "style_silly": 85,
+    "hidden": [
+      "gender",
+      "age_bracket"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "us",
+      "experience": "journeyman",
+      "looking_for": [
+        "duo"
+      ],
+      "modes": [
+        "questing"
+      ]
+    },
+    "characters": [
+      {
+        "first_name": "Saelith_seed",
+        "surname": "Ironbloom_seed",
+        "is_main": true,
+        "class": "priest",
+        "role": [
+          "healer"
+        ],
+        "faction": "alliance",
+        "ruleset": "normal"
+      },
+      {
+        "first_name": "Tervak_seed",
+        "surname": "Sunshard_seed",
+        "is_main": false,
+        "class": "druid",
+        "role": [
+          "damage"
+        ],
+        "faction": "horde",
+        "ruleset": "normal"
+      }
+    ]
+  },
+  {
+    "first_name": "Sofia_seed",
+    "last_name": "Petralis_seed",
+    "display_name": "Sofia_seed Petralis_seed",
+    "handle": "sofia-seed-petralis-seed",
+    "email": "sofia-seed-petralis-seed@seed.invalid",
+    "tier": 3,
+    "country": "United States",
+    "state": "Georgia",
+    "zip_code": "30303",
+    "gender": "man",
+    "age_bracket": "55+",
+    "pronouns": "he/him",
+    "bio": "I run old content for fun and teach dungeon basics whenever someone asks.",
+    "voice": "sometimes",
+    "discord": "sofia_seed_petralis_seed_chat_seed",
+    "enjoys": [
+      "group_pve",
+      "exploring"
+    ],
+    "group_sizes": [
+      "small"
+    ],
+    "mentor_teach": true,
+    "mentor_learn": false,
+    "style_competitive": 75,
+    "style_talkative": 30,
+    "style_silly": 45,
+    "hidden": [
+      "gender",
+      "age_bracket"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "us",
+      "experience": "master",
+      "looking_for": [
+        "casual_group"
+      ],
+      "modes": [
+        "dungeons",
+        "questing"
+      ]
+    },
+    "characters": [
+      {
+        "first_name": "Urvessa_seed",
+        "surname": "Thornwatch_seed",
+        "is_main": true,
+        "class": "hunter",
+        "role": [
+          "damage"
+        ],
+        "faction": "horde",
+        "ruleset": "normal"
+      }
+    ]
+  },
+  {
+    "first_name": "Rei_seed",
+    "last_name": "Tsukimori_seed",
+    "display_name": "Rei_seed Tsukimori_seed",
+    "handle": "rei-seed-tsukimori-seed",
+    "email": "rei-seed-tsukimori-seed@seed.invalid",
+    "tier": 3,
+    "country": "United States",
+    "state": "Massachusetts",
+    "zip_code": "02108",
+    "gender": "nonbinary",
+    "age_bracket": "35-44",
+    "pronouns": "they/them",
+    "bio": "I stay in character even when things go sideways. Looking for a laid-back storytelling guild.",
+    "voice": "never",
+    "discord": "rei_seed_tsukimori_seed_chat_seed",
+    "enjoys": [
+      "roleplay",
+      "story"
+    ],
+    "group_sizes": [
+      "small",
+      "large"
+    ],
+    "mentor_teach": false,
+    "mentor_learn": true,
+    "style_competitive": 85,
+    "style_talkative": 25,
+    "style_silly": 5,
+    "hidden": [
+      "gender",
+      "age_bracket"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "us",
+      "experience": "beginner",
+      "looking_for": [
+        "guild"
+      ],
+      "modes": [
+        "roleplay"
+      ]
+    },
+    "characters": [
+      {
+        "first_name": "Vaelric_seed",
+        "surname": "Mistwarden_seed",
+        "is_main": true,
+        "class": "hunter",
+        "role": [
+          "damage"
+        ],
+        "faction": "alliance",
+        "ruleset": "rp"
+      },
+      {
+        "first_name": "Wyndra_seed",
+        "surname": "Deepgrove_seed",
+        "is_main": false,
+        "class": "paladin",
+        "role": [
+          "damage"
+        ],
+        "faction": "horde",
+        "ruleset": "rp"
+      },
+      {
+        "first_name": "Zelyth_seed",
+        "surname": "Emberfall_seed",
+        "is_main": false,
+        "class": "paladin",
+        "role": [
+          "damage"
+        ],
+        "faction": "horde",
+        "ruleset": "rp-pvp"
+      }
+    ]
+  },
+  {
+    "first_name": "Camila_seed",
+    "last_name": "Venturo_seed",
+    "display_name": "Camila_seed Venturo_seed",
+    "handle": "camila-seed-venturo-seed",
+    "email": "camila-seed-venturo-seed@seed.invalid",
+    "tier": 3,
+    "country": "United States",
+    "state": "Pennsylvania",
+    "zip_code": "19103",
+    "gender": "undisclosed",
+    "age_bracket": "18-24",
+    "pronouns": "they/them",
+    "bio": "I like experimenting with builds and testing them against other players. Bring a sense of humor.",
+    "voice": "always",
+    "discord": "camila_seed_venturo_seed_chat_seed",
+    "enjoys": [
+      "pvp",
+      "competitive"
+    ],
+    "group_sizes": [
+      "duo",
+      "small"
+    ],
+    "mentor_teach": false,
+    "mentor_learn": false,
+    "style_competitive": 35,
+    "style_talkative": 35,
+    "style_silly": 70,
+    "hidden": [
+      "gender",
+      "age_bracket",
+      "alts"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "us",
+      "experience": "artisan",
+      "looking_for": [
+        "duo",
+        "casual_group"
+      ],
+      "modes": [
+        "pvp"
+      ]
+    },
+    "characters": [
+      {
+        "first_name": "Aelvar_seed",
+        "surname": "Duskhollow_seed",
+        "is_main": true,
+        "class": "priest",
+        "role": [
+          "damage"
+        ],
+        "faction": "horde",
+        "ruleset": "pvp"
+      }
+    ]
+  },
+  {
+    "first_name": "Alex_seed",
+    "last_name": "Marlowen_seed",
+    "display_name": "Alex_seed Marlowen_seed",
+    "handle": "alex-seed-marlowen-seed",
+    "email": "alex-seed-marlowen-seed@seed.invalid",
+    "tier": 3,
+    "country": "United States",
+    "state": "Nevada",
+    "zip_code": "89101",
+    "gender": "man",
+    "age_bracket": "45-54",
+    "pronouns": "he/him",
+    "bio": "I am a quiet collector who enjoys gathering and the occasional dungeon with friends.",
+    "voice": "never",
+    "discord": "alex_seed_marlowen_seed_chat_seed",
+    "enjoys": [
+      "crafting",
+      "group_pve"
+    ],
+    "group_sizes": [
+      "solo",
+      "small"
+    ],
+    "mentor_teach": false,
+    "mentor_learn": false,
+    "style_competitive": 60,
+    "style_talkative": 0,
+    "style_silly": 30,
+    "hidden": [],
+    "game": {
+      "slug": "wow-forever",
+      "region": "us",
+      "experience": "journeyman",
+      "looking_for": [
+        "casual_group"
+      ],
+      "modes": [
+        "professions",
+        "dungeons"
+      ]
+    },
+    "characters": [
+      {
+        "first_name": "Brindle_seed",
+        "surname": "Flintvale_seed",
+        "is_main": true,
+        "class": "druid",
+        "role": [
+          "tank"
+        ],
+        "faction": "alliance",
+        "ruleset": "normal"
+      },
+      {
+        "first_name": "Caelith_seed",
+        "surname": "Stonewhisper_seed",
+        "is_main": false,
+        "class": "hunter",
+        "role": [
+          "damage"
+        ],
+        "faction": "horde",
+        "ruleset": "normal"
+      },
+      {
+        "first_name": "Dorran_seed",
+        "surname": "Oakmantle_seed",
+        "is_main": false,
+        "class": "priest",
+        "role": [
+          "damage"
+        ],
+        "faction": "alliance",
+        "ruleset": "normal"
+      },
+      {
+        "first_name": "Eryndra_seed",
+        "surname": "Starfen_seed",
+        "is_main": false,
+        "class": "priest",
+        "role": [
+          "damage"
+        ],
+        "faction": "alliance",
+        "ruleset": "pvp"
+      }
+    ]
+  },
+  {
+    "first_name": "Ansel_seed",
+    "last_name": "Berglund_seed",
+    "display_name": "Ansel_seed Berglund_seed",
+    "handle": "ansel-seed-berglund-seed",
+    "email": "ansel-seed-berglund-seed@seed.invalid",
+    "tier": 3,
+    "country": "United States",
+    "state": "California",
+    "zip_code": "94103",
+    "gender": "woman",
+    "age_bracket": "25-34",
+    "pronouns": "she/her",
+    "bio": "I want a regular group that can learn raid mechanics together. I am new but show up prepared.",
+    "voice": "sometimes",
+    "discord": "ansel_seed_berglund_seed_chat_seed",
+    "enjoys": [
+      "group_pve",
+      "competitive"
+    ],
+    "group_sizes": [
+      "large",
+      "small"
+    ],
+    "mentor_teach": false,
+    "mentor_learn": true,
+    "style_competitive": 15,
+    "style_talkative": 40,
+    "style_silly": 95,
+    "hidden": [
+      "gender",
+      "age_bracket"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "us",
+      "experience": "beginner",
+      "looking_for": [
+        "raid_team"
+      ],
+      "modes": [
+        "raids",
+        "dungeons"
+      ]
+    },
+    "characters": [
+      {
+        "first_name": "Faelok_seed",
+        "surname": "Dawnroot_seed",
+        "is_main": true,
+        "class": "rogue",
+        "role": [
+          "damage"
+        ],
+        "faction": "horde",
+        "ruleset": "normal"
+      }
+    ]
+  },
+  {
+    "first_name": "Farah_seed",
+    "last_name": "Navidi_seed",
+    "display_name": "Farah_seed Navidi_seed",
+    "handle": "farah-seed-navidi-seed",
+    "email": "farah-seed-navidi-seed@seed.invalid",
+    "tier": 3,
+    "country": "United States",
+    "state": "Arizona",
+    "zip_code": "85004",
+    "gender": "man",
+    "age_bracket": "55+",
+    "pronouns": "he/him",
+    "bio": "I enjoy faction rivalry when it makes a good story. I would rather have a memorable encounter than a perfect score.",
+    "voice": "sometimes",
+    "discord": "farah_seed_navidi_seed_chat_seed",
+    "enjoys": [
+      "pvp",
+      "roleplay"
+    ],
+    "group_sizes": [
+      "duo",
+      "small"
+    ],
+    "mentor_teach": false,
+    "mentor_learn": false,
+    "style_competitive": 85,
+    "style_talkative": 95,
+    "style_silly": 55,
+    "hidden": [
+      "gender",
+      "age_bracket"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "us",
+      "experience": "journeyman",
+      "looking_for": [
+        "guild",
+        "duo"
+      ],
+      "modes": [
+        "pvp",
+        "roleplay"
+      ]
+    },
+    "characters": [
+      {
+        "first_name": "Grivash_seed",
+        "surname": "Silverwake_seed",
+        "is_main": true,
+        "class": "druid",
+        "role": [
+          "tank"
+        ],
+        "faction": "alliance",
+        "ruleset": "rp-pvp"
+      },
+      {
+        "first_name": "Helyra_seed",
+        "surname": "Ashveil_seed",
+        "is_main": false,
+        "class": "shaman",
+        "role": [
+          "damage"
+        ],
+        "faction": "alliance",
+        "ruleset": "normal"
+      }
+    ]
+  },
+  {
+    "first_name": "Quinn_seed",
+    "last_name": "Alderwick_seed",
+    "display_name": "Quinn_seed Alderwick_seed",
+    "handle": "quinn-seed-alderwick-seed",
+    "email": "quinn-seed-alderwick-seed@seed.invalid",
+    "tier": 3,
+    "country": "Poland",
+    "state": "Masovian Voivodeship",
+    "zip_code": "00-001",
+    "gender": "woman",
+    "age_bracket": "35-44",
+    "pronouns": "she/her",
+    "bio": "I have played for years and now enjoy helping newcomers find their footing. Casual runs suit me best.",
+    "voice": "always",
+    "discord": "quinn_seed_alderwick_seed_chat_seed",
+    "enjoys": [
+      "group_pve",
+      "story"
+    ],
+    "group_sizes": [
+      "duo",
+      "small"
+    ],
+    "mentor_teach": true,
+    "mentor_learn": false,
+    "style_competitive": 100,
+    "style_talkative": 45,
+    "style_silly": 15,
+    "hidden": [
+      "gender",
+      "age_bracket"
+    ],
+    "game": {
+      "slug": "wow-forever",
+      "region": "eu",
+      "experience": "master",
+      "looking_for": [
+        "guild",
+        "casual_group"
+      ],
+      "modes": [
+        "questing",
+        "dungeons"
+      ]
+    },
+    "characters": [
+      {
+        "first_name": "Ithran_seed",
+        "surname": "Nightfen_seed",
+        "is_main": true,
+        "class": "hunter",
+        "role": [
+          "damage"
+        ],
+        "faction": "horde",
+        "ruleset": "normal"
+      }
+    ]
+  }
+]

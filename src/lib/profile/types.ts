@@ -49,6 +49,10 @@ export type Profile = {
   pronouns: string | null;
   voice: string | null;
   discord: string | null;
+  country: string | null;
+  state: string | null;
+  /** Only ever present for the owner. */
+  postalCode: string | null;
   enjoys: string[];
   groupSizes: string[];
   mentorTeach: boolean | null;

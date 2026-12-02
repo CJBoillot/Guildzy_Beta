@@ -51,6 +51,9 @@ type Row = {
   pronouns: string | null;
   voice: string | null;
   discord: string | null;
+  country: string | null;
+  state: string | null;
+  postal_code: string | null;
   enjoys: string[];
   group_sizes: string[];
   mentor_teach: boolean | null;
@@ -113,6 +116,9 @@ function toProfile(r: Row): Profile {
     pronouns: r.pronouns,
     voice: r.voice,
     discord: r.discord,
+    country: r.country,
+    state: r.state,
+    postalCode: r.postal_code,
     enjoys: r.enjoys,
     groupSizes: r.group_sizes,
     mentorTeach: r.mentor_teach,
@@ -135,7 +141,8 @@ export async function loadProfile(
     select p.id, p.role, p.display_name, p.handle, p.joined_at,
       p.age_bracket, p.gender,
       p.style_competitive, p.style_talkative, p.style_silly,
-      p.bio, p.pronouns, p.voice, p.discord, p.enjoys, p.group_sizes,
+      p.bio, p.pronouns, p.voice, p.discord, p.country, p.state, p.postal_code,
+      p.enjoys, p.group_sizes,
       p.mentor_teach, p.mentor_learn, p.hidden, p.completeness,
       coalesce((
         select json_agg(json_build_object(
@@ -189,6 +196,7 @@ export type DiscoverCard = {
 export async function loadDiscover(
   sql: Sql,
   viewerId: string,
+  limit = 60,
 ): Promise<DiscoverCard[]> {
   const rows = await sql<
     {
@@ -209,7 +217,7 @@ export async function loadDiscover(
     from players p
     where p.joined_at is not null and p.id <> ${viewerId}
     order by p.completeness desc, p.joined_at
-    limit 50
+    limit ${limit}
   `;
   return rows.map((r) => ({
     handle: r.handle,

@@ -86,6 +86,7 @@ export const HIDEABLE = [
   { key: "bio", label: "Bio" },
   { key: "voice", label: "Voice chat" },
   { key: "alts", label: "Alts" },
+  { key: "location", label: "Location" },
 ] as const;
 
 export type HideableKey = (typeof HIDEABLE)[number]["key"];

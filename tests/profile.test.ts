@@ -25,6 +25,9 @@ const base: Profile = {
   pronouns: null,
   voice: null,
   discord: null,
+  country: null,
+  state: null,
+  postalCode: null,
   enjoys: [],
   groupSizes: [],
   mentorTeach: null,
@@ -160,6 +163,21 @@ describe("privacy", () => {
     expect(seen.games[0].lookingFor).toEqual([]);
     expect(seen.characters.map((c) => c.id)).toEqual(["c1"]);
     expect(seen.style).toBeNull();
+  });
+  it("never passes on the postal code, and hides country and state when asked", () => {
+    const placed = {
+      ...full,
+      country: "United States",
+      state: "Florida",
+      postalCode: "32801",
+    };
+    const seen = visibleTo("b", placed);
+    expect(seen.postalCode).toBeNull();
+    expect(seen.state).toBe("Florida");
+    expect(JSON.stringify(seen)).not.toContain("32801");
+    const hidden = visibleTo("b", { ...placed, hidden: ["location"] });
+    expect(hidden.country).toBeNull();
+    expect(hidden.state).toBeNull();
   });
   it("always shows the main character", () => {
     const seen = visibleTo("b", { ...full, hidden: ["alts"] });

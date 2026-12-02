@@ -469,6 +469,14 @@ export function ProfileView({
                   ) : null}
                 </Row>
               ) : null}
+              {profile.country || profile.state ? (
+                <Row label="Location">
+                  {[profile.state, profile.country].filter(Boolean).join(", ")}
+                  {isOwner && profile.hidden.includes("location") ? (
+                    <Hidden />
+                  ) : null}
+                </Row>
+              ) : null}
               <Row label="Member since">
                 {new Date(profile.joinedAt).toLocaleDateString("en-US", {
                   month: "long",

@@ -80,11 +80,11 @@ describe.skipIf(!sql)("profile data", () => {
     await sql!`insert into player_games (player_id, game_id, is_main) values (${a.id}, ${wow.id}, true), (${b.id}, ${wow.id}, true)`;
     await sql!`update players set completeness = 90 where id = ${a.id}`;
     await sql!`update players set completeness = 30 where id = ${b.id}`;
-    const cards = (await loadDiscover(sql!, b.id)).filter((c) =>
+    const cards = (await loadDiscover(sql!, b.id, 1000)).filter((c) =>
       c.handle.endsWith(tag),
     );
     expect(cards.map((c) => c.handle)).not.toContain(b.handle);
-    const mine = (await loadDiscover(sql!, randomUUID())).filter((c) =>
+    const mine = (await loadDiscover(sql!, randomUUID(), 1000)).filter((c) =>
       [a.handle, b.handle].includes(c.handle),
     );
     expect(mine.map((c) => c.handle)).toEqual([a.handle, b.handle]);

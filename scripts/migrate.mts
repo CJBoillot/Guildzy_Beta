@@ -38,7 +38,9 @@ try {
     migrationsTable: "_migrations",
   });
   // Row-level security on every table, including the migration record.
-  await sql.unsafe(`alter table "${schema}"."_migrations" enable row level security`);
+  await sql.unsafe(
+    `alter table "${schema}"."_migrations" enable row level security`,
+  );
   console.log(`Migrations applied to schema "${schema}".`);
 } catch {
   console.error(`Migration failed on schema "${schema}".`);

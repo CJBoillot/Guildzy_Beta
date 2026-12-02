@@ -30,6 +30,9 @@ export function visibleTo(viewerId: string, profile: Profile): Profile {
     pronouns: see("pronouns") ? profile.pronouns : null,
     voice: see("voice") ? profile.voice : null,
     discord: see("discord") ? profile.discord : null,
+    country: see("location") ? profile.country : null,
+    state: see("location") ? profile.state : null,
+    postalCode: null,
     games: profile.games.map((g) => {
       const details = { ...g.details };
       if (!see("region")) delete details.region;

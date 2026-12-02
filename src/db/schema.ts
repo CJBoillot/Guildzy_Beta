@@ -44,3 +44,27 @@ export const invites = pgTable(
     check("invites_email_lowercase", sql`${t.email} = lower(${t.email})`),
   ],
 ).enableRLS();
+
+/**
+ * One row per account. `id` is the Supabase Auth user id. `role` here is the
+ * single source of truth for admin access and is only ever read on the server.
+ * Profile fields are added in Phase 1.
+ */
+export const players = pgTable(
+  "players",
+  {
+    id: uuid("id").primaryKey(),
+    email: text("email").notNull().unique(),
+    role: text("role").$type<Role>().notNull().default("player"),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    check(
+      "players_role_check",
+      sql`${t.role} in ('player', 'admin', 'super_admin')`,
+    ),
+    check("players_email_lowercase", sql`${t.email} = lower(${t.email})`),
+  ],
+).enableRLS();

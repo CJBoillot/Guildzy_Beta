@@ -4,7 +4,14 @@ import { signInForTest } from "./helpers";
 // Every page, at phone, large phone, tablet and desktop widths.
 const WIDTHS = [320, 390, 768, 1280];
 const SIGNED_OUT = ["/", "/sign-in", "/sign-in?error=not-invited"];
-const MEMBER = ["/discover", "/profile", "/profile/edit", "/u/other-player"];
+const MEMBER = [
+  "/discover",
+  "/discover?cls=druid&role=tank&gender=woman&q=nothing-matches-this",
+  "/discover?exp=master&lf=guild&alts=1",
+  "/profile",
+  "/profile/edit",
+  "/u/other-player",
+];
 const NEWCOMER = ["/join"];
 
 for (const path of [...SIGNED_OUT, ...MEMBER, ...NEWCOMER]) {
@@ -38,7 +45,7 @@ for (const path of [...SIGNED_OUT, ...MEMBER, ...NEWCOMER]) {
       const small = await page.evaluate(() =>
         [
           ...document.querySelectorAll(
-            "main a, main button, nav a, nav button, main label span.chip, main summary > span",
+            "main a, main button, nav a, nav button, main label span.chip, main summary",
           ),
         ]
           // Skip anything not drawn at this width (display: none).

@@ -42,18 +42,92 @@ test("a member sees their own hidden fields, another member does not", async ({
   ).toHaveCount(0);
 });
 
-test("discover lists other members and not the viewer", async ({
+test("discover finds other members by name and leaves the viewer out", async ({
   page,
   context,
 }) => {
   await signInForTest(context, "member");
-  await page.goto("/discover");
+  await page.goto("/discover?q=Otherplayer");
   await expect(
     page.getByRole("link", { name: /Otherplayerwithaverylongname/ }),
   ).toBeVisible();
+  await page.goto("/discover?q=Testy");
   await expect(
-    page.getByRole("link", { name: /Testy McTestface/ }),
+    page.getByRole("heading", { name: "No players match" }),
+  ).toBeVisible();
+});
+
+test("filters on a phone: open, choose, apply, then remove one", async ({
+  page,
+  context,
+}) => {
+  await signInForTest(context, "member");
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto("/discover");
+  const count = page.locator("main p[role=status]");
+  await expect(count).toContainText("players, fullest profiles first");
+  const all = Number((await count.textContent())!.match(/\d+/)![0]);
+
+  // Closed until asked for.
+  const filters = page.locator("#discover-filters");
+  await expect(filters).toBeHidden();
+  await page.getByRole("button", { name: "Filters" }).click();
+  await filters.getByText("Druid", { exact: true }).click();
+  await filters.getByText("Tank", { exact: true }).click();
+  await page.getByRole("button", { name: "Show results" }).click();
+
+  await expect(page).toHaveURL(/cls=druid/);
+  await expect(count).toContainText("match your filters");
+  const some = Number((await count.textContent())!.match(/\d+/)![0]);
+  expect(some).toBeGreaterThan(0);
+  expect(some).toBeLessThan(all);
+  await expect(page.getByText("· Druid · Tank ·").first()).toBeVisible();
+  // The panel closes again so the results are in view.
+  await expect(filters).toBeHidden();
+
+  await page.getByRole("link", { name: "Remove filter Role: Tank" }).click();
+  await expect(page).not.toHaveURL(/role=tank/);
+  await expect(page).toHaveURL(/cls=druid/);
+  const more = Number((await count.textContent())!.match(/\d+/)![0]);
+  expect(more).toBeGreaterThanOrEqual(some);
+});
+
+test("searching by gender leaves out players who keep it private, and says so", async ({
+  page,
+  context,
+}) => {
+  await signInForTest(context, "member");
+  await page.goto("/discover?gender=woman&n=120");
+  await expect(
+    page.getByText("Players who keep their gender private are not included"),
+  ).toBeVisible();
+  // A seed who shows her gender is found; one who hides it is not.
+  await expect(
+    page.getByRole("link", { name: /Elena_seed Moravec_seed/ }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /Nadia_seed Belovar_seed/ }),
   ).toHaveCount(0);
+  // The other test member is a woman who hides it.
+  await expect(
+    page.getByRole("link", { name: /Otherplayerwithaverylongname/ }),
+  ).toHaveCount(0);
+});
+
+test("on a wide screen the filters are open and apply on their own", async ({
+  page,
+  context,
+}) => {
+  await signInForTest(context, "member");
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/discover");
+  const filters = page.locator("#discover-filters");
+  await expect(filters).toBeVisible();
+  await filters.getByText("Horde", { exact: true }).click();
+  await expect(page).toHaveURL(/faction=horde/);
+  await expect(
+    page.getByRole("link", { name: "Remove filter Faction: Horde" }),
+  ).toBeVisible();
 });
 
 test("nobody gets past the first join screen without confirming they are 18 or older", async ({

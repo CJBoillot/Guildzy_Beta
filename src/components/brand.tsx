@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export function BetaBadge() {
   return (
-    <span className="rounded-full border border-accent px-2 py-0.5 text-xs font-semibold tracking-widest text-accent">
+    <span className="rounded-full border border-slate-400/50 bg-slate-900/50 px-2.5 py-0.5 text-xs font-semibold tracking-widest text-ink">
       BETA
     </span>
   );
@@ -18,7 +18,7 @@ export function Wordmark() {
         width={712}
         height={96}
         priority
-        className="h-6 w-auto"
+        className="h-7 w-auto drop-shadow-[0_0_10px_rgba(255,103,0,0.35)]"
       />
       <BetaBadge />
     </span>
@@ -35,7 +35,7 @@ export function Shield() {
         width={640}
         height={438}
         priority
-        className="h-auto w-44 max-w-full"
+        className="h-auto w-48 max-w-full drop-shadow-[0_10px_30px_rgba(37,99,235,0.35)]"
       />
       <BetaBadge />
     </span>

@@ -8,12 +8,12 @@ import { Nav } from "@/components/nav";
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="border-b border-line px-4 py-3">
+      <header className="border-b border-white/5 bg-slate-950/30 px-4 py-3 backdrop-blur md:px-6 md:py-4">
         <Wordmark />
       </header>
       <div className="flex min-w-0 flex-1 flex-col md:flex-row">
         <Nav />
-        <main className="mx-auto w-full max-w-2xl min-w-0 flex-1 px-4 pt-6 pb-24 md:pb-10">
+        <main className="mx-auto w-full max-w-4xl min-w-0 flex-1 px-4 pt-6 pb-28 md:px-8 md:pb-10">
           {children}
         </main>
       </div>

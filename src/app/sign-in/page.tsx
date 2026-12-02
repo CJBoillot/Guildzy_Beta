@@ -14,9 +14,9 @@ const MESSAGES: Record<string, string> = {
 export default function SignInPage({ searchParams }: PageProps<"/sign-in">) {
   return (
     <main className="flex flex-1 items-center justify-center px-5 py-16">
-      <section className="w-full max-w-md rounded-2xl border border-line bg-card p-8 text-center">
+      <section className="glass w-full max-w-md p-8 text-center">
         <Shield />
-        <h1 className="mt-6 text-xl font-semibold">Sign in</h1>
+        <h1 className="mt-6 text-2xl font-bold">Sign in</h1>
         <p className="mt-3 text-muted">
           Invited players sign in with Google. No password needed.
         </p>
@@ -24,10 +24,7 @@ export default function SignInPage({ searchParams }: PageProps<"/sign-in">) {
           <Notice searchParams={searchParams} />
         </Suspense>
         <form action={signInWithGoogle} className="mt-6">
-          <button
-            type="submit"
-            className="min-h-11 w-full rounded-full bg-accent px-6 py-3 font-semibold text-white"
-          >
+          <button type="submit" className="btn-primary w-full">
             Continue with Google
           </button>
         </form>
@@ -46,7 +43,7 @@ async function Notice({
   return (
     <p
       role="alert"
-      className="mt-5 rounded-xl border border-line bg-bg p-3 text-sm"
+      className="mt-5 rounded-xl border border-white/10 bg-slate-950/50 p-3 text-sm"
     >
       {message}
     </p>

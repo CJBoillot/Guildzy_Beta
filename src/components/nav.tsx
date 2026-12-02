@@ -25,9 +25,9 @@ export function Nav() {
   return (
     <nav
       aria-label="Main"
-      className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] md:static md:w-56 md:shrink-0 md:border-t-0 md:border-r md:bg-transparent md:pb-0"
+      className="fixed inset-x-3 bottom-3 z-10 mb-[env(safe-area-inset-bottom)] md:static md:inset-auto md:mb-0 md:w-56 md:shrink-0 md:p-3"
     >
-      <ul className="flex md:flex-col md:gap-1 md:p-3">
+      <ul className="glass flex p-1 md:flex-col md:gap-1 md:border-0 md:bg-none md:p-0 md:shadow-none md:backdrop-filter-none">
         {ITEMS.map((item) => {
           const active =
             pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -36,16 +36,16 @@ export function Nav() {
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-14 flex-col items-center justify-center gap-1 px-2 text-xs font-medium md:min-h-11 md:flex-row md:justify-start md:gap-3 md:rounded-xl md:px-3 md:text-sm ${
+                className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl px-2 text-xs font-medium transition-colors md:min-h-12 md:flex-row md:justify-start md:gap-3 md:px-4 md:text-base ${
                   active
-                    ? "text-accent md:bg-card"
-                    : "text-muted hover:text-ink"
+                    ? "border border-blue-400/60 bg-gradient-to-b from-blue-500/35 to-blue-700/25 text-ink shadow-[0_0_22px_-4px_rgba(59,130,246,0.85),inset_0_1px_0_rgba(255,255,255,0.18)]"
+                    : "border border-transparent text-muted hover:text-ink"
                 }`}
               >
                 <svg
                   viewBox="0 0 24 24"
                   aria-hidden="true"
-                  className="h-6 w-6 shrink-0 fill-current"
+                  className={`h-6 w-6 shrink-0 fill-current ${active ? "text-blue-300" : ""}`}
                 >
                   <path d={item.icon} />
                 </svg>

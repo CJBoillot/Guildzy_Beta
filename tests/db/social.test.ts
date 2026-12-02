@@ -119,8 +119,19 @@ describe.skipIf(!sql)("friends and messages", () => {
     const b = await member("Reader");
     const c = await member("Stranger");
     await friends(a, b);
+    const [wow] = await sql!<
+      { id: string }[]
+    >`select id from games where slug = 'wow-forever'`;
+    await sql!`insert into player_games (player_id, game_id, is_main) values (${b.id}, ${wow.id}, true)`;
+    await sql!`insert into characters (player_id, game_id, first_name, surname, is_main) values
+      (${b.id}, ${wow.id}, 'Lumen', 'Dawn', true), (${b.id}, ${wow.id}, 'Alt', null, false)`;
     const chat = (await loadConversation(sql!, a.id, b.handle, 50))!;
     expect(chat.messages).toEqual([]);
+    expect(chat.friend.displayName).toBe("Reader");
+    expect(chat.friend.mainCharacter).toBe("Lumen Dawn");
+    expect(
+      (await loadConversation(sql!, b.id, a.handle, 50))!.friend.mainCharacter,
+    ).toBeNull();
     expect(await loadConversation(sql!, c.id, b.handle, 50)).toBeNull();
 
     expect(

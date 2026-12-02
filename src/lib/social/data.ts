@@ -292,7 +292,12 @@ export type ChatMessage = {
 };
 export type Conversation = {
   friendshipId: string;
-  friend: Person & { online: boolean; lastSeen: string | null };
+  friend: Person & {
+    online: boolean;
+    lastSeen: string | null;
+    /** Name of their main character in their main game, if they have one. */
+    mainCharacter: string | null;
+  };
   messages: ChatMessage[];
   /** When the friend last read the chat; drives "Seen". */
   friendReadAt: string | null;
@@ -314,6 +319,7 @@ export async function loadConversation(
       handle: string;
       display_name: string;
       avatar: string | null;
+      main_character: string | null;
       online: boolean;
       last_seen: string | null;
       friend_read_at: string | null;
@@ -322,6 +328,10 @@ export async function loadConversation(
     }[]
   >`
     select f.id as friendship_id, p.id, p.handle, p.display_name, p.avatar,
+      (select c.first_name || coalesce(' ' || c.surname, '')
+        from characters c
+        join player_games pg on pg.player_id = c.player_id and pg.game_id = c.game_id and pg.is_main
+        where c.player_id = p.id and c.is_main limit 1) as main_character,
       (p.show_online and p.last_seen_at > now() - ${ONLINE_WINDOW}::interval) is true as online,
       case when p.show_online then p.last_seen_at end as last_seen,
       case when f.player_a = ${me} then f.b_read_at else f.a_read_at end as friend_read_at,
@@ -346,6 +356,7 @@ export async function loadConversation(
       handle: row.handle,
       displayName: row.display_name,
       avatar: row.avatar,
+      mainCharacter: row.main_character,
       online: row.online,
       lastSeen: row.last_seen,
     },

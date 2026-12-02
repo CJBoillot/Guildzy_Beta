@@ -105,10 +105,10 @@ export function MessageRow({
         {after}
       </div>
       {has ? (
-        // Small pills tucked under the bubble. Each button keeps a full-size
-        // tap area; only the pill inside it is drawn small.
+        // Bare emoji tucked under the bubble. In a chat between two people a
+        // count adds nothing, so there is none; your own get a soft glow.
         <ul
-          className={`-mt-2.5 -mb-1.5 flex flex-wrap ${mine ? "justify-end pr-1" : "pl-1"}`}
+          className={`-mt-2 -mb-1.5 flex flex-wrap items-center ${mine ? "justify-end" : ""}`}
         >
           {reactions.map((r) => (
             <li key={r.emoji}>
@@ -117,40 +117,22 @@ export function MessageRow({
                 disabled={busy}
                 onClick={() => toggle(r.emoji)}
                 aria-pressed={r.mine}
-                aria-label={`${NAMES[r.emoji] ?? "reaction"}, ${r.count}. ${r.mine ? "Tap to remove yours" : "Tap to add yours"}`}
-                className="group flex min-h-11 items-center px-0.5"
+                aria-label={`${NAMES[r.emoji] ?? "reaction"}. ${r.mine ? "Tap to remove yours" : "Tap to add yours"}`}
+                title={r.mine ? "Tap to remove yours" : "Tap to add yours"}
+                className="flex min-h-11 w-8 items-center justify-center text-xl leading-none transition-transform hover:scale-125"
               >
                 <span
                   aria-hidden="true"
-                  className={`flex h-7 items-center gap-1 rounded-full border px-2 text-[0.8rem] font-medium backdrop-blur transition-transform group-hover:scale-105 ${
-                    r.mine
-                      ? "border-orange-400/80 bg-[#2a1a12] text-orange-100 shadow-[0_0_10px_-2px_rgba(249,115,22,0.85)]"
-                      : "border-slate-400/30 bg-[#16203a] text-slate-200"
-                  }`}
+                  className={
+                    r.mine ? "drop-shadow-[0_0_6px_rgba(249,115,22,0.95)]" : ""
+                  }
                 >
-                  <span className="text-sm leading-none">{r.emoji}</span>
-                  {r.count}
+                  {r.emoji}
                 </span>
               </button>
             </li>
           ))}
-          <li>
-            <button
-              type="button"
-              onClick={() => setPicking(!picking)}
-              aria-expanded={picking}
-              aria-label="Add a reaction"
-              title="Add a reaction"
-              className="group flex min-h-11 min-w-11 items-center justify-center"
-            >
-              <span
-                aria-hidden="true"
-                className="flex h-7 w-7 items-center justify-center rounded-full border border-slate-400/30 bg-[#16203a] text-base leading-none text-muted group-hover:text-ink"
-              >
-                +
-              </span>
-            </button>
-          </li>
+          <li>{add}</li>
         </ul>
       ) : null}
       {picker}

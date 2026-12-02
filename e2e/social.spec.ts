@@ -63,6 +63,16 @@ test("friend request, accept, chat, unread badge, seen, friends-only reveal", as
   await expect(member.getByText("Hello from the member")).toBeVisible();
   await expect(member.getByText("Seen", { exact: true })).toHaveCount(0);
   await noSidewaysScroll(member);
+  // The header shows the display name with the main character under it,
+  // and the day is marked above the first message.
+  await expect(member.locator("h1:visible")).toHaveText(
+    "Otherplayerwithaverylongname",
+  );
+  await expect(
+    member.locator("header").getByText("Emberwick Sootfall"),
+  ).toBeVisible();
+  await expect(member.getByRole("separator")).toHaveCount(1);
+  await expect(member.getByRole("separator")).toContainText(/^Today, /);
 
   // Other gets an unread count, opens the chat, replies.
   await other.goto("/inbox");
@@ -98,23 +108,25 @@ test("friend request, accept, chat, unread badge, seen, friends-only reveal", as
   await other.getByRole("button", { name: "Add a reaction" }).last().click();
   await other.getByRole("button", { name: "React with fire" }).click();
   await expect(
-    other.getByRole("button", { name: /^fire, 1\. Tap to remove yours/ }),
+    other.getByRole("button", { name: /^fire\. Tap to remove yours/ }),
   ).toBeVisible();
   await noSidewaysScroll(other);
   await member.reload();
   const theirs = member.getByRole("button", {
-    name: /^fire, 1\. Tap to add yours/,
+    name: /^fire\. Tap to add yours/,
   });
   await expect(theirs).toBeVisible();
   await theirs.click();
   await expect(
-    member.getByRole("button", { name: /^fire, 2\. Tap to remove yours/ }),
+    member.getByRole("button", { name: /^fire\. Tap to remove yours/ }),
   ).toBeVisible();
   await member.getByRole("button", { name: "Add a reaction" }).first().click();
   await member.getByRole("button", { name: "Add a reaction" }).first().click();
-  await member.getByRole("button", { name: /^fire, 2/ }).click();
+  await member
+    .getByRole("button", { name: /^fire\. Tap to remove yours/ })
+    .click();
   await expect(
-    member.getByRole("button", { name: /^fire, 1\. Tap to add yours/ }),
+    member.getByRole("button", { name: /^fire\. Tap to add yours/ }),
   ).toBeVisible();
 
   // Unread is cleared for the one who opened it.

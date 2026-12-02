@@ -1,11 +1,11 @@
-import { Suspense } from "react";
+import { Fragment, Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Avatar } from "@/components/avatar";
 import { PersonMenu, ReportMessage } from "@/components/person-menu";
 import { MessageRow } from "@/components/message-row";
 import { LiveChat } from "@/components/live-chat";
-import { LocalTime } from "@/components/local-time";
+import { DayDivider, LocalTime } from "@/components/local-time";
 import { inputClass } from "@/components/form";
 import { getSql } from "@/db/client";
 import { requireMember } from "@/lib/auth";
@@ -92,7 +92,12 @@ async function Chat({ params, searchParams }: PageProps<"/inbox/[handle]">) {
               {friend.displayName}
             </Link>
           </h1>
-          <p className="flex items-center gap-2 text-sm text-muted">
+          {friend.mainCharacter ? (
+            <p className="text-sm break-words text-slate-300">
+              {friend.mainCharacter}
+            </p>
+          ) : null}
+          <p className="flex items-center gap-2 text-xs text-muted">
             {friend.online ? (
               <>
                 <span
@@ -143,36 +148,38 @@ async function Chat({ params, searchParams }: PageProps<"/inbox/[handle]">) {
             You&apos;re friends now. Say hello and sort out when to play.
           </p>
         ) : null}
-        {messages.map((m) => (
-          <MessageRow
-            key={m.id}
-            messageId={m.id}
-            mine={m.mine}
-            reactions={m.reactions}
-            after={
-              !m.mine ? (
-                <ReportMessage
-                  id={friend.id}
-                  name={friend.displayName}
-                  back={here}
-                  messageId={m.id}
-                />
-              ) : null
-            }
-          >
-            <div
-              className={`max-w-[78%] min-w-0 rounded-2xl px-4 py-2.5 ${
-                m.mine
-                  ? "rounded-br-md bg-blue-600/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
-                  : "glass rounded-bl-md"
-              }`}
+        {messages.map((m, i) => (
+          <Fragment key={m.id}>
+            <DayDivider iso={m.at} previous={messages[i - 1]?.at ?? null} />
+            <MessageRow
+              messageId={m.id}
+              mine={m.mine}
+              reactions={m.reactions}
+              after={
+                !m.mine ? (
+                  <ReportMessage
+                    id={friend.id}
+                    name={friend.displayName}
+                    back={here}
+                    messageId={m.id}
+                  />
+                ) : null
+              }
             >
-              <p className="break-words whitespace-pre-line">{m.body}</p>
-              <p className="mt-1 text-right text-xs text-muted">
-                <LocalTime iso={m.at} />
-              </p>
-            </div>
-          </MessageRow>
+              <div
+                className={`max-w-[78%] min-w-0 rounded-2xl px-4 py-2.5 ${
+                  m.mine
+                    ? "rounded-br-md bg-blue-600/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
+                    : "glass rounded-bl-md"
+                }`}
+              >
+                <p className="break-words whitespace-pre-line">{m.body}</p>
+                <p className="mt-1 text-right text-xs text-muted">
+                  <LocalTime iso={m.at} style="clock" />
+                </p>
+              </div>
+            </MessageRow>
+          </Fragment>
         ))}
         {seen ? <p className="text-right text-xs text-muted">Seen</p> : null}
         <div id="chat-end" />

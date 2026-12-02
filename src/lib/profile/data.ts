@@ -1,6 +1,5 @@
 import type postgres from "postgres";
 import type { Role } from "@/db/schema";
-import { ageBracket, ageOn } from "./age";
 import { completeness } from "./completeness";
 import type { Answers, Character, GameDef, PlayerGame, Profile } from "./types";
 
@@ -43,7 +42,7 @@ type Row = {
   display_name: string;
   handle: string;
   joined_at: Date;
-  date_of_birth: string | null;
+  age_bracket: string | null;
   gender: string | null;
   style_competitive: number | null;
   style_talkative: number | null;
@@ -107,8 +106,7 @@ function toProfile(r: Row): Profile {
     displayName: r.display_name,
     handle: r.handle,
     joinedAt: new Date(r.joined_at).toISOString(),
-    dateOfBirth: r.date_of_birth,
-    ageBracket: r.date_of_birth ? ageBracket(ageOn(r.date_of_birth)) : null,
+    ageBracket: r.age_bracket,
     gender: r.gender,
     style,
     bio: r.bio,
@@ -135,7 +133,7 @@ export async function loadProfile(
     "id" in by ? sql`p.id = ${by.id}` : sql`p.handle = ${by.handle}`;
   const rows = await sql<Row[]>`
     select p.id, p.role, p.display_name, p.handle, p.joined_at,
-      p.date_of_birth::text as date_of_birth, p.gender,
+      p.age_bracket, p.gender,
       p.style_competitive, p.style_talkative, p.style_silly,
       p.bio, p.pronouns, p.voice, p.discord, p.enjoys, p.group_sizes,
       p.mentor_teach, p.mentor_learn, p.hidden, p.completeness,

@@ -4,26 +4,24 @@ import { redirect } from "next/navigation";
 import { getSql } from "@/db/client";
 import { requireViewer } from "@/lib/auth";
 import { str } from "@/lib/form";
-import { ageOn, isValidBirthDate } from "@/lib/profile/age";
 import { refreshCompleteness } from "@/lib/profile/data";
 import { cleanDisplayName, slugifyHandle } from "@/lib/profile/validate";
 
-/** Join, screen 1: accept the terms and pass the 18+ check. */
+/**
+ * Join, screen 1: confirm being 18 or older and accept the terms. This is
+ * the player's own statement; no date of birth is asked for or stored.
+ */
 export async function confirmAge(form: FormData) {
   const viewer = await requireViewer();
   const sql = getSql();
   if (!sql) redirect("/join?error=unavailable");
 
+  // Guildzy is for adults. Without this, nothing is saved.
+  if (form.get("adult") !== "on") redirect("/join?error=adult");
   if (form.get("terms") !== "on") redirect("/join?error=terms");
-  const dob = str(form, "dob") ?? "";
-  if (!isValidBirthDate(dob)) redirect("/join?error=date");
-  // Guildzy is for adults. Nothing about an under-18 visitor is stored.
-  if (ageOn(dob) < 18) redirect("/join?error=under18");
 
   await sql`
-    update players
-       set date_of_birth = ${dob}, terms_accepted_at = now()
-     where id = ${viewer.id}
+    update players set terms_accepted_at = now() where id = ${viewer.id}
   `;
   redirect("/join");
 }

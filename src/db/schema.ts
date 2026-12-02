@@ -70,12 +70,15 @@ export const players = pgTable(
     // Tier 1: required to join.
     displayName: text("display_name"),
     handle: text("handle").unique(),
+    /** No longer collected; joining asks only "are you 18 or older?". */
     dateOfBirth: date("date_of_birth"),
     termsAcceptedAt: timestamp("terms_accepted_at", { withTimezone: true }),
     joinedAt: timestamp("joined_at", { withTimezone: true }),
 
     // Tier 2: basics that help search.
     gender: text("gender"),
+    /** A range the player picks. Exact age is never asked for. */
+    ageBracket: text("age_bracket"),
     styleCompetitive: smallint("style_competitive"),
     styleTalkative: smallint("style_talkative"),
     styleSilly: smallint("style_silly"),

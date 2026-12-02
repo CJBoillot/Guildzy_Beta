@@ -33,7 +33,7 @@ test("a member sees their own hidden fields, another member does not", async ({
   ).toBeVisible();
   const html = await page.content();
   expect(html).not.toContain("Woman");
-  expect(html).not.toContain("1985");
+  expect(html).not.toContain("45 to 54");
   expect(html).not.toContain("e2e-other@example.test");
   await expect(
     page
@@ -56,16 +56,20 @@ test("discover lists other members and not the viewer", async ({
   ).toHaveCount(0);
 });
 
-test("someone under 18 is refused and nothing is saved", async ({
+test("nobody gets past the first join screen without confirming they are 18 or older", async ({
   page,
   context,
 }) => {
   await signInForTest(context, "new");
   await page.goto("/discover");
   await expect(page).toHaveURL(/\/join$/);
-  const year = new Date().getUTCFullYear() - 17;
-  await page.getByLabel("Date of birth").fill(`${year}-06-15`);
-  await page.getByRole("checkbox").check();
+  await expect(page.getByText("Are you over 18?")).toBeVisible();
+  // Tick the terms only, and switch off the browser's own check so the
+  // request reaches the server.
+  await page.getByRole("checkbox", { name: /I agree/ }).check();
+  await page
+    .locator("input[name=adult]")
+    .evaluate((el) => el.removeAttribute("required"));
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(page.locator("main [role=alert]")).toContainText("18 and over");
   await expect(
@@ -80,8 +84,8 @@ test("a new player joins in two steps and lands on a 30% profile, then builds it
   await signInForTest(context, "new");
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto("/join");
-  await page.getByLabel("Date of birth").fill("1992-03-04");
-  await page.getByRole("checkbox").check();
+  await page.getByRole("checkbox", { name: "Yes, I am 18 or older" }).check();
+  await page.getByRole("checkbox", { name: /I agree/ }).check();
   await page.getByRole("button", { name: "Continue" }).click();
 
   await expect(page.getByRole("heading", { name: "Almost in" })).toBeVisible();
@@ -127,6 +131,7 @@ test("a new player joins in two steps and lands on a 30% profile, then builds it
 
   const about = page.locator("#about");
   await about.getByText("Prefer not to say", { exact: true }).click();
+  await about.getByText("25 to 34", { exact: true }).click();
   await about.getByRole("checkbox", { name: /set my play style/ }).check();
   await page.getByRole("button", { name: "Save about you" }).click();
   await expect(page.locator("main [role=status]")).toContainText("Saved");

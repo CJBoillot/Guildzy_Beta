@@ -25,14 +25,14 @@ export default async function globalSetup() {
       { id: string }[]
     >`select id from games where slug = 'wow-forever'`;
     await sql`
-      insert into players (id, email, display_name, handle, date_of_birth, terms_accepted_at, joined_at,
+      insert into players (id, email, display_name, handle, age_bracket, terms_accepted_at, joined_at,
         gender, style_competitive, style_talkative, style_silly, bio, enjoys, group_sizes,
         mentor_teach, mentor_learn, voice, completeness)
       values
-        (${MEMBER}, 'e2e-member@example.test', 'Testy McTestface', 'testy-mctestface', '1990-05-01', now(), now(),
+        (${MEMBER}, 'e2e-member@example.test', 'Testy McTestface', 'testy-mctestface', '35-44', now(), now(),
          'man', 70, 55, 60, 'A returning healer who writes rather long bios to check that text wraps properly on a small phone screen.',
          '{group_pve,story}', '{small,large}', true, false, 'sometimes', 80),
-        (${OTHER}, 'e2e-other@example.test', 'Otherplayerwithaverylongname', 'other-player', '1985-01-15', now(), now(),
+        (${OTHER}, 'e2e-other@example.test', 'Otherplayerwithaverylongname', 'other-player', '45-54', now(), now(),
          'woman', 20, 80, 40, 'Bio of the other player.', '{pvp}', '{duo}', false, true, 'always', 70)
     `;
     await sql`insert into players (id, email) values (${NEWCOMER}, 'e2e-new@example.test')`;

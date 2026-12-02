@@ -6,7 +6,7 @@ import type { Profile } from "./types";
  * so it never reaches the browser.
  *
  * Always visible: display name, handle, the main character, completeness.
- * Never visible to others: date of birth and the list of hidden fields.
+ * Never visible to others: the list of hidden fields.
  */
 export function canSee(
   viewerId: string,
@@ -22,7 +22,6 @@ export function visibleTo(viewerId: string, profile: Profile): Profile {
   const see = (field: string) => canSee(viewerId, profile, field);
   return {
     ...profile,
-    dateOfBirth: null,
     hidden: [],
     ageBracket: see("age_bracket") ? profile.ageBracket : null,
     gender: see("gender") ? profile.gender : null,

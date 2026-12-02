@@ -13,9 +13,8 @@ export const metadata = { title: "Join · Guildzy" };
 
 const ERRORS: Record<string, string> = {
   terms: "Please accept the terms to continue.",
-  date: "That date of birth doesn't look right. Please check it.",
-  under18:
-    "Guildzy is for players aged 18 and over, so we can't create a profile for you.",
+  adult:
+    "Guildzy is for players aged 18 and over. Please confirm your age to continue.",
   name: "Choose a display name of 3 to 24 letters or numbers.",
   game: "Please pick a game.",
   unavailable:
@@ -68,19 +67,18 @@ async function Steps({
         </p>
         {notice}
         <form action={confirmAge}>
-          <Field
-            label="Date of birth"
-            hint="Guildzy is for adults. Your date of birth is never shown to anyone; other players can only ever see an age range, and only if you allow it."
-          >
-            <input
-              type="date"
-              name="dob"
-              required
-              className={inputClass}
-              aria-label="Date of birth"
-            />
+          <Field label="Are you over 18?" hint="Guildzy is for adults only.">
+            <label className="flex min-h-11 cursor-pointer items-center gap-3">
+              <input
+                type="checkbox"
+                name="adult"
+                required
+                className="h-5 w-5 shrink-0 accent-blue-500"
+              />
+              <span>Yes, I am 18 or older</span>
+            </label>
           </Field>
-          <label className="mt-5 flex min-h-11 cursor-pointer items-start gap-3">
+          <label className="mt-3 flex min-h-11 cursor-pointer items-start gap-3">
             <input
               type="checkbox"
               name="terms"

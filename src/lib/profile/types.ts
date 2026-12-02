@@ -41,8 +41,7 @@ export type Profile = {
   displayName: string;
   handle: string;
   joinedAt: string;
-  /** Present only for the owner. */
-  dateOfBirth: string | null;
+  /** One of the AGE_BRACKETS values, picked by the player. */
   ageBracket: string | null;
   gender: string | null;
   style: { competitive: number; talkative: number; silly: number } | null;

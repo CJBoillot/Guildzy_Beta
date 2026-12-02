@@ -1,6 +1,5 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { ageBracket, ageOn, isValidBirthDate } from "@/lib/profile/age";
 import { completeness } from "@/lib/profile/completeness";
 import { canSee, visibleTo } from "@/lib/profile/privacy";
 import type { GameDef, Profile } from "@/lib/profile/types";
@@ -19,8 +18,7 @@ const base: Profile = {
   displayName: "Codipherus",
   handle: "codipherus",
   joinedAt: "2026-12-02T00:00:00.000Z",
-  dateOfBirth: "1990-05-01",
-  ageBracket: "35 to 44",
+  ageBracket: null,
   gender: null,
   style: null,
   bio: null,
@@ -63,6 +61,7 @@ const alt = {
 const full: Profile = {
   ...base,
   gender: "man",
+  ageBracket: "35-44",
   style: { competitive: 70, talkative: 50, silly: 60 },
   bio: "Hi",
   pronouns: "he/him",
@@ -83,30 +82,6 @@ const full: Profile = {
   ],
   characters: [main, alt],
 };
-
-describe("age", () => {
-  const today = new Date(Date.UTC(2026, 11, 2));
-  it("turns 18 on the birthday, not the day before", () => {
-    expect(ageOn("2008-12-02", today)).toBe(18);
-    expect(ageOn("2008-12-03", today)).toBe(17);
-  });
-  it("handles a leap-day birthday", () => {
-    expect(ageOn("2008-02-29", new Date(Date.UTC(2026, 1, 28)))).toBe(17);
-    expect(ageOn("2008-02-29", new Date(Date.UTC(2026, 2, 1)))).toBe(18);
-  });
-  it("rejects impossible and future dates", () => {
-    expect(isValidBirthDate("2001-02-30", today)).toBe(false);
-    expect(isValidBirthDate("2030-01-01", today)).toBe(false);
-    expect(isValidBirthDate("1800-01-01", today)).toBe(false);
-    expect(isValidBirthDate("01/02/1990", today)).toBe(false);
-    expect(isValidBirthDate("1990-05-01", today)).toBe(true);
-  });
-  it("shows only a range", () => {
-    expect(ageBracket(18)).toBe("18 to 24");
-    expect(ageBracket(35)).toBe("35 to 44");
-    expect(ageBracket(70)).toBe("55 and over");
-  });
-});
 
 describe("completeness", () => {
   it("is 30 for someone who has only joined", () => {
@@ -133,6 +108,7 @@ describe("completeness", () => {
     const c = completeness({
       ...base,
       gender: "man",
+      ageBracket: "25-34",
       style: { competitive: 1, talkative: 2, silly: 3 },
       games: [
         {
@@ -164,11 +140,10 @@ describe("privacy", () => {
     expect(seen.bio).toBe("Hi");
     expect(seen.games[0].details.region).toBe("us");
   });
-  it("never passes on the date of birth or the hidden list", () => {
-    const seen = visibleTo("b", { ...full, hidden: [] });
-    expect(seen.dateOfBirth).toBeNull();
+  it("never passes on the list of hidden fields", () => {
+    const seen = visibleTo("b", full);
     expect(seen.hidden).toEqual([]);
-    expect(JSON.stringify(seen)).not.toContain("1990-05-01");
+    expect(JSON.stringify(seen)).not.toContain("35-44");
   });
   it("hides region, experience, looking-for and alts when asked", () => {
     const seen = visibleTo("b", {

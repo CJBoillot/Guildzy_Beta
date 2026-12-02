@@ -16,8 +16,8 @@ async function member(name: string) {
   const id = randomUUID();
   const handle = `${name}-${tag}`.toLowerCase();
   await sql!`
-    insert into players (id, email, display_name, handle, date_of_birth, terms_accepted_at, joined_at)
-    values (${id}, ${handle + "@example.test"}, ${name}, ${handle}, '1990-05-01', now(), now())
+    insert into players (id, email, display_name, handle, age_bracket, terms_accepted_at, joined_at)
+    values (${id}, ${handle + "@example.test"}, ${name}, ${handle}, '35-44', now(), now())
   `;
   return { id, handle };
 }
@@ -42,19 +42,19 @@ describe.skipIf(!sql)("profile data", () => {
     const [wow] = await loadGames(sql!);
     const { id, handle } = await member("Loader");
     await sql!`insert into player_games (player_id, game_id, is_main) values (${id}, ${wow.id}, true)`;
-    expect(await refreshCompleteness(sql!, id)).toBe(30);
+    expect(await refreshCompleteness(sql!, id)).toBe(36);
 
     await sql!`
       insert into characters (player_id, game_id, first_name, surname, is_main, details)
       values (${id}, ${wow.id}, 'Lumen', 'Dawn', true, ${sql!.json({ class: "priest", role: ["healer"], faction: "alliance", ruleset: "normal" })})
     `;
-    expect(await refreshCompleteness(sql!, id)).toBe(38);
+    expect(await refreshCompleteness(sql!, id)).toBe(43);
 
     const byHandle = await loadProfile(sql!, { handle });
     expect(byHandle?.id).toBe(id);
     expect(byHandle?.characters[0].details.class).toBe("priest");
-    expect(byHandle?.ageBracket).toBe("35 to 44");
-    expect(byHandle?.completeness).toBe(38);
+    expect(byHandle?.ageBracket).toBe("35-44");
+    expect(byHandle?.completeness).toBe(43);
   });
 
   it("does not load someone who has not finished joining", async () => {

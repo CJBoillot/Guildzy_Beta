@@ -7,7 +7,7 @@ export type Account = {
   role: Role;
   displayName: string | null;
   handle: string | null;
-  /** Accepted the terms and passed the age check (first join screen). */
+  /** Confirmed being 18 or older and accepted the terms (first join screen). */
   ageChecked: boolean;
   /** Finished Tier 1: has a display name and a main game. */
   joined: boolean;
@@ -42,7 +42,7 @@ export async function findAccount(
 ): Promise<Account | null> {
   const rows = await sql<AccountRow[]>`
     select id, email, role, display_name, handle,
-      (terms_accepted_at is not null and date_of_birth is not null) as age_checked,
+      (terms_accepted_at is not null) as age_checked,
       (joined_at is not null) as joined
     from players where id = ${userId}
   `;
@@ -64,7 +64,7 @@ export async function claimAccount(
   const rows = await sql<AccountRow[]>`
     with existing as (
       select id, email, role, display_name, handle,
-        (terms_accepted_at is not null and date_of_birth is not null) as age_checked,
+        (terms_accepted_at is not null) as age_checked,
         (joined_at is not null) as joined
       from players where id = ${userId}
     ),

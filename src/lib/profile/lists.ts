@@ -65,6 +65,14 @@ export const GENDER = [
   { value: "undisclosed", label: "Prefer not to say" },
 ] as const;
 
+export const AGE_BRACKETS = [
+  { value: "18-24", label: "18 to 24" },
+  { value: "25-34", label: "25 to 34" },
+  { value: "35-44", label: "35 to 44" },
+  { value: "45-54", label: "45 to 54" },
+  { value: "55+", label: "55 and over" },
+] as const;
+
 /** Fields a player can hide from other players, with their starting state. */
 export const HIDEABLE = [
   { key: "gender", label: "Gender" },

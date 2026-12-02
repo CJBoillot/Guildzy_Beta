@@ -33,7 +33,7 @@ export function completeness(profile: Profile): Completeness {
       label: "Display name",
       done: filled(profile.displayName),
     },
-    { key: "age", label: "Age check", done: true },
+    { key: "age", label: "Over 18", done: true },
     { key: "email", label: "Email", done: true },
     { key: "main_game", label: "Main game", done: !!main },
   ];
@@ -63,6 +63,11 @@ export function completeness(profile: Profile): Completeness {
       key: "gender",
       label: "Answer the gender question",
       done: filled(profile.gender),
+    },
+    {
+      key: "age_bracket",
+      label: "Pick your age range",
+      done: filled(profile.ageBracket),
     },
   ];
   const t3: TierItem[] = [

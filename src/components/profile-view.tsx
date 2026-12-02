@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { completeness } from "@/lib/profile/completeness";
 import {
+  AGE_BRACKETS,
   ENJOYS,
   EXPERIENCE,
   GENDER,
@@ -451,7 +452,7 @@ export function ProfileView({
               ) : null}
               {profile.ageBracket ? (
                 <Row label="Age">
-                  {profile.ageBracket}
+                  {labelOf(AGE_BRACKETS, profile.ageBracket)}
                   {isOwner && profile.hidden.includes("age_bracket") ? (
                     <Hidden />
                   ) : null}

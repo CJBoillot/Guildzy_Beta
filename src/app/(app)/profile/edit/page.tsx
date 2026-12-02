@@ -14,6 +14,7 @@ import { getSql } from "@/db/client";
 import { requireMember } from "@/lib/auth";
 import { loadGames, loadProfile } from "@/lib/profile/data";
 import {
+  AGE_BRACKETS,
   ENJOYS,
   EXPERIENCE,
   GENDER,
@@ -330,14 +331,19 @@ async function Forms({
           <HideToggle field="gender" label="gender" hidden={profile.hidden} />
           <Field
             label="Age range"
-            hint={`Other players can only ever see a range${profile.ageBracket ? ` (yours is ${profile.ageBracket})` : ""}, never your date of birth.`}
+            hint="Pick a range. Guildzy never asks for your exact age, and this stays hidden unless you choose to show it."
           >
-            <HideToggle
-              field="age_bracket"
-              label="age range"
-              hidden={profile.hidden}
+            <Chips
+              name="age_bracket"
+              options={AGE_BRACKETS}
+              selected={profile.ageBracket ? [profile.ageBracket] : []}
             />
           </Field>
+          <HideToggle
+            field="age_bracket"
+            label="age range"
+            hidden={profile.hidden}
+          />
           <Field label="Play style" hint="Drag each one to where you sit.">
             <Scale
               name="style_competitive"

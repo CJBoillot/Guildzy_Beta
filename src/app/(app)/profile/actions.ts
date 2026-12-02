@@ -6,6 +6,7 @@ import { requireMember } from "@/lib/auth";
 import { list, str, yesNo } from "@/lib/form";
 import { loadGames, refreshCompleteness } from "@/lib/profile/data";
 import {
+  AGE_BRACKETS,
   ENJOYS,
   EXPERIENCE,
   GENDER,
@@ -71,6 +72,7 @@ export async function saveAbout(form: FormData) {
   await sql`
     update players set
       gender = ${gender},
+      age_bracket = ${pickOne(AGE_BRACKETS, str(form, "age_bracket"))},
       style_competitive = ${styleSet ? scales[0] : null},
       style_talkative = ${styleSet ? scales[1] : null},
       style_silly = ${styleSet ? scales[2] : null},

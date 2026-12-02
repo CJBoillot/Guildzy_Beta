@@ -36,8 +36,7 @@ async function Mine() {
       <section className="glass mt-5 p-6">
         <h2 className="text-xl font-bold">Account</h2>
         <p className="mt-2 break-words text-muted">
-          Signed in as {viewer.email}. Only you can see your email and date of
-          birth.
+          Signed in as {viewer.email}. Only you can see your email.
         </p>
         {role ? (
           <p className="mt-3">

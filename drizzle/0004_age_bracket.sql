@@ -1,0 +1,1 @@
+ALTER TABLE "players" ADD COLUMN "age_bracket" text;

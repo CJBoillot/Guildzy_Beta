@@ -32,8 +32,15 @@ export async function GET() {
       return samples;
     });
     const latency = judgeLatency(samplesMs);
+    const migrations = await countMigrations(sql);
     return Response.json(
-      { ok: latency.withinBudget, database: "connected", region, latency },
+      {
+        ok: latency.withinBudget,
+        database: "connected",
+        region,
+        migrations,
+        latency,
+      },
       {
         status: 200,
         headers: {
@@ -51,6 +58,18 @@ export async function GET() {
       { ok: false, database: "unreachable", reason, region },
       { status: 503, headers: { "Cache-Control": "no-store" } },
     );
+  }
+}
+
+/** How many migrations this schema has applied; null before the first run. */
+async function countMigrations(
+  sql: NonNullable<ReturnType<typeof getSql>>,
+): Promise<number | null> {
+  try {
+    const rows = await sql`select count(*)::int as n from _migrations`;
+    return rows[0].n as number;
+  } catch {
+    return null;
   }
 }
 

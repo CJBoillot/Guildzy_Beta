@@ -23,7 +23,9 @@ if (!/^[a-z_][a-z0-9_]*$/.test(schema)) {
 const sql = postgres(url, {
   prepare: false,
   max: 1,
-  connection: { search_path: schema },
+  // Poolers can refuse start-up parameters they do not know, so the search
+  // path is only sent for non-default schemas.
+  ...(schema === "public" ? {} : { connection: { search_path: schema } }),
   onnotice: () => {},
 });
 

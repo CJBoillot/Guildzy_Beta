@@ -47,6 +47,7 @@ type Row = {
   id: string;
   role: Role;
   display_name: string;
+  avatar: string | null;
   handle: string;
   joined_at: Date;
   age_bracket: string | null;
@@ -121,6 +122,7 @@ function toProfile(r: Row): Profile {
     id: r.id,
     role: r.role,
     displayName: r.display_name,
+    avatar: r.avatar,
     handle: r.handle,
     joinedAt: new Date(r.joined_at).toISOString(),
     ageBracket: r.age_bracket,
@@ -178,7 +180,7 @@ export async function loadProfileAs(
   const where =
     "id" in by ? sql`p.id = ${by.id}` : sql`p.handle = ${by.handle}`;
   const rows = await sql<Row[]>`
-    select p.id, p.role, p.display_name, p.handle, p.joined_at,
+    select p.id, p.role, p.display_name, p.handle, p.avatar, p.joined_at,
       p.age_bracket, p.gender,
       p.style_competitive, p.style_talkative, p.style_silly,
       p.bio, p.pronouns, p.voice, p.discord, p.country, p.state, p.postal_code,

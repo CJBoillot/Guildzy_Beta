@@ -219,6 +219,7 @@ seeds.forEach((s, i) => {
     mentorTeach: s.mentor_teach,
     mentorLearn: s.mentor_learn,
     hidden: s.hidden,
+    avatar: "preset:knight",
     friendsOnly: [],
     showOnline: true,
     completeness: 0,

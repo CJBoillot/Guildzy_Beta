@@ -47,13 +47,13 @@ describe.skipIf(!sql)("profile data", () => {
       insert into characters (player_id, game_id, first_name, surname, is_main, details)
       values (${id}, ${wow.id}, 'Lumen', 'Dawn', true, ${sql!.json({ class: "priest", role: ["healer"], faction: "alliance", ruleset: "normal" })})
     `;
-    expect(await refreshCompleteness(sql!, id)).toBe(43);
+    expect(await refreshCompleteness(sql!, id)).toBe(41);
 
     const byHandle = await loadProfile(sql!, { handle });
     expect(byHandle?.id).toBe(id);
     expect(byHandle?.characters[0].details.class).toBe("priest");
     expect(byHandle?.ageBracket).toBe("35-44");
-    expect(byHandle?.completeness).toBe(43);
+    expect(byHandle?.completeness).toBe(41);
   });
 
   it("does not load someone who has not finished joining", async () => {

@@ -206,7 +206,12 @@ export async function reportPlayer(
   return rows.length > 0;
 }
 
-export type Person = { id: string; handle: string; displayName: string };
+export type Person = {
+  id: string;
+  handle: string;
+  displayName: string;
+  avatar: string | null;
+};
 export type InboxRequest = Person & {
   requestId: string;
   note: string | null;
@@ -240,18 +245,18 @@ export async function loadInbox(sql: Sql, me: string): Promise<Inbox> {
     select
       coalesce((select json_agg(json_build_object(
           'requestId', r.id, 'note', r.note, 'at', r.created_at,
-          'id', p.id, 'handle', p.handle, 'displayName', p.display_name) order by r.created_at desc)
+          'id', p.id, 'handle', p.handle, 'displayName', p.display_name, 'avatar', p.avatar) order by r.created_at desc)
         from friend_requests r join players p on p.id = r.from_id
         where r.to_id = ${me} and r.status = 'pending' and r.created_at > now() - ${REQUEST_LIFE}::interval
       ), '[]'::json) as incoming,
       coalesce((select json_agg(json_build_object(
           'requestId', r.id, 'note', r.note, 'at', r.created_at,
-          'id', p.id, 'handle', p.handle, 'displayName', p.display_name) order by r.created_at desc)
+          'id', p.id, 'handle', p.handle, 'displayName', p.display_name, 'avatar', p.avatar) order by r.created_at desc)
         from friend_requests r join players p on p.id = r.to_id
         where r.from_id = ${me} and r.status = 'pending' and r.created_at > now() - ${REQUEST_LIFE}::interval
       ), '[]'::json) as outgoing,
       coalesce((select json_agg(json_build_object(
-          'id', p.id, 'handle', p.handle, 'displayName', p.display_name,
+          'id', p.id, 'handle', p.handle, 'displayName', p.display_name, 'avatar', p.avatar,
           'online', (p.show_online and p.last_seen_at > now() - ${ONLINE_WINDOW}::interval) is true,
           'lastSeen', case when p.show_online then p.last_seen_at end,
           'lastMessage', lm.body, 'lastFromMe', coalesce(lm.sender_id = ${me}, false), 'lastAt', lm.created_at,
@@ -267,7 +272,7 @@ export async function loadInbox(sql: Sql, me: string): Promise<Inbox> {
         where ${me}::uuid in (f.player_a, f.player_b)
       ), '[]'::json) as friends,
       coalesce((select json_agg(json_build_object(
-          'id', p.id, 'handle', p.handle, 'displayName', p.display_name) order by b.created_at desc)
+          'id', p.id, 'handle', p.handle, 'displayName', p.display_name, 'avatar', p.avatar) order by b.created_at desc)
         from blocks b join players p on p.id = b.blocked_id
         where b.blocker_id = ${me}
       ), '[]'::json) as blocked
@@ -304,6 +309,7 @@ export async function loadConversation(
       id: string;
       handle: string;
       display_name: string;
+      avatar: string | null;
       online: boolean;
       last_seen: string | null;
       friend_read_at: string | null;
@@ -311,7 +317,7 @@ export async function loadConversation(
       total: number;
     }[]
   >`
-    select f.id as friendship_id, p.id, p.handle, p.display_name,
+    select f.id as friendship_id, p.id, p.handle, p.display_name, p.avatar,
       (p.show_online and p.last_seen_at > now() - ${ONLINE_WINDOW}::interval) is true as online,
       case when p.show_online then p.last_seen_at end as last_seen,
       case when f.player_a = ${me} then f.b_read_at else f.a_read_at end as friend_read_at,
@@ -332,6 +338,7 @@ export async function loadConversation(
       id: row.id,
       handle: row.handle,
       displayName: row.display_name,
+      avatar: row.avatar,
       online: row.online,
       lastSeen: row.last_seen,
     },

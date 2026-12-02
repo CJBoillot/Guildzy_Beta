@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { Avatar } from "@/components/avatar";
 import { LocalTime } from "@/components/local-time";
 import { getSql } from "@/db/client";
 import { requireMember } from "@/lib/auth";
@@ -46,26 +47,6 @@ export default function InboxPage({ searchParams }: PageProps<"/inbox">) {
         <Content searchParams={searchParams} />
       </Suspense>
     </>
-  );
-}
-
-function Avatar({ name, online }: { name: string; online?: boolean }) {
-  return (
-    <span className="relative shrink-0">
-      <span
-        aria-hidden="true"
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-900 font-[family-name:var(--font-display)] text-xl font-bold uppercase shadow-[0_0_0_2px_#3b82f6,0_0_16px_-2px_rgba(59,130,246,0.7)]"
-      >
-        {name.charAt(0)}
-      </span>
-      {online ? (
-        <span
-          role="img"
-          aria-label="Online"
-          className="absolute right-0 bottom-0 h-3.5 w-3.5 rounded-full border-2 border-slate-900 bg-green-400"
-        />
-      ) : null}
-    </span>
   );
 }
 
@@ -177,7 +158,12 @@ function Messages({ inbox }: { inbox: Inbox }) {
             href={`/inbox/${f.handle}`}
             className="glass flex min-h-20 items-center gap-4 p-4"
           >
-            <Avatar name={f.displayName} online={f.online} />
+            <Avatar
+              id={f.id}
+              name={f.displayName}
+              avatar={f.avatar}
+              online={f.online}
+            />
             <span className="min-w-0 flex-1">
               <span className="block font-semibold break-words">
                 {f.displayName}
@@ -226,7 +212,7 @@ function Requests({ inbox }: { inbox: Inbox }) {
             {inbox.incoming.map((r) => (
               <li key={r.requestId} className="glass p-4">
                 <div className="flex items-center gap-4">
-                  <Avatar name={r.displayName} />
+                  <Avatar id={r.id} name={r.displayName} avatar={r.avatar} />
                   <span className="min-w-0 flex-1">
                     <Link
                       href={`/u/${r.handle}`}
@@ -285,7 +271,7 @@ function Requests({ inbox }: { inbox: Inbox }) {
                 key={r.requestId}
                 className="glass flex flex-wrap items-center gap-4 p-4"
               >
-                <Avatar name={r.displayName} />
+                <Avatar id={r.id} name={r.displayName} avatar={r.avatar} />
                 <span className="min-w-0 flex-1 basis-40">
                   <Link
                     href={`/u/${r.handle}`}
@@ -328,7 +314,12 @@ function PersonRow({
 }) {
   return (
     <li className="glass flex flex-wrap items-center gap-4 p-4">
-      <Avatar name={person.displayName} online={online} />
+      <Avatar
+        id={person.id}
+        name={person.displayName}
+        avatar={person.avatar}
+        online={online}
+      />
       <Link
         href={`/u/${person.handle}`}
         className="min-w-0 flex-1 basis-40 font-semibold break-words underline-offset-4 hover:underline"

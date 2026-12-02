@@ -6,6 +6,8 @@ type Sql = ReturnType<typeof postgres>;
 type Fragment = ReturnType<Sql>;
 
 export type ResultCard = {
+  id: string;
+  avatar: string | null;
   handle: string;
   displayName: string;
   completeness: number;
@@ -162,6 +164,8 @@ export async function searchPlayers(
 
   type Row = {
     countries: string[];
+    id: string;
+    avatar: string | null;
     handle: string | null;
     display_name: string;
     completeness: number;
@@ -184,7 +188,7 @@ export async function searchPlayers(
       where joined_at is not null and country is not null and not ('location' = any(hidden) or 'location' = any(friends_only))
     ),
     found as (
-      select p.handle, p.display_name, p.completeness, count(*) over ()::int as total,
+      select p.id, p.avatar, p.handle, p.display_name, p.completeness, count(*) over ()::int as total,
         pg.game_id, m.first_name, m.surname, m.is_main, m.details,
         case when ${shows("experience")} then pg.experience end as experience,
         case when ${shows("looking_for")} then pg.looking_for end as looking_for,
@@ -213,6 +217,8 @@ export async function searchPlayers(
   const cards: ResultCard[] = rows
     .filter((r) => r.handle !== null)
     .map((r) => ({
+      id: r.id,
+      avatar: r.avatar,
       handle: r.handle as string,
       displayName: r.display_name,
       completeness: r.completeness,

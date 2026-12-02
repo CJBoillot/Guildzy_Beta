@@ -13,7 +13,10 @@ import {
   unique,
   uniqueIndex,
   uuid,
+  customType,
 } from "drizzle-orm/pg-core";
+
+const bytea = customType<{ data: Buffer }>({ dataType: () => "bytea" });
 
 /** Account roles. `super_admin` is the owner; `player` is everyone else. */
 export const ROLES = ["player", "admin", "super_admin"] as const;
@@ -106,6 +109,8 @@ export const players = pgTable(
     /** Updated on ordinary page loads, at most every few minutes. */
     lastSeenAt: timestamp("last_seen_at", { withTimezone: true }),
     showOnline: boolean("show_online").notNull().default(true),
+    /** "preset:<key>" for a free avatar, "custom:<version>" for an upload. */
+    avatar: text("avatar"),
 
     /** Keys of fields the player hides from other players. */
     hidden: text("hidden")
@@ -358,5 +363,27 @@ export const reports = pgTable(
   },
   (t) => [
     check("reports_status_check", sql`${t.status} in ('open', 'resolved')`),
+  ],
+).enableRLS();
+
+/**
+ * An uploaded profile picture, already cropped to a small square by the
+ * browser. Kept in the database: at a few kilobytes each they need no
+ * separate file storage.
+ */
+export const playerPictures = pgTable(
+  "player_pictures",
+  {
+    playerId: uuid("player_id")
+      .primaryKey()
+      .references(() => players.id, { onDelete: "cascade" }),
+    image: bytea("image").notNull(),
+    mime: text("mime").notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    check("player_pictures_small", sql`octet_length(${t.image}) <= 120000`),
   ],
 ).enableRLS();

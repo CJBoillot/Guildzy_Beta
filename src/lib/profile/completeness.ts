@@ -65,6 +65,11 @@ export function completeness(profile: Profile): Completeness {
       done: filled(profile.gender),
     },
     {
+      key: "avatar",
+      label: "Add a profile picture",
+      done: filled(profile.avatar),
+    },
+    {
       key: "age_bracket",
       label: "Pick your age range",
       done: filled(profile.ageBracket),

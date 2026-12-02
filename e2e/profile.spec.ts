@@ -210,6 +210,15 @@ test("a new player joins in two steps and lands on a 30% profile, then builds it
   await page.getByRole("button", { name: "Save about you" }).click();
   await expect(page.locator("main [role=status]")).toContainText("Saved");
 
+  // A free avatar is the last Tier 2 item.
+  await page.getByRole("button", { name: "Dryad avatar" }).click();
+  await expect(page.locator("main [role=status]")).toContainText(
+    "Profile picture updated",
+  );
+  await expect(
+    page.getByRole("button", { name: "Dryad avatar" }),
+  ).toHaveAttribute("aria-pressed", "true");
+
   await page.goto("/profile");
   await expect(
     page.getByRole("heading", { name: /Profile 75% complete/ }),
@@ -246,4 +255,67 @@ test("a character with a made-up class is refused", async ({
   // After an error the form stays open so the player can fix it.
   await expect(page.getByLabel("Character first name")).toBeVisible();
   await expect(page.getByText("Cheater")).toHaveCount(0);
+});
+
+test("a member uploads their own picture, crops it, and others see it", async ({
+  page,
+  context,
+  browser,
+}) => {
+  await signInForTest(context, "member");
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto("/profile/edit");
+  await page
+    .locator("#picture input[type=file]")
+    .setInputFiles("e2e/fixtures/photo.png");
+
+  const frame = page.getByRole("application");
+  await expect(frame).toBeVisible();
+  // The cropper fits a phone with no sideways scroll.
+  const o = await page.evaluate(() => ({
+    doc: document.documentElement.scrollWidth,
+    view: document.documentElement.clientWidth,
+  }));
+  expect(o.doc).toBeLessThanOrEqual(o.view);
+
+  await page.getByRole("slider", { name: "Zoom" }).fill("2");
+  const box = (await frame.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(
+    box.x + box.width / 2 + 60,
+    box.y + box.height / 2 + 20,
+    { steps: 4 },
+  );
+  await page.mouse.up();
+  await page.getByRole("button", { name: "Use this picture" }).click();
+  await expect(frame).toHaveCount(0);
+
+  const shown = page.locator('#picture img[src^="/avatar/"]');
+  await expect(shown).toBeVisible();
+  const src = await shown.getAttribute("src");
+  expect(src).toMatch(/^\/avatar\/[0-9a-f-]{36}\/\d+$/);
+  const picture = await page.request.get(src!);
+  expect(picture.status()).toBe(200);
+  expect(["image/webp", "image/jpeg"]).toContain(
+    picture.headers()["content-type"],
+  );
+  expect(picture.headers()["cache-control"]).toContain("immutable");
+  expect((await picture.body()).length).toBeLessThan(120_000);
+
+  // Another member sees it on the profile.
+  const otherCtx = await browser.newContext();
+  await signInForTest(otherCtx, "other");
+  const other = await otherCtx.newPage();
+  await other.goto("/u/testy-mctestface");
+  await expect(other.locator(`main img[src="${src}"]`)).toBeVisible();
+  await otherCtx.close();
+
+  // Removing it goes back to the initial, and the old address stops working.
+  await page.getByRole("button", { name: "Remove picture" }).click();
+  await expect(page.locator("main [role=status]")).toContainText(
+    "Profile picture updated",
+  );
+  await expect(page.locator('#picture img[src^="/avatar/"]')).toHaveCount(0);
+  expect((await page.request.get(src!)).status()).toBe(404);
 });

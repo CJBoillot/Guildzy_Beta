@@ -1,3 +1,4 @@
+import { Avatar } from "@/components/avatar";
 import { Suspense } from "react";
 import Link from "next/link";
 import { FilterShell } from "@/components/filter-shell";
@@ -167,12 +168,12 @@ function Card({ card, game }: { card: ResultCard; game: GameDef | undefined }) {
       className="glass flex h-full flex-col gap-3 p-5 transition-transform hover:-translate-y-0.5"
     >
       <span className="flex items-center gap-4">
-        <span
-          aria-hidden="true"
-          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-slate-900 font-[family-name:var(--font-display)] text-2xl font-bold uppercase shadow-[0_0_0_2px_#3b82f6,0_0_20px_-2px_rgba(59,130,246,0.8)]"
-        >
-          {card.displayName.charAt(0)}
-        </span>
+        <Avatar
+          id={card.id}
+          name={card.displayName}
+          avatar={card.avatar}
+          size="lg"
+        />
         <span className="min-w-0 flex-1">
           <span className="block text-lg font-semibold break-words">
             {card.displayName}

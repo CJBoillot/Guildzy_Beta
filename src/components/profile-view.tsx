@@ -1,3 +1,4 @@
+import { Avatar } from "@/components/avatar";
 import Link from "next/link";
 import { completeness } from "@/lib/profile/completeness";
 import {
@@ -245,12 +246,12 @@ export function ProfileView({
       <div className="flex min-w-0 flex-col gap-5">
         <section className="glass p-6 md:p-8">
           <div className="flex flex-wrap items-center gap-5">
-            <span
-              aria-hidden="true"
-              className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-slate-900 font-[family-name:var(--font-display)] text-4xl font-bold uppercase shadow-[0_0_0_3px_#3b82f6,0_0_32px_-2px_rgba(59,130,246,0.85)]"
-            >
-              {profile.displayName.charAt(0)}
-            </span>
+            <Avatar
+              id={profile.id}
+              name={profile.displayName}
+              avatar={profile.avatar}
+              size="xl"
+            />
             <div className="min-w-0 flex-1 basis-56">
               <h1 className="text-3xl leading-tight font-bold break-words">
                 {profile.displayName}

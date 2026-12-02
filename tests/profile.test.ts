@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { completeness } from "@/lib/profile/completeness";
+import { avatarUrl, isPreset, pictureType } from "@/lib/avatars";
 import { canSee, visibleTo } from "@/lib/profile/privacy";
 import type { GameDef, Profile } from "@/lib/profile/types";
 import {
@@ -33,6 +34,7 @@ const base: Profile = {
   mentorTeach: null,
   mentorLearn: null,
   hidden: ["gender", "age_bracket", "pronouns", "discord"],
+  avatar: null,
   friendsOnly: [],
   showOnline: true,
   completeness: 0,
@@ -65,6 +67,7 @@ const alt = {
 };
 const full: Profile = {
   ...base,
+  avatar: "custom:1700000000000",
   gender: "man",
   ageBracket: "35-44",
   style: { competitive: 70, talkative: 50, silly: 60 },
@@ -117,6 +120,7 @@ describe("completeness", () => {
   it("gives 75 for tiers 1 and 2 with no extras", () => {
     const c = completeness({
       ...base,
+      avatar: "preset:knight",
       gender: "man",
       ageBracket: "25-34",
       style: { competitive: 1, talkative: 2, silly: 3 },
@@ -298,5 +302,46 @@ describe("migrations", () => {
         '"public".',
       );
     }
+  });
+});
+
+describe("profile pictures", () => {
+  it("builds addresses for free avatars and uploads, and nothing else", () => {
+    expect(avatarUrl("p1", "preset:dryad")).toBe("/avatars/dryad.webp");
+    expect(avatarUrl("p1", "custom:1700000000000")).toBe(
+      "/avatar/p1/1700000000000",
+    );
+    expect(avatarUrl("p1", null)).toBeNull();
+    expect(avatarUrl("p1", "preset:../../secret")).toBeNull();
+    expect(avatarUrl("p1", "custom:abc")).toBeNull();
+    expect(avatarUrl("p1", "https://example.com/x.png")).toBeNull();
+    expect(isPreset("lich")).toBe(true);
+    expect(isPreset("nope")).toBe(false);
+  });
+  it("accepts only real WebP and JPEG data", () => {
+    const pad = new Array(8).fill(0);
+    const webp = Uint8Array.from([
+      0x52,
+      0x49,
+      0x46,
+      0x46,
+      1,
+      2,
+      3,
+      4,
+      0x57,
+      0x45,
+      0x42,
+      0x50,
+      ...pad,
+    ]);
+    const jpeg = Uint8Array.from([0xff, 0xd8, 0xff, 0xe0, ...pad, ...pad]);
+    const png = Uint8Array.from([0x89, 0x50, 0x4e, 0x47, ...pad, ...pad]);
+    const html = new TextEncoder().encode("<svg onload=alert(1)></svg>");
+    expect(pictureType(webp)).toBe("image/webp");
+    expect(pictureType(jpeg)).toBe("image/jpeg");
+    expect(pictureType(png)).toBeNull();
+    expect(pictureType(html)).toBeNull();
+    expect(pictureType(new Uint8Array(3))).toBeNull();
   });
 });

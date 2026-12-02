@@ -64,6 +64,13 @@
       "when": 1796247439602,
       "tag": "0008_friends_for_test_account",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796248193227,
+      "tag": "0009_profile_pictures",
+      "breakpoints": true
     }
   ]
 }

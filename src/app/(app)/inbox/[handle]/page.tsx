@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Avatar } from "@/components/avatar";
 import { LiveChat } from "@/components/live-chat";
 import { LocalTime } from "@/components/local-time";
 import { inputClass } from "@/components/form";
@@ -75,6 +76,12 @@ async function Chat({ params, searchParams }: PageProps<"/inbox/[handle]">) {
         >
           <span aria-hidden="true">←</span>
         </Link>
+        <Avatar
+          id={friend.id}
+          name={friend.displayName}
+          avatar={friend.avatar}
+          online={friend.online}
+        />
         <div className="min-w-0 flex-1">
           <h1 className="text-2xl font-bold break-words">
             <Link

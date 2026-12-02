@@ -40,6 +40,8 @@ export type Profile = {
   role: Role;
   displayName: string;
   handle: string;
+  /** "preset:<key>", "custom:<version>" or nothing yet. */
+  avatar: string | null;
   joinedAt: string;
   /** One of the AGE_BRACKETS values, picked by the player. */
   ageBracket: string | null;

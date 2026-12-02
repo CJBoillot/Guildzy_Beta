@@ -1,3 +1,5 @@
+import { Avatar } from "@/components/avatar";
+import { PicturePicker } from "@/components/picture-picker";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -40,6 +42,7 @@ const ERRORS: Record<string, string> = {
   unavailable:
     "Something went wrong on our side. Please try again in a moment.",
   game: "That game isn't available.",
+  picture: "That avatar isn't available. Please pick again.",
   choices: "One of those choices isn't available any more. Please pick again.",
   character_name:
     "Character names are 2 to 24 letters. The surname is optional.",
@@ -53,6 +56,7 @@ const SAVED: Record<string, string> = {
   game: "Game details saved.",
   characters: "Characters updated.",
   extras: "Saved.",
+  picture: "Profile picture updated.",
 };
 
 export default function EditProfilePage({
@@ -145,6 +149,28 @@ async function Forms({
           {saved}
         </p>
       ) : null}
+
+      <section id="picture" className="glass mt-5 scroll-mt-4 p-6">
+        <p className="text-xs font-semibold tracking-[0.12em] text-muted">
+          TIER 2
+        </p>
+        <div className="flex flex-wrap items-center gap-4">
+          <Avatar
+            id={profile.id}
+            name={profile.displayName}
+            avatar={profile.avatar}
+            size="xl"
+          />
+          <div className="min-w-0 flex-1 basis-48">
+            <h2 className="text-xl font-bold">Profile picture</h2>
+            <p className="mt-1 text-muted">
+              Everyone on Guildzy can see your picture. Use your own or one of
+              ours.
+            </p>
+          </div>
+        </div>
+        <PicturePicker current={profile.avatar} />
+      </section>
 
       {game && mainGame ? (
         <section id="characters" className="glass mt-5 scroll-mt-4 p-6">

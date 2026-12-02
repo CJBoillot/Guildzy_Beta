@@ -67,8 +67,10 @@ test("phones get a bottom bar and desktops a sidebar", async ({
   await page.goto("/discover");
   const nav = page.getByRole("navigation", { name: "Main" });
   const phone = await nav.boundingBox();
-  expect(phone!.y + phone!.height).toBeGreaterThan(790);
-  expect(phone!.width).toBeGreaterThan(380);
+  // A floating bar: near the bottom edge, nearly full width.
+  expect(phone!.y + phone!.height).toBeGreaterThan(800 - 24);
+  expect(phone!.y + phone!.height).toBeLessThanOrEqual(800);
+  expect(phone!.width).toBeGreaterThan(340);
 
   await page.setViewportSize({ width: 1280, height: 800 });
   const desktop = await nav.boundingBox();

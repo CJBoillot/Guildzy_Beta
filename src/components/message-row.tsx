@@ -72,38 +72,44 @@ export function MessageRow({
     </button>
   );
 
+  const has = reactions.length > 0;
+  const picker = picking ? (
+    <div
+      role="group"
+      aria-label="Choose a reaction"
+      className="glass mt-1 flex max-w-full flex-wrap gap-0.5 rounded-full p-1"
+    >
+      {REACTIONS.map((e) => (
+        <button
+          key={e}
+          type="button"
+          disabled={busy}
+          onClick={() => toggle(e)}
+          aria-label={`React with ${NAMES[e]}`}
+          className="flex h-11 w-11 items-center justify-center rounded-full text-xl transition-transform hover:scale-125 hover:bg-slate-400/15"
+        >
+          <span aria-hidden="true">{e}</span>
+        </button>
+      ))}
+    </div>
+  ) : null;
+
   return (
     <div className={`flex flex-col ${mine ? "items-end" : "items-start"}`}>
       <div
         className={`flex w-full items-end gap-1 ${mine ? "justify-end" : "justify-start"}`}
       >
-        {mine ? add : null}
+        {mine && !has ? add : null}
         {children}
-        {mine ? null : add}
+        {!mine && !has ? add : null}
         {after}
       </div>
-      {picking ? (
-        <div
-          role="group"
-          aria-label="Choose a reaction"
-          className="glass mt-1 flex max-w-full flex-wrap gap-1 p-1"
+      {has ? (
+        // Small pills tucked under the bubble. Each button keeps a full-size
+        // tap area; only the pill inside it is drawn small.
+        <ul
+          className={`-mt-2.5 -mb-1.5 flex flex-wrap ${mine ? "justify-end pr-1" : "pl-1"}`}
         >
-          {REACTIONS.map((e) => (
-            <button
-              key={e}
-              type="button"
-              disabled={busy}
-              onClick={() => toggle(e)}
-              aria-label={`React with ${NAMES[e]}`}
-              className="flex h-11 w-11 items-center justify-center rounded-full text-xl hover:bg-slate-400/15"
-            >
-              <span aria-hidden="true">{e}</span>
-            </button>
-          ))}
-        </div>
-      ) : null}
-      {reactions.length > 0 ? (
-        <ul className="mt-1 flex flex-wrap gap-1.5">
           {reactions.map((r) => (
             <li key={r.emoji}>
               <button
@@ -112,21 +118,42 @@ export function MessageRow({
                 onClick={() => toggle(r.emoji)}
                 aria-pressed={r.mine}
                 aria-label={`${NAMES[r.emoji] ?? "reaction"}, ${r.count}. ${r.mine ? "Tap to remove yours" : "Tap to add yours"}`}
-                className={`flex min-h-11 items-center gap-1.5 rounded-full border px-3 text-sm ${
-                  r.mine
-                    ? "border-orange-400/70 bg-orange-500/15 shadow-[0_0_12px_-3px_rgba(249,115,22,0.8)]"
-                    : "border-slate-400/25 bg-slate-950/40"
-                }`}
+                className="group flex min-h-11 items-center px-0.5"
               >
-                <span aria-hidden="true" className="text-base">
-                  {r.emoji}
+                <span
+                  aria-hidden="true"
+                  className={`flex h-7 items-center gap-1 rounded-full border px-2 text-[0.8rem] font-medium backdrop-blur transition-transform group-hover:scale-105 ${
+                    r.mine
+                      ? "border-orange-400/80 bg-[#2a1a12] text-orange-100 shadow-[0_0_10px_-2px_rgba(249,115,22,0.85)]"
+                      : "border-slate-400/30 bg-[#16203a] text-slate-200"
+                  }`}
+                >
+                  <span className="text-sm leading-none">{r.emoji}</span>
+                  {r.count}
                 </span>
-                <span aria-hidden="true">{r.count}</span>
               </button>
             </li>
           ))}
+          <li>
+            <button
+              type="button"
+              onClick={() => setPicking(!picking)}
+              aria-expanded={picking}
+              aria-label="Add a reaction"
+              title="Add a reaction"
+              className="group flex min-h-11 min-w-11 items-center justify-center"
+            >
+              <span
+                aria-hidden="true"
+                className="flex h-7 w-7 items-center justify-center rounded-full border border-slate-400/30 bg-[#16203a] text-base leading-none text-muted group-hover:text-ink"
+              >
+                +
+              </span>
+            </button>
+          </li>
         </ul>
       ) : null}
+      {picker}
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { signInWithGoogle } from "@/app/auth/actions";
+import { Shield } from "@/components/brand";
 import { getViewer } from "@/lib/auth";
 
 const MESSAGES: Record<string, string> = {
@@ -14,12 +15,7 @@ export default function SignInPage({ searchParams }: PageProps<"/sign-in">) {
   return (
     <main className="flex flex-1 items-center justify-center px-5 py-16">
       <section className="w-full max-w-md rounded-2xl border border-line bg-card p-8 text-center">
-        <p className="flex flex-wrap items-center justify-center gap-2">
-          <span className="text-3xl font-bold tracking-tight">Guildzy</span>
-          <span className="rounded-full border border-accent px-2 py-0.5 text-xs font-semibold tracking-widest text-accent">
-            BETA
-          </span>
-        </p>
+        <Shield />
         <h1 className="mt-6 text-xl font-semibold">Sign in</h1>
         <p className="mt-3 text-muted">
           Invited players sign in with Google. No password needed.

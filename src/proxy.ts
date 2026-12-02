@@ -12,6 +12,16 @@ export async function proxy(request: NextRequest) {
   const hasSession = request.cookies
     .getAll()
     .some((c) => c.name.startsWith("sb-"));
+
+  // Signed-out visitors to an app page go straight to sign-in. This is a
+  // convenience only; every page still checks the session on the server.
+  const devViewer =
+    process.env.NODE_ENV !== "production" &&
+    !!process.env.E2E_VIEWER_EMAIL &&
+    request.cookies.has("e2e-viewer");
+  if (!hasSession && !devViewer && isAppPath(request.nextUrl.pathname)) {
+    return NextResponse.redirect(new URL("/sign-in", request.url));
+  }
   if (!url || !key || !hasSession) return NextResponse.next();
 
   let response = NextResponse.next({ request });
@@ -31,8 +41,14 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
+const APP_PATHS = ["/discover", "/profile"];
+
+function isAppPath(pathname: string) {
+  return APP_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+}
+
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|api/health|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|icon.png|apple-icon.png|images/|api/health|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
   ],
 };

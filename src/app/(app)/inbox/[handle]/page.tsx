@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Avatar } from "@/components/avatar";
+import { PersonMenu, ReportMessage } from "@/components/person-menu";
 import { LiveChat } from "@/components/live-chat";
 import { LocalTime } from "@/components/local-time";
 import { inputClass } from "@/components/form";
@@ -11,12 +12,11 @@ import { env } from "@/lib/env";
 import {
   MESSAGE_MAX,
   PAGE_OF_MESSAGES,
-  REPORT_REASONS,
   loadConversation,
   markRead,
 } from "@/lib/social/data";
 import { timed } from "@/lib/query-stats";
-import { block, report, send } from "../../social/actions";
+import { send } from "../../social/actions";
 
 export const metadata = { title: "Chat · Guildzy" };
 
@@ -109,58 +109,12 @@ async function Chat({ params, searchParams }: PageProps<"/inbox/[handle]">) {
             )}
           </p>
         </div>
-        <details className="group relative">
-          <summary className="btn-secondary min-w-11 cursor-pointer list-none px-3 [&::-webkit-details-marker]:hidden">
-            <span className="sr-only">More options</span>
-            <span aria-hidden="true">⋯</span>
-          </summary>
-          <div className="glass absolute right-0 z-20 mt-2 w-72 max-w-[calc(100vw-2rem)] p-4">
-            <form action={report}>
-              <input type="hidden" name="other_id" value={friend.id} />
-              <input type="hidden" name="back" value={here} />
-              <label className="block text-sm">
-                Report {friend.displayName}
-                <select name="reason" required className={`${inputClass} mt-2`}>
-                  {REPORT_REASONS.map((r) => (
-                    <option key={r.value} value={r.value}>
-                      {r.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <input
-                type="text"
-                name="details"
-                maxLength={500}
-                placeholder="Anything we should know (optional)"
-                aria-label="Details"
-                className={`${inputClass} mt-2`}
-              />
-              <button
-                type="submit"
-                className="btn-secondary mt-3 w-full text-sm"
-              >
-                Send report
-              </button>
-            </form>
-            <form
-              action={block}
-              className="mt-3 border-t border-slate-400/10 pt-3"
-            >
-              <input type="hidden" name="other_id" value={friend.id} />
-              <button
-                type="submit"
-                className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-orange-400/40 px-4 text-sm"
-              >
-                Block {friend.displayName}
-              </button>
-              <p className="mt-2 text-xs text-muted">
-                Blocking ends the friendship, removes this chat, and hides you
-                from each other.
-              </p>
-            </form>
-          </div>
-        </details>
+        <PersonMenu
+          id={friend.id}
+          name={friend.displayName}
+          isFriend
+          back={here}
+        />
       </header>
 
       {note ? (
@@ -206,20 +160,12 @@ async function Chat({ params, searchParams }: PageProps<"/inbox/[handle]">) {
               </p>
             </div>
             {!m.mine ? (
-              <form action={report}>
-                <input type="hidden" name="other_id" value={friend.id} />
-                <input type="hidden" name="message_id" value={m.id} />
-                <input type="hidden" name="reason" value="inappropriate" />
-                <input type="hidden" name="back" value={here} />
-                <button
-                  type="submit"
-                  aria-label="Report this message"
-                  title="Report this message"
-                  className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-muted hover:text-ink"
-                >
-                  <span aria-hidden="true">⚑</span>
-                </button>
-              </form>
+              <ReportMessage
+                id={friend.id}
+                name={friend.displayName}
+                back={here}
+                messageId={m.id}
+              />
             ) : null}
           </div>
         ))}

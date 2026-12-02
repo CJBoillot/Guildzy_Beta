@@ -116,10 +116,47 @@ test("only friends can open a chat; blocking removes the player", async ({
   await member.goto("/inbox/no-such-player");
   await expect(gone).toBeVisible();
 
+  // The chat's "more" menu: remove, block, report, each behind a pop-up.
+  await member.setViewportSize({ width: 390, height: 800 });
+  await member.goto("/inbox/other-player");
+  await member.getByRole("button", { name: "More options" }).click();
+  await expect(member.getByRole("menuitem")).toHaveText([
+    "Remove friend",
+    "Block",
+    "Report",
+  ]);
+  await member.getByRole("menuitem", { name: "Remove friend" }).click();
+  const removeBox = member.getByRole("dialog", { name: /^Remove / });
+  await expect(removeBox).toBeVisible();
+  await member.keyboard.press("Escape");
+  await expect(removeBox).toBeHidden();
+  await member
+    .getByRole("button", { name: "Report this message" })
+    .first()
+    .click();
+  await expect(
+    member.getByRole("dialog", { name: "Report this message?" }),
+  ).toBeVisible();
+  await member.getByRole("button", { name: "Cancel" }).click();
+
   // Report from the profile.
   await other.goto("/u/testy-mctestface");
-  await other.locator("main summary", { hasText: "Report or block" }).click();
-  await other.getByRole("button", { name: "Send report" }).click();
+  await other.getByRole("button", { name: "Report", exact: true }).click();
+  const reportBox = other.getByRole("dialog", { name: /^Report / });
+  await expect(reportBox).toBeVisible();
+  // The pop-up stays inside a small phone screen.
+  await other.setViewportSize({ width: 320, height: 568 });
+  const fits = await reportBox.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    return (
+      r.left >= 0 &&
+      r.right <= window.innerWidth &&
+      r.top >= 0 &&
+      r.bottom <= window.innerHeight
+    );
+  });
+  expect(fits).toBe(true);
+  await reportBox.getByRole("button", { name: "Send report" }).click();
   await expect(other.locator("main [role=status]")).toContainText(
     "report has been sent",
   );
@@ -130,8 +167,12 @@ test("only friends can open a chat; blocking removes the player", async ({
 
   // Block: the friendship and chat go, and each disappears for the other.
   await other.goto("/u/testy-mctestface");
-  await other.locator("main summary", { hasText: "Report or block" }).click();
-  await other.getByRole("button", { name: /^Block / }).click();
+  await other.getByRole("button", { name: "Block", exact: true }).click();
+  const blockBox = other.getByRole("dialog", { name: /^Block / });
+  await blockBox.getByRole("button", { name: "Cancel" }).click();
+  await expect(blockBox).toBeHidden();
+  await other.getByRole("button", { name: "Block", exact: true }).click();
+  await blockBox.getByRole("button", { name: "Block", exact: true }).click();
   await expect(other.locator("main [role=status]")).toContainText("blocked");
   await expect(other.getByRole("heading", { name: "Blocked" })).toBeVisible();
 

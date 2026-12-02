@@ -2,20 +2,18 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { inputClass } from "@/components/form";
+import { PersonMenu } from "@/components/person-menu";
 import { ProfileView } from "@/components/profile-view";
 import { getSql } from "@/db/client";
 import { requireMember } from "@/lib/auth";
 import { loadGames, loadProfileAs } from "@/lib/profile/data";
 import { visibleTo } from "@/lib/profile/privacy";
 import type { Profile, Relation } from "@/lib/profile/types";
-import { REPORT_REASONS, REQUEST_NOTE_MAX } from "@/lib/social/data";
+import { REQUEST_NOTE_MAX } from "@/lib/social/data";
 import { timed } from "@/lib/query-stats";
 import {
   answerRequest,
-  block,
   cancelRequest,
-  removeFriend,
-  report,
   requestFriend,
   unblock,
 } from "../../social/actions";
@@ -208,58 +206,15 @@ function Actions({
         </details>
       )}
 
-      <details className="group mt-4">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center text-sm text-muted underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
-          Report or block
-        </summary>
-        <div className="mt-2 flex flex-col gap-4">
-          <form action={report}>
-            <input type="hidden" name="other_id" value={profile.id} />
-            <input type="hidden" name="back" value={here} />
-            <label className="block text-sm">
-              Why are you reporting {profile.displayName}?
-              <select name="reason" required className={`${inputClass} mt-2`}>
-                {REPORT_REASONS.map((r) => (
-                  <option key={r.value} value={r.value}>
-                    {r.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <input
-              type="text"
-              name="details"
-              maxLength={500}
-              placeholder="Anything we should know (optional)"
-              aria-label="Details"
-              className={`${inputClass} mt-2`}
-            />
-            <button type="submit" className="btn-secondary mt-3 text-sm">
-              Send report
-            </button>
-          </form>
-          <div className="flex flex-wrap gap-2">
-            {relation.isFriend ? (
-              <form action={removeFriend}>
-                <input type="hidden" name="other_id" value={profile.id} />
-                <input type="hidden" name="back" value={here} />
-                <button type="submit" className="btn-secondary text-sm">
-                  Unfriend
-                </button>
-              </form>
-            ) : null}
-            <form action={block}>
-              <input type="hidden" name="other_id" value={profile.id} />
-              <button
-                type="submit"
-                className="inline-flex min-h-11 items-center rounded-full border border-orange-400/40 px-4 text-sm"
-              >
-                Block {profile.displayName}
-              </button>
-            </form>
-          </div>
-        </div>
-      </details>
+      <div className="mt-4">
+        <PersonMenu
+          id={profile.id}
+          name={profile.displayName}
+          isFriend={relation.isFriend}
+          back={here}
+          inline
+        />
+      </div>
     </div>
   );
 }

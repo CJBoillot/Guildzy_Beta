@@ -12,6 +12,8 @@ const REQUEST_LIFE = "14 days";
 /** "Online" means seen this recently, if the player allows it to show. */
 const ONLINE_WINDOW = "5 minutes";
 export const PAGE_OF_MESSAGES = 50;
+/** The reactions on offer. A fixed set keeps the picker small and the data clean. */
+export const REACTIONS = ["👍", "❤️", "😂", "😮", "😢", "🔥"] as const;
 
 export const REPORT_REASONS = [
   { value: "harassment", label: "Harassment or abuse" },
@@ -280,11 +282,13 @@ export async function loadInbox(sql: Sql, me: string): Promise<Inbox> {
   return row;
 }
 
+export type Reaction = { emoji: string; count: number; mine: boolean };
 export type ChatMessage = {
   id: string;
   mine: boolean;
   body: string;
   at: string;
+  reactions: Reaction[];
 };
 export type Conversation = {
   friendshipId: string;
@@ -323,7 +327,10 @@ export async function loadConversation(
       case when f.player_a = ${me} then f.b_read_at else f.a_read_at end as friend_read_at,
       (select count(*)::int from messages m where m.friendship_id = f.id) as total,
       coalesce((select json_agg(x order by x.at) from (
-        select m.id, m.sender_id = ${me} as mine, m.body, m.created_at as at
+        select m.id, m.sender_id = ${me} as mine, m.body, m.created_at as at,
+          coalesce((select json_agg(json_build_object('emoji', r.emoji, 'count', r.n, 'mine', r.mine) order by r.first)
+            from (select emoji, count(*)::int as n, bool_or(player_id = ${me}) as mine, min(created_at) as first
+                  from message_reactions where message_id = m.id group by emoji) r), '[]'::json) as reactions
         from messages m where m.friendship_id = f.id
         order by m.created_at desc limit ${take}
       ) x), '[]'::json) as messages
@@ -397,6 +404,37 @@ export async function sendMessage(
   `;
   if (!rows[0].ok) return "not_friends";
   return rows[0].fast ? "too_fast" : "sent";
+}
+
+/**
+ * Put an emoji on a message, or take yours off again. Only the two friends
+ * in the chat can react, and only with the emoji on offer.
+ */
+export async function toggleReaction(
+  sql: Sql,
+  me: string,
+  messageId: string,
+  emoji: string,
+): Promise<boolean> {
+  if (!isUuid(messageId) || !(REACTIONS as readonly string[]).includes(emoji))
+    return false;
+  const [allowed] = await sql`
+    select 1 from messages m join friendships f on f.id = m.friendship_id
+    where m.id = ${messageId} and ${me}::uuid in (f.player_a, f.player_b)
+  `;
+  if (!allowed) return false;
+  const removed = await sql`
+    delete from message_reactions
+    where message_id = ${messageId} and player_id = ${me} and emoji = ${emoji}
+    returning 1
+  `;
+  if (removed.length === 0) {
+    await sql`
+      insert into message_reactions (message_id, player_id, emoji)
+      values (${messageId}, ${me}, ${emoji}) on conflict do nothing
+    `;
+  }
+  return true;
 }
 
 export type Report = {

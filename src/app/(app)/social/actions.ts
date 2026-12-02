@@ -14,6 +14,7 @@ import {
   resolveReport,
   sendFriendRequest,
   sendMessage,
+  toggleReaction,
   unblockPlayer,
   unfriend,
 } from "@/lib/social/data";
@@ -130,4 +131,13 @@ export async function resolve(form: FormData) {
     redirect("/discover");
   await resolveReport(sql, str(form, "report_id") ?? "");
   redirect("/admin/reports");
+}
+
+/** Called from the chat screen, which then redraws itself. */
+export async function react(
+  messageId: string,
+  emoji: string,
+): Promise<boolean> {
+  const { viewer, sql } = await start();
+  return toggleReaction(sql, viewer.id, messageId, emoji);
 }

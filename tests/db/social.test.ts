@@ -18,6 +18,7 @@ import {
   resolveReport,
   sendFriendRequest,
   sendMessage,
+  toggleReaction,
   unblockPlayer,
   unfriend,
 } from "@/lib/social/data";
@@ -221,6 +222,34 @@ describe.skipIf(!sql)("friends and messages", () => {
       parseFilters({ q: `open-${tag}` }, defs),
     );
     expect(plain.cards.map((p) => p.handle)).toContain(a.handle);
+  });
+
+  it("lets the two friends react to a message, and nobody else", async () => {
+    const a = await member("Sender");
+    const b = await member("Reactor");
+    const c = await member("Outsider");
+    await friends(a, b);
+    const { friendshipId } = (await loadConversation(sql!, a.id, b.handle))!;
+    await sendMessage(sql!, a.id, friendshipId, "gg");
+    const [msg] = (await loadConversation(sql!, a.id, b.handle))!.messages;
+    expect(msg.reactions).toEqual([]);
+
+    expect(await toggleReaction(sql!, b.id, msg.id, "🔥")).toBe(true);
+    expect(await toggleReaction(sql!, a.id, msg.id, "🔥")).toBe(true);
+    expect(await toggleReaction(sql!, b.id, msg.id, "❤️")).toBe(true);
+    expect(await toggleReaction(sql!, c.id, msg.id, "🔥")).toBe(false);
+    expect(await toggleReaction(sql!, b.id, msg.id, "💩")).toBe(false);
+    expect(await toggleReaction(sql!, b.id, "nope", "🔥")).toBe(false);
+
+    const [mine] = (await loadConversation(sql!, a.id, b.handle))!.messages;
+    expect(mine.reactions).toEqual([
+      { emoji: "🔥", count: 2, mine: true },
+      { emoji: "❤️", count: 1, mine: false },
+    ]);
+    // Tapping your own reaction takes it off.
+    await toggleReaction(sql!, a.id, msg.id, "🔥");
+    const [after] = (await loadConversation(sql!, a.id, b.handle))!.messages;
+    expect(after.reactions[0]).toEqual({ emoji: "🔥", count: 1, mine: false });
   });
 
   it("unfriending removes the chat for both", async () => {

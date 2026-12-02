@@ -113,6 +113,14 @@ export function LiveChat({
       e.preventDefault();
       e.target.form?.requestSubmit();
     };
+    // Other parts of the chat (reactions) ask for the friend to be told.
+    const onLocalChange = () =>
+      channel.current?.send({
+        type: "broadcast",
+        event: "changed",
+        payload: {},
+      });
+    document.addEventListener("guildzy:changed", onLocalChange);
     document.addEventListener("input", onInput);
     document.addEventListener("keydown", onKey);
 
@@ -120,6 +128,7 @@ export function LiveChat({
       stopped = true;
       clearInterval(poll);
       clearTimeout(typingTimer);
+      document.removeEventListener("guildzy:changed", onLocalChange);
       document.removeEventListener("input", onInput);
       document.removeEventListener("keydown", onKey);
       cleanup();

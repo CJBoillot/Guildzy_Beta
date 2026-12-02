@@ -94,6 +94,29 @@ test("friend request, accept, chat, unread badge, seen, friends-only reveal", as
   await member.reload();
   await expect(member.getByText("Seen", { exact: true })).toBeVisible();
 
+  // Reactions: other reacts to the member's message; the member sees it and adds theirs.
+  await other.getByRole("button", { name: "Add a reaction" }).last().click();
+  await other.getByRole("button", { name: "React with fire" }).click();
+  await expect(
+    other.getByRole("button", { name: /^fire, 1\. Tap to remove yours/ }),
+  ).toBeVisible();
+  await noSidewaysScroll(other);
+  await member.reload();
+  const theirs = member.getByRole("button", {
+    name: /^fire, 1\. Tap to add yours/,
+  });
+  await expect(theirs).toBeVisible();
+  await theirs.click();
+  await expect(
+    member.getByRole("button", { name: /^fire, 2\. Tap to remove yours/ }),
+  ).toBeVisible();
+  await member.getByRole("button", { name: "Add a reaction" }).first().click();
+  await member.getByRole("button", { name: "Add a reaction" }).first().click();
+  await member.getByRole("button", { name: /^fire, 2/ }).click();
+  await expect(
+    member.getByRole("button", { name: /^fire, 1\. Tap to add yours/ }),
+  ).toBeVisible();
+
   // Unread is cleared for the one who opened it.
   await other.goto("/inbox");
   await expect(other.getByLabel(/unread/)).toHaveCount(0);

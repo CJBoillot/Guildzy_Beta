@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Avatar } from "@/components/avatar";
 import { PersonMenu, ReportMessage } from "@/components/person-menu";
+import { MessageRow } from "@/components/message-row";
 import { LiveChat } from "@/components/live-chat";
 import { LocalTime } from "@/components/local-time";
 import { inputClass } from "@/components/form";
@@ -143,12 +144,24 @@ async function Chat({ params, searchParams }: PageProps<"/inbox/[handle]">) {
           </p>
         ) : null}
         {messages.map((m) => (
-          <div
+          <MessageRow
             key={m.id}
-            className={`flex items-end gap-1 ${m.mine ? "justify-end" : "justify-start"}`}
+            messageId={m.id}
+            mine={m.mine}
+            reactions={m.reactions}
+            after={
+              !m.mine ? (
+                <ReportMessage
+                  id={friend.id}
+                  name={friend.displayName}
+                  back={here}
+                  messageId={m.id}
+                />
+              ) : null
+            }
           >
             <div
-              className={`max-w-[82%] min-w-0 rounded-2xl px-4 py-2.5 ${
+              className={`max-w-[78%] min-w-0 rounded-2xl px-4 py-2.5 ${
                 m.mine
                   ? "rounded-br-md bg-blue-600/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
                   : "glass rounded-bl-md"
@@ -159,15 +172,7 @@ async function Chat({ params, searchParams }: PageProps<"/inbox/[handle]">) {
                 <LocalTime iso={m.at} />
               </p>
             </div>
-            {!m.mine ? (
-              <ReportMessage
-                id={friend.id}
-                name={friend.displayName}
-                back={here}
-                messageId={m.id}
-              />
-            ) : null}
-          </div>
+          </MessageRow>
         ))}
         {seen ? <p className="text-right text-xs text-muted">Seen</p> : null}
         <div id="chat-end" />

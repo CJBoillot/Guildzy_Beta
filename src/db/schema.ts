@@ -387,3 +387,21 @@ export const playerPictures = pgTable(
     check("player_pictures_small", sql`octet_length(${t.image}) <= 120000`),
   ],
 ).enableRLS();
+
+/** An emoji a friend has put on a message. One of each emoji per person. */
+export const messageReactions = pgTable(
+  "message_reactions",
+  {
+    messageId: uuid("message_id")
+      .notNull()
+      .references(() => messages.id, { onDelete: "cascade" }),
+    playerId: uuid("player_id")
+      .notNull()
+      .references(() => players.id, { onDelete: "cascade" }),
+    emoji: text("emoji").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.messageId, t.playerId, t.emoji] })],
+).enableRLS();

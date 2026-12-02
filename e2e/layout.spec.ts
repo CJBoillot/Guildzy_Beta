@@ -38,7 +38,7 @@ for (const path of [...SIGNED_OUT, ...MEMBER, ...NEWCOMER]) {
       const small = await page.evaluate(() =>
         [
           ...document.querySelectorAll(
-            "main a, main button, nav a, nav button, main label span.chip",
+            "main a, main button, nav a, nav button, main label span.chip, main summary > span",
           ),
         ]
           // Skip anything not drawn at this width (display: none).

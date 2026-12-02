@@ -114,6 +114,9 @@ async function Forms({
   if (!profile) notFound();
   const error =
     typeof query.error === "string" ? ERRORS[query.error] : undefined;
+  const characterError =
+    typeof query.error === "string" &&
+    ["character_name", "character_fields", "too_many"].includes(query.error);
   const saved =
     typeof query.saved === "string" ? SAVED[query.saved] : undefined;
   const mainGame = profile.games.find((g) => g.isMain) ?? profile.games[0];
@@ -197,49 +200,66 @@ async function Forms({
             </ul>
           ) : null}
 
-          <form
-            action={addCharacter}
-            className="mt-5 border-t border-slate-400/10 pt-2"
+          {/* Collapsed behind a small "+" once there is a main character.
+              A plain <details>, so it works without JavaScript. */}
+          <details
+            className="group mt-3"
+            open={characters.length === 0 || characterError}
           >
-            <input type="hidden" name="game_id" value={game.id} />
-            <h3 className="mt-3 text-lg font-semibold">
-              {characters.length === 0
-                ? "Add your main character"
-                : "Add another character"}
-            </h3>
-            <div className="flex flex-wrap gap-3">
-              <div className="min-w-0 flex-1 basis-40">
-                <Field label="First name">
-                  <input
-                    type="text"
-                    name="first_name"
-                    required
-                    minLength={2}
-                    maxLength={24}
-                    className={inputClass}
-                    aria-label="Character first name"
-                  />
-                </Field>
+            <summary className="flex cursor-pointer list-none justify-end [&::-webkit-details-marker]:hidden">
+              <span className="btn-secondary min-w-11 gap-2 px-3 text-sm md:px-4">
+                <span
+                  aria-hidden="true"
+                  className="text-xl leading-none transition-transform group-open:rotate-45"
+                >
+                  +
+                </span>
+                <span className="sr-only md:not-sr-only">
+                  {characters.length === 0
+                    ? "Add your main character"
+                    : "Add another character"}
+                </span>
+              </span>
+            </summary>
+            <form
+              action={addCharacter}
+              className="mt-3 border-t border-slate-400/10 pt-2"
+            >
+              <input type="hidden" name="game_id" value={game.id} />
+              <div className="flex flex-wrap gap-3">
+                <div className="min-w-0 flex-1 basis-40">
+                  <Field label="First name">
+                    <input
+                      type="text"
+                      name="first_name"
+                      required
+                      minLength={2}
+                      maxLength={24}
+                      className={inputClass}
+                      aria-label="Character first name"
+                    />
+                  </Field>
+                </div>
+                <div className="min-w-0 flex-1 basis-40">
+                  <Field label="Surname (optional)">
+                    <input
+                      type="text"
+                      name="surname"
+                      maxLength={24}
+                      className={inputClass}
+                      aria-label="Character surname"
+                    />
+                  </Field>
+                </div>
               </div>
-              <div className="min-w-0 flex-1 basis-40">
-                <Field label="Surname (optional)">
-                  <input
-                    type="text"
-                    name="surname"
-                    maxLength={24}
-                    className={inputClass}
-                    aria-label="Character surname"
-                  />
-                </Field>
-              </div>
-            </div>
-            {game.fields
-              .filter((f) => f.scope === "character")
-              .map((f) => (
-                <GameFieldInput key={f.key} field={f} />
-              ))}
-            <SaveButton>Add character</SaveButton>
-          </form>
+              {game.fields
+                .filter((f) => f.scope === "character")
+                .map((f) => (
+                  <GameFieldInput key={f.key} field={f} />
+                ))}
+              <SaveButton>Add character</SaveButton>
+            </form>
+          </details>
         </section>
       ) : null}
 

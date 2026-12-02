@@ -152,6 +152,9 @@ test("a character with a made-up class is refused", async ({
 }) => {
   await signInForTest(context, "member");
   await page.goto("/profile/edit");
+  // With a main already set, the form sits behind a small "+".
+  await expect(page.getByLabel("Character first name")).toBeHidden();
+  await page.locator("#characters summary").click();
   await page.getByLabel("Character first name").fill("Cheater");
   await page
     .locator("#characters input[name=f_class]")
@@ -166,5 +169,7 @@ test("a character with a made-up class is refused", async ({
   await characters.getByText("Normal", { exact: true }).click();
   await page.getByRole("button", { name: "Add character" }).click();
   await expect(page.locator("main [role=alert]")).toContainText("pick a class");
+  // After an error the form stays open so the player can fix it.
+  await expect(page.getByLabel("Character first name")).toBeVisible();
   await expect(page.getByText("Cheater")).toHaveCount(0);
 });

@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { signOut } from "@/app/auth/actions";
 import { ProfileView } from "@/components/profile-view";
@@ -41,6 +42,13 @@ async function Mine() {
         {role ? (
           <p className="mt-3">
             <span className="chip border-match/60 text-match">{role}</span>
+          </p>
+        ) : null}
+        {viewer.role !== "player" ? (
+          <p className="mt-4">
+            <Link href="/admin/reports" className="btn-secondary text-sm">
+              Review reports
+            </Link>
           </p>
         ) : null}
         <form action={signOut} className="mt-5">

@@ -54,10 +54,18 @@ export async function searchPlayers(
   f: Filters,
 ): Promise<SearchResult> {
   const pick = (param: string) => f.picks[param] ?? [];
-  const shows = (key: string): Fragment => sql`not (${key} = any(p.hidden))`;
+  // Shown to everyone: neither hidden nor kept for friends.
+  const shows = (key: string): Fragment =>
+    sql`not (${key} = any(p.hidden) or ${key} = any(p.friends_only))`;
   const where: Fragment[] = [
     sql`p.joined_at is not null`,
     sql`p.id <> ${viewerId}`,
+    // A block in either direction hides each player from the other.
+    sql`not exists (
+      select 1 from blocks b
+      where (b.blocker_id = ${viewerId} and b.blocked_id = p.id)
+         or (b.blocker_id = p.id and b.blocked_id = ${viewerId})
+    )`,
   ];
 
   // Character: class, role, faction and ruleset, all on one character.
@@ -173,7 +181,7 @@ export async function searchPlayers(
     with facets as (
       select coalesce(json_agg(distinct country order by country), '[]'::json) as countries
       from players
-      where joined_at is not null and country is not null and not ('location' = any(hidden))
+      where joined_at is not null and country is not null and not ('location' = any(hidden) or 'location' = any(friends_only))
     ),
     found as (
       select p.handle, p.display_name, p.completeness, count(*) over ()::int as total,

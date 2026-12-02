@@ -32,24 +32,33 @@ async function start() {
 }
 
 /**
- * Each form owns some hideable fields. Whatever it owns is set from its
- * checkboxes; fields owned by other forms are left alone.
+ * Each form owns some fields and says who can see each: everyone, friends
+ * only, or only the player. Fields owned by other forms are left alone.
  */
-function hiddenAfter(current: string[], form: FormData): string[] {
+function visibilityAfter(
+  current: { hidden: string[]; friendsOnly: string[] },
+  form: FormData,
+): { hidden: string[]; friendsOnly: string[] } {
   const known = new Set<string>(HIDEABLE.map((h) => h.key));
   const owned = list(form, "owns").filter((k) => known.has(k));
-  const hide = new Set(list(form, "hide").filter((k) => owned.includes(k)));
-  return [...current.filter((k) => !owned.includes(k)), ...hide];
+  const hidden = current.hidden.filter((k) => !owned.includes(k));
+  const friendsOnly = current.friendsOnly.filter((k) => !owned.includes(k));
+  for (const key of owned) {
+    const choice = str(form, `vis_${key}`);
+    if (choice === "hidden") hidden.push(key);
+    else if (choice === "friends") friendsOnly.push(key);
+  }
+  return { hidden, friendsOnly };
 }
 
-async function currentHidden(
+async function currentVisibility(
   sql: NonNullable<ReturnType<typeof getSql>>,
   id: string,
 ) {
-  const [row] = await sql<
-    { hidden: string[] }[]
-  >`select hidden from players where id = ${id}`;
-  return row?.hidden ?? [];
+  const [row] = await sql<{ hidden: string[]; friends_only: string[] }[]>`
+    select hidden, friends_only from players where id = ${id}
+  `;
+  return { hidden: row?.hidden ?? [], friendsOnly: row?.friends_only ?? [] };
 }
 
 function done(section: string): never {
@@ -68,7 +77,7 @@ export async function saveAbout(form: FormData) {
   );
   const styleSet =
     form.get("style_set") === "on" && scales.every((s) => s !== null);
-  const hidden = hiddenAfter(await currentHidden(sql, viewer.id), form);
+  const vis = visibilityAfter(await currentVisibility(sql, viewer.id), form);
   await sql`
     update players set
       gender = ${gender},
@@ -76,7 +85,8 @@ export async function saveAbout(form: FormData) {
       style_competitive = ${styleSet ? scales[0] : null},
       style_talkative = ${styleSet ? scales[1] : null},
       style_silly = ${styleSet ? scales[2] : null},
-      hidden = ${hidden}
+      hidden = ${vis.hidden},
+      friends_only = ${vis.friendsOnly}
     where id = ${viewer.id}
   `;
   await refreshCompleteness(sql, viewer.id);
@@ -97,7 +107,7 @@ export async function saveGame(form: FormData) {
 
   const experience = pickOne(EXPERIENCE, str(form, "experience"));
   const lookingFor = pick(LOOKING_FOR, list(form, "looking_for"));
-  const hidden = hiddenAfter(await currentHidden(sql, viewer.id), form);
+  const vis = visibilityAfter(await currentVisibility(sql, viewer.id), form);
   await sql`
     update player_games set
       experience = ${experience},
@@ -105,7 +115,7 @@ export async function saveGame(form: FormData) {
       details = ${sql.json(details)}
     where player_id = ${viewer.id} and game_id = ${game.id}
   `;
-  await sql`update players set hidden = ${hidden} where id = ${viewer.id}`;
+  await sql`update players set hidden = ${vis.hidden}, friends_only = ${vis.friendsOnly} where id = ${viewer.id}`;
   await refreshCompleteness(sql, viewer.id);
   done("game");
 }
@@ -190,7 +200,7 @@ export async function removeCharacter(form: FormData) {
 /** Tier 3: everything else. */
 export async function saveExtras(form: FormData) {
   const { viewer, sql } = await start();
-  const hidden = hiddenAfter(await currentHidden(sql, viewer.id), form);
+  const vis = visibilityAfter(await currentVisibility(sql, viewer.id), form);
   await sql`
     update players set
       bio = ${cleanText(str(form, "bio"), 280)},
@@ -204,7 +214,8 @@ export async function saveExtras(form: FormData) {
       group_sizes = ${pick(GROUP_SIZES, list(form, "group_sizes"))},
       mentor_teach = ${yesNo(form, "mentor_teach")},
       mentor_learn = ${yesNo(form, "mentor_learn")},
-      hidden = ${hidden}
+      hidden = ${vis.hidden},
+      friends_only = ${vis.friendsOnly}
     where id = ${viewer.id}
   `;
   await refreshCompleteness(sql, viewer.id);

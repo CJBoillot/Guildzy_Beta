@@ -32,6 +32,7 @@ import {
   saveExtras,
   saveGame,
 } from "../actions";
+import { setOnline } from "../../social/actions";
 
 export const metadata = { title: "Edit profile · Guildzy" };
 
@@ -280,6 +281,7 @@ async function Forms({
                     field="region"
                     label="region"
                     hidden={profile.hidden}
+                    friendsOnly={profile.friendsOnly}
                   />
                 </div>
               ))}
@@ -304,6 +306,7 @@ async function Forms({
               field="experience"
               label="experience"
               hidden={profile.hidden}
+              friendsOnly={profile.friendsOnly}
             />
             <Field label="Looking for">
               <Chips
@@ -317,6 +320,7 @@ async function Forms({
               field="looking_for"
               label="looking-for list"
               hidden={profile.hidden}
+              friendsOnly={profile.friendsOnly}
             />
             {game.fields
               .filter((f) => f.scope === "game" && f.key !== "region")
@@ -348,7 +352,12 @@ async function Forms({
               selected={profile.gender ? [profile.gender] : []}
             />
           </Field>
-          <HideToggle field="gender" label="gender" hidden={profile.hidden} />
+          <HideToggle
+            field="gender"
+            label="gender"
+            hidden={profile.hidden}
+            friendsOnly={profile.friendsOnly}
+          />
           <Field
             label="Age range"
             hint="Pick a range. Guildzy never asks for your exact age, and this stays hidden unless you choose to show it."
@@ -363,6 +372,7 @@ async function Forms({
             field="age_bracket"
             label="age range"
             hidden={profile.hidden}
+            friendsOnly={profile.friendsOnly}
           />
           <Field label="Play style" hint="Drag each one to where you sit.">
             <Scale
@@ -397,6 +407,7 @@ async function Forms({
             field="play_style"
             label="play style"
             hidden={profile.hidden}
+            friendsOnly={profile.friendsOnly}
           />
           <SaveButton>Save about you</SaveButton>
         </form>
@@ -418,7 +429,12 @@ async function Forms({
               aria-label="Short bio"
             />
           </Field>
-          <HideToggle field="bio" label="bio" hidden={profile.hidden} />
+          <HideToggle
+            field="bio"
+            label="bio"
+            hidden={profile.hidden}
+            friendsOnly={profile.friendsOnly}
+          />
           <Field label="I enjoy">
             <Chips
               name="enjoys"
@@ -460,6 +476,7 @@ async function Forms({
             field="voice"
             label="voice chat preference"
             hidden={profile.hidden}
+            friendsOnly={profile.friendsOnly}
           />
           <Field label="Pronouns (optional)">
             <input
@@ -475,6 +492,7 @@ async function Forms({
             field="pronouns"
             label="pronouns"
             hidden={profile.hidden}
+            friendsOnly={profile.friendsOnly}
           />
           <Field label="Discord handle (optional)">
             <input
@@ -490,6 +508,7 @@ async function Forms({
             field="discord"
             label="Discord handle"
             hidden={profile.hidden}
+            friendsOnly={profile.friendsOnly}
           />
           <Field
             label="Where you are (optional)"
@@ -532,11 +551,35 @@ async function Forms({
             field="location"
             label="country and state"
             hidden={profile.hidden}
+            friendsOnly={profile.friendsOnly}
           />
           <Field label="Alts">
-            <HideToggle field="alts" label="alts" hidden={profile.hidden} />
+            <HideToggle
+              field="alts"
+              label="alts"
+              hidden={profile.hidden}
+              friendsOnly={profile.friendsOnly}
+            />
           </Field>
           <SaveButton>Save extras</SaveButton>
+        </form>
+      </section>
+
+      <section id="messaging" className="glass mt-5 scroll-mt-4 p-6">
+        <h2 className="text-xl font-bold">Messaging</h2>
+        <form action={setOnline}>
+          <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-3">
+            <input
+              type="checkbox"
+              name="show_online"
+              defaultChecked={profile.showOnline}
+              className="h-5 w-5 shrink-0 accent-blue-500"
+            />
+            <span>
+              Show friends when I&apos;m online and when I was last here
+            </span>
+          </label>
+          <SaveButton>Save</SaveButton>
         </form>
       </section>
     </>

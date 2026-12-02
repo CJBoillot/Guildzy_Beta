@@ -50,6 +50,13 @@
       "when": 1796243593199,
       "tag": "0006_seed_profiles",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796246341558,
+      "tag": "0007_friends_and_messages",
+      "breakpoints": true
     }
   ]
 }

@@ -1,7 +1,14 @@
 import type postgres from "postgres";
 import type { Role } from "@/db/schema";
 import { completeness } from "./completeness";
-import type { Answers, Character, GameDef, PlayerGame, Profile } from "./types";
+import type {
+  Answers,
+  Character,
+  GameDef,
+  PlayerGame,
+  Profile,
+  Relation,
+} from "./types";
 
 type Sql = ReturnType<typeof postgres>;
 
@@ -59,7 +66,14 @@ type Row = {
   mentor_teach: boolean | null;
   mentor_learn: boolean | null;
   hidden: string[];
+  friends_only: string[];
+  show_online: boolean;
   completeness: number;
+  rel_friend?: boolean;
+  rel_sent?: string | null;
+  rel_received?: { id: string; note: string | null } | null;
+  rel_blocked_by_me?: boolean;
+  rel_blocked_me?: boolean;
   games: {
     game_id: string;
     is_main: boolean;
@@ -124,6 +138,8 @@ function toProfile(r: Row): Profile {
     mentorTeach: r.mentor_teach,
     mentorLearn: r.mentor_learn,
     hidden: r.hidden,
+    friendsOnly: r.friends_only,
+    showOnline: r.show_online,
     completeness: r.completeness,
     games,
     characters,
@@ -135,6 +151,30 @@ export async function loadProfile(
   sql: Sql,
   by: { id: string } | { handle: string },
 ): Promise<Profile | null> {
+  return (await loadProfileAs(sql, by, null))?.profile ?? null;
+}
+
+/**
+ * The same, plus how a viewer stands with that player: friends, a request
+ * either way, or a block either way. Still one query.
+ */
+export async function loadProfileAs(
+  sql: Sql,
+  by: { id: string } | { handle: string },
+  viewerId: string | null,
+): Promise<{ profile: Profile; relation: Relation } | null> {
+  const relation = viewerId
+    ? sql`,
+      exists (select 1 from friendships where player_a = least(${viewerId}::uuid, p.id)
+                                          and player_b = greatest(${viewerId}::uuid, p.id)) as rel_friend,
+      (select id from friend_requests where from_id = ${viewerId} and to_id = p.id
+          and status = 'pending' and created_at > now() - interval '14 days' limit 1) as rel_sent,
+      (select json_build_object('id', id, 'note', note) from friend_requests
+        where from_id = p.id and to_id = ${viewerId}
+          and status = 'pending' and created_at > now() - interval '14 days' limit 1) as rel_received,
+      exists (select 1 from blocks where blocker_id = ${viewerId} and blocked_id = p.id) as rel_blocked_by_me,
+      exists (select 1 from blocks where blocker_id = p.id and blocked_id = ${viewerId}) as rel_blocked_me`
+    : sql``;
   const where =
     "id" in by ? sql`p.id = ${by.id}` : sql`p.handle = ${by.handle}`;
   const rows = await sql<Row[]>`
@@ -143,7 +183,7 @@ export async function loadProfile(
       p.style_competitive, p.style_talkative, p.style_silly,
       p.bio, p.pronouns, p.voice, p.discord, p.country, p.state, p.postal_code,
       p.enjoys, p.group_sizes,
-      p.mentor_teach, p.mentor_learn, p.hidden, p.completeness,
+      p.mentor_teach, p.mentor_learn, p.hidden, p.friends_only, p.show_online, p.completeness,
       coalesce((
         select json_agg(json_build_object(
           'game_id', pg.game_id, 'is_main', pg.is_main, 'experience', pg.experience,
@@ -158,10 +198,22 @@ export async function loadProfile(
         ) order by c.is_main desc, c.created_at)
         from characters c where c.player_id = p.id
       ), '[]'::json) as characters
+      ${relation}
     from players p
     where ${where} and p.joined_at is not null
   `;
-  return rows[0] ? toProfile(rows[0]) : null;
+  const row = rows[0];
+  if (!row) return null;
+  return {
+    profile: toProfile(row),
+    relation: {
+      isFriend: row.rel_friend === true,
+      sentRequestId: row.rel_sent ?? null,
+      receivedRequest: row.rel_received ?? null,
+      blockedByMe: row.rel_blocked_by_me === true,
+      blockedMe: row.rel_blocked_me === true,
+    },
+  };
 }
 
 /** Recalculate and store completeness after any change to a profile. */

@@ -101,11 +101,17 @@ export const players = pgTable(
     /** Test profiles loaded from seeds/profiles.json; removable in one step. */
     isSeed: boolean("is_seed").notNull().default(false),
 
+    /** Keys of fields only the player's friends can see. */
+    friendsOnly: text("friends_only").array().notNull().default(["discord"]),
+    /** Updated on ordinary page loads, at most every few minutes. */
+    lastSeenAt: timestamp("last_seen_at", { withTimezone: true }),
+    showOnline: boolean("show_online").notNull().default(true),
+
     /** Keys of fields the player hides from other players. */
     hidden: text("hidden")
       .array()
       .notNull()
-      .default(["gender", "age_bracket", "pronouns", "discord"]),
+      .default(["gender", "age_bracket", "pronouns"]),
     /** 0 to 100, recalculated on every save. Used to rank Discover. */
     completeness: smallint("completeness").notNull().default(0),
   },
@@ -226,5 +232,131 @@ export const characters = pgTable(
     uniqueIndex("characters_one_main")
       .on(t.playerId, t.gameId)
       .where(sql`${t.isMain}`),
+  ],
+).enableRLS();
+
+/** A request to be friends, with a short note. One pending request per pair. */
+export const friendRequests = pgTable(
+  "friend_requests",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    fromId: uuid("from_id")
+      .notNull()
+      .references(() => players.id, { onDelete: "cascade" }),
+    toId: uuid("to_id")
+      .notNull()
+      .references(() => players.id, { onDelete: "cascade" }),
+    note: text("note"),
+    status: text("status").notNull().default("pending"),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    respondedAt: timestamp("responded_at", { withTimezone: true }),
+  },
+  (t) => [
+    check(
+      "friend_requests_status_check",
+      sql`${t.status} in ('pending', 'accepted', 'declined', 'cancelled')`,
+    ),
+    check("friend_requests_not_self", sql`${t.fromId} <> ${t.toId}`),
+    uniqueIndex("friend_requests_one_pending")
+      .on(
+        sql`least(${t.fromId}, ${t.toId})`,
+        sql`greatest(${t.fromId}, ${t.toId})`,
+      )
+      .where(sql`${t.status} = 'pending'`),
+  ],
+).enableRLS();
+
+/**
+ * Two friends, stored once with the smaller id first. The same row is their
+ * conversation: each side's last-read time gives unread counts and "Seen".
+ */
+export const friendships = pgTable(
+  "friendships",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    playerA: uuid("player_a")
+      .notNull()
+      .references(() => players.id, { onDelete: "cascade" }),
+    playerB: uuid("player_b")
+      .notNull()
+      .references(() => players.id, { onDelete: "cascade" }),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    aReadAt: timestamp("a_read_at", { withTimezone: true }),
+    bReadAt: timestamp("b_read_at", { withTimezone: true }),
+    lastMessageAt: timestamp("last_message_at", { withTimezone: true }),
+  },
+  (t) => [
+    unique("friendships_pair").on(t.playerA, t.playerB),
+    check("friendships_ordered", sql`${t.playerA} < ${t.playerB}`),
+  ],
+).enableRLS();
+
+/** Text messages between two friends. */
+export const messages = pgTable(
+  "messages",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    friendshipId: uuid("friendship_id")
+      .notNull()
+      .references(() => friendships.id, { onDelete: "cascade" }),
+    senderId: uuid("sender_id")
+      .notNull()
+      .references(() => players.id, { onDelete: "cascade" }),
+    body: text("body").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    check(
+      "messages_body_length",
+      sql`char_length(${t.body}) between 1 and 1000`,
+    ),
+  ],
+).enableRLS();
+
+/** Who has blocked whom. Either direction hides each from the other. */
+export const blocks = pgTable(
+  "blocks",
+  {
+    blockerId: uuid("blocker_id")
+      .notNull()
+      .references(() => players.id, { onDelete: "cascade" }),
+    blockedId: uuid("blocked_id")
+      .notNull()
+      .references(() => players.id, { onDelete: "cascade" }),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.blockerId, t.blockedId] })],
+).enableRLS();
+
+/** A report against a player, optionally about one message. */
+export const reports = pgTable(
+  "reports",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    reporterId: uuid("reporter_id")
+      .notNull()
+      .references(() => players.id, { onDelete: "cascade" }),
+    reportedId: uuid("reported_id")
+      .notNull()
+      .references(() => players.id, { onDelete: "cascade" }),
+    /** A copy of the message text, kept even if the message is deleted. */
+    messageText: text("message_text"),
+    reason: text("reason").notNull(),
+    details: text("details"),
+    status: text("status").notNull().default("open"),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    check("reports_status_check", sql`${t.status} in ('open', 'resolved')`),
   ],
 ).enableRLS();

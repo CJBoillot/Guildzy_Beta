@@ -58,7 +58,22 @@ export type Profile = {
   mentorTeach: boolean | null;
   mentorLearn: boolean | null;
   hidden: string[];
+  /** Keys of fields only friends can see. */
+  friendsOnly: string[];
+  /** Whether friends may see online status and last seen. */
+  showOnline: boolean;
   completeness: number;
   games: PlayerGame[];
   characters: Character[];
+};
+
+/** How the viewer and the profile's owner stand with each other. */
+export type Relation = {
+  isFriend: boolean;
+  /** A pending request the viewer sent. */
+  sentRequestId: string | null;
+  /** A pending request the owner sent to the viewer. */
+  receivedRequest: { id: string; note: string | null } | null;
+  blockedByMe: boolean;
+  blockedMe: boolean;
 };

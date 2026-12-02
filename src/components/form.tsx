@@ -58,27 +58,39 @@ export function Field({
 export const inputClass =
   "min-h-11 w-full min-w-0 rounded-xl border border-slate-400/25 bg-slate-950/50 px-3 py-2 text-ink placeholder:text-slate-500";
 
-/** "Hide from other players" for one field. The form says which it owns. */
+/**
+ * Who can see one field: everyone, friends only, or only the player. The
+ * form says which fields it owns, so saving one form leaves the others alone.
+ */
 export function HideToggle({
   field,
   label,
   hidden,
+  friendsOnly,
 }: {
   field: string;
   label: string;
   hidden: readonly string[];
+  friendsOnly: readonly string[];
 }) {
+  const value = hidden.includes(field)
+    ? "hidden"
+    : friendsOnly.includes(field)
+      ? "friends"
+      : "shown";
   return (
-    <label className="mt-2 flex min-h-11 cursor-pointer items-center gap-3 text-sm text-muted">
+    <label className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
       <input type="hidden" name="owns" value={field} />
-      <input
-        type="checkbox"
-        name="hide"
-        value={field}
-        defaultChecked={hidden.includes(field)}
-        className="h-5 w-5 shrink-0 accent-blue-500"
-      />
-      <span>Hide my {label} from other players</span>
+      <span>Who can see my {label}</span>
+      <select
+        name={`vis_${field}`}
+        defaultValue={value}
+        className="min-h-11 rounded-xl border border-slate-400/25 bg-slate-950/50 px-3 text-ink"
+      >
+        <option value="shown">Everyone</option>
+        <option value="friends">Friends only</option>
+        <option value="hidden">Only me</option>
+      </select>
     </label>
   );
 }

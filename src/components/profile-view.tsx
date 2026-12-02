@@ -154,10 +154,13 @@ export function ProfileView({
   profile,
   games,
   isOwner,
+  actions,
 }: {
   profile: Profile;
   games: GameDef[];
   isOwner: boolean;
+  /** Friend, message, block and report controls, for another player's page. */
+  actions?: React.ReactNode;
 }) {
   const mainGame = profile.games.find((g) => g.isMain) ?? profile.games[0];
   const gameDef = games.find((g) => g.id === mainGame?.gameId);
@@ -275,6 +278,7 @@ export function ProfileView({
               {profile.bio}
             </p>
           ) : null}
+          {actions ? <div className="mt-5">{actions}</div> : null}
         </section>
 
         <div className="lg:hidden">{meter}</div>
@@ -445,16 +449,14 @@ export function ProfileView({
               {profile.gender ? (
                 <Row label="Gender">
                   {labelOf(GENDER, profile.gender)}
-                  {isOwner && profile.hidden.includes("gender") ? (
-                    <Hidden />
-                  ) : null}
+                  {isOwner ? <Hidden profile={profile} field="gender" /> : null}
                 </Row>
               ) : null}
               {profile.ageBracket ? (
                 <Row label="Age">
                   {labelOf(AGE_BRACKETS, profile.ageBracket)}
-                  {isOwner && profile.hidden.includes("age_bracket") ? (
-                    <Hidden />
+                  {isOwner ? (
+                    <Hidden profile={profile} field="age_bracket" />
                   ) : null}
                 </Row>
               ) : null}
@@ -464,16 +466,16 @@ export function ProfileView({
               {profile.discord ? (
                 <Row label="Discord">
                   {profile.discord}
-                  {isOwner && profile.hidden.includes("discord") ? (
-                    <Hidden />
+                  {isOwner ? (
+                    <Hidden profile={profile} field="discord" />
                   ) : null}
                 </Row>
               ) : null}
               {profile.country || profile.state ? (
                 <Row label="Location">
                   {[profile.state, profile.country].filter(Boolean).join(", ")}
-                  {isOwner && profile.hidden.includes("location") ? (
-                    <Hidden />
+                  {isOwner ? (
+                    <Hidden profile={profile} field="location" />
                   ) : null}
                 </Row>
               ) : null}
@@ -492,10 +494,17 @@ export function ProfileView({
   );
 }
 
-function Hidden() {
+/** Shown to the owner only: who else can see this field. */
+function Hidden({ profile, field }: { profile: Profile; field: string }) {
+  const label = profile.hidden.includes(field)
+    ? "Only me"
+    : profile.friendsOnly.includes(field)
+      ? "Friends only"
+      : null;
+  if (!label) return null;
   return (
     <span className="ml-2 rounded-full border border-slate-400/25 px-2 py-0.5 text-xs font-normal text-muted">
-      Hidden
+      {label}
     </span>
   );
 }

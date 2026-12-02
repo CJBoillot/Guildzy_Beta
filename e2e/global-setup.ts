@@ -36,6 +36,7 @@ export default async function globalSetup() {
          'woman', 20, 80, 40, 'Bio of the other player.', '{pvp}', '{duo}', false, true, 'always', 70)
     `;
     await sql`insert into players (id, email) values (${NEWCOMER}, 'e2e-new@example.test')`;
+    await sql`update players set discord = 'emberwick#4242' where id = ${OTHER}`;
     await sql`
       insert into player_games (player_id, game_id, is_main, experience, looking_for, details)
       values

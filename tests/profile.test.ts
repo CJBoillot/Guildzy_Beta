@@ -33,6 +33,8 @@ const base: Profile = {
   mentorTeach: null,
   mentorLearn: null,
   hidden: ["gender", "age_bracket", "pronouns", "discord"],
+  friendsOnly: [],
+  showOnline: true,
   completeness: 0,
   games: [
     {
@@ -178,6 +180,23 @@ describe("privacy", () => {
     const hidden = visibleTo("b", { ...placed, hidden: ["location"] });
     expect(hidden.country).toBeNull();
     expect(hidden.state).toBeNull();
+  });
+  it("shows friends-only fields to friends and nobody else", () => {
+    const shy = { ...full, hidden: [], friendsOnly: ["discord", "gender"] };
+    const stranger = visibleTo("b", shy);
+    expect(stranger.discord).toBeNull();
+    expect(stranger.gender).toBeNull();
+    expect(stranger.friendsOnly).toEqual([]);
+    const friend = visibleTo("b", shy, true);
+    expect(friend.discord).toBe(shy.discord);
+    expect(friend.gender).toBe(shy.gender);
+    expect(canSee("b", shy, "discord")).toBe(false);
+    expect(canSee("b", shy, "discord", true)).toBe(true);
+  });
+  it("keeps hidden fields from friends too", () => {
+    const seen = visibleTo("b", full, true);
+    expect(seen.gender).toBeNull();
+    expect(seen.postalCode).toBeNull();
   });
   it("always shows the main character", () => {
     const seen = visibleTo("b", { ...full, hidden: ["alts"] });

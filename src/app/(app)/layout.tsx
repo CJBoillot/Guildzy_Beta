@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { Wordmark } from "@/components/brand";
 import { Nav } from "@/components/nav";
+import { getViewer } from "@/lib/auth";
 
 /**
  * Frame for signed-in pages: logo bar on top, bottom bar on phones, sidebar
@@ -15,7 +16,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
       <div className="flex min-w-0 flex-1 flex-col md:flex-row">
         {/* The active item depends on the address, which is only known per request. */}
         <Suspense fallback={null}>
-          <Nav />
+          <NavWithCount />
         </Suspense>
         <main className="mx-auto w-full max-w-5xl min-w-0 flex-1 px-4 pt-6 pb-28 md:px-8 md:pb-10">
           {children}
@@ -23,4 +24,10 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
       </div>
     </div>
   );
+}
+
+/** The nav with the unread badge. Uses the viewer lookup the page already made. */
+async function NavWithCount() {
+  const viewer = await getViewer();
+  return <Nav inboxCount={viewer?.inboxCount ?? 0} />;
 }

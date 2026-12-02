@@ -11,6 +11,9 @@ const MEMBER = [
   "/profile",
   "/profile/edit",
   "/u/other-player",
+  "/inbox",
+  "/inbox?tab=requests",
+  "/inbox?tab=friends",
 ];
 const NEWCOMER = ["/join"];
 

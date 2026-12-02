@@ -20,7 +20,7 @@ export const getViewer = cache(async (): Promise<Account | null> => {
   if (!sql) return null;
 
   const testId = await devTestViewerId();
-  if (testId) return timed(() => findAccount(sql, testId));
+  if (testId) return seen(sql, await timed(() => findAccount(sql, testId)));
 
   const supabase = await getSupabase();
   if (!supabase) return null;
@@ -28,8 +28,24 @@ export const getViewer = cache(async (): Promise<Account | null> => {
   const userId = data?.claims?.sub;
   if (error || !userId) return null;
 
-  return timed(() => findAccount(sql, userId));
+  return seen(sql, await timed(() => findAccount(sql, userId)));
 });
+
+/**
+ * Keeps "online" and "last seen" roughly current. It rides along on ordinary
+ * page loads and writes at most once every few minutes per player.
+ */
+async function seen(
+  sql: NonNullable<ReturnType<typeof getSql>>,
+  account: Account | null,
+): Promise<Account | null> {
+  if (account?.staleSeen) {
+    await sql`update players set last_seen_at = now() where id = ${account.id}`.catch(
+      () => {},
+    );
+  }
+  return account;
+}
 
 /** Signed in, at any stage of joining. */
 export async function requireViewer(): Promise<Account> {
@@ -52,6 +68,7 @@ export async function requireMember(): Promise<
 export const E2E_VIEWERS = {
   member: "00000000-0000-4000-8000-000000000001",
   new: "00000000-0000-4000-8000-000000000002",
+  other: "00000000-0000-4000-8000-000000000003",
 } as const;
 
 /**
@@ -64,6 +81,8 @@ async function devTestViewerId(): Promise<string | null> {
   if (!process.env.E2E_VIEWER_EMAIL) return null;
   // The test opts in per request, so signed-out pages can be tested too.
   const who = (await cookies()).get("e2e-viewer")?.value;
-  if (who === "member" || who === "new") return E2E_VIEWERS[who];
+  if (who === "member" || who === "new" || who === "other") {
+    return E2E_VIEWERS[who];
+  }
   return null;
 }

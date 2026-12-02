@@ -42,11 +42,21 @@ export async function GET() {
         },
       },
     );
-  } catch {
-    // Never echo driver errors: they can contain the connection string.
+  } catch (error) {
+    // Never echo or log the error itself: it can carry the connection string.
+    // A short code (for example 28P01 for a wrong password) is safe.
+    const reason = safeErrorCode(error);
+    console.error(`health: database unreachable (${reason})`);
     return Response.json(
-      { ok: false, database: "unreachable", region },
+      { ok: false, database: "unreachable", reason, region },
       { status: 503, headers: { "Cache-Control": "no-store" } },
     );
   }
+}
+
+function safeErrorCode(error: unknown): string {
+  const code = (error as { code?: unknown } | null)?.code;
+  return typeof code === "string" && /^[A-Za-z0-9_]{2,40}$/.test(code)
+    ? code
+    : "unknown";
 }

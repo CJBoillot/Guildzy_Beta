@@ -17,7 +17,11 @@ export function getSql(): Sql | null {
     max: 1,
     idle_timeout: 20,
     connect_timeout: 10,
-    connection: { search_path: env.DATABASE_SCHEMA },
+    // Only sent for non-default schemas: connection poolers can refuse
+    // start-up parameters they do not know.
+    ...(env.DATABASE_SCHEMA === "public"
+      ? {}
+      : { connection: { search_path: env.DATABASE_SCHEMA } }),
   });
   return globalForDb.__guildzySql;
 }

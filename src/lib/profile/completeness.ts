@@ -3,7 +3,8 @@ import type { Profile } from "./types";
 /**
  * Profile completeness in three tiers. Tier 1 is what it takes to join, so a
  * joined player always has all of it. A field counts once it is filled in,
- * whether or not the player hides it from others.
+ * whether or not the player hides it from others. Alts are optional and are
+ * not part of the score.
  */
 export const TIER_POINTS = { t1: 30, t2: 45, t3: 25 } as const;
 
@@ -24,7 +25,6 @@ export function completeness(profile: Profile): Completeness {
   const mainCharacter = profile.characters.find(
     (c) => c.isMain && c.gameId === main?.gameId,
   );
-  const hasAlt = profile.characters.some((c) => !c.isMain);
   const modes = main?.details.modes;
 
   const t1: TierItem[] = [
@@ -107,7 +107,6 @@ export function completeness(profile: Profile): Completeness {
       label: "Add your Discord handle",
       done: filled(profile.discord),
     },
-    { key: "alt", label: "Add an alt", done: hasAlt },
   ];
 
   const score = (items: TierItem[], of: number) =>

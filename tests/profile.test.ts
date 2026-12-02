@@ -96,6 +96,11 @@ describe("completeness", () => {
     expect(c.percent).toBe(100);
     expect(c.next).toBeNull();
   });
+  it("does not need an alt to reach 100", () => {
+    const noAlt = { ...full, characters: [main] };
+    expect(completeness(noAlt).percent).toBe(100);
+    expect(completeness(noAlt).t3.items.map((i) => i.key)).not.toContain("alt");
+  });
   it("counts a field that is filled in but hidden", () => {
     const shown = completeness({ ...full, hidden: [] }).percent;
     const hidden = completeness({

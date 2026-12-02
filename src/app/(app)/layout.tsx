@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Wordmark } from "@/components/brand";
 import { Nav } from "@/components/nav";
 
@@ -12,8 +13,11 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
         <Wordmark />
       </header>
       <div className="flex min-w-0 flex-1 flex-col md:flex-row">
-        <Nav />
-        <main className="mx-auto w-full max-w-4xl min-w-0 flex-1 px-4 pt-6 pb-28 md:px-8 md:pb-10">
+        {/* The active item depends on the address, which is only known per request. */}
+        <Suspense fallback={null}>
+          <Nav />
+        </Suspense>
+        <main className="mx-auto w-full max-w-5xl min-w-0 flex-1 px-4 pt-6 pb-28 md:px-8 md:pb-10">
           {children}
         </main>
       </div>

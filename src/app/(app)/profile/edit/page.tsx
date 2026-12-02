@@ -1,0 +1,476 @@
+import { Suspense } from "react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import {
+  Chips,
+  Field,
+  HideToggle,
+  SaveButton,
+  Scale,
+  inputClass,
+} from "@/components/form";
+import { characterLine, characterName } from "@/components/profile-view";
+import { getSql } from "@/db/client";
+import { requireMember } from "@/lib/auth";
+import { loadGames, loadProfile } from "@/lib/profile/data";
+import {
+  ENJOYS,
+  EXPERIENCE,
+  GENDER,
+  GROUP_SIZES,
+  LOOKING_FOR,
+  VOICE,
+} from "@/lib/profile/lists";
+import type { Answers, GameField } from "@/lib/profile/types";
+import { timed } from "@/lib/query-stats";
+import {
+  addCharacter,
+  makeMain,
+  removeCharacter,
+  saveAbout,
+  saveExtras,
+  saveGame,
+} from "../actions";
+
+export const metadata = { title: "Edit profile · Guildzy" };
+
+const ERRORS: Record<string, string> = {
+  unavailable:
+    "Something went wrong on our side. Please try again in a moment.",
+  game: "That game isn't available.",
+  choices: "One of those choices isn't available any more. Please pick again.",
+  character_name:
+    "Character names are 2 to 24 letters. The surname is optional.",
+  character_fields:
+    "Please pick a class, role, faction and ruleset for the character.",
+  character: "That character couldn't be found.",
+  too_many: "You've reached the limit of 12 characters for this game.",
+};
+const SAVED: Record<string, string> = {
+  about: "Saved.",
+  game: "Game details saved.",
+  characters: "Characters updated.",
+  extras: "Saved.",
+};
+
+export default function EditProfilePage({
+  searchParams,
+}: PageProps<"/profile/edit">) {
+  return (
+    <>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-3xl font-bold">Edit profile</h1>
+        <Link href="/profile" className="btn-secondary">
+          Back to profile
+        </Link>
+      </div>
+      <Suspense fallback={<p className="mt-6 text-muted">Loading…</p>}>
+        <Forms searchParams={searchParams} />
+      </Suspense>
+    </>
+  );
+}
+
+function answerList(answer: Answers[string] | undefined): string[] {
+  return answer === undefined ? [] : Array.isArray(answer) ? answer : [answer];
+}
+
+function GameFieldInput({
+  field,
+  answer,
+}: {
+  field: GameField;
+  answer?: Answers[string];
+}) {
+  const picked = answerList(answer);
+  // A choice the admin has since hidden stays selectable for players who have it.
+  const options = field.options.filter(
+    (o) => !o.hidden || picked.includes(o.value),
+  );
+  return (
+    <Field label={field.label}>
+      <Chips
+        name={`f_${field.key}`}
+        options={options}
+        selected={picked}
+        multiple={field.kind === "multi"}
+      />
+    </Field>
+  );
+}
+
+async function Forms({
+  searchParams,
+}: Pick<PageProps<"/profile/edit">, "searchParams">) {
+  const viewer = await requireMember();
+  const sql = getSql();
+  if (!sql) notFound();
+  const [profile, games, query] = await Promise.all([
+    timed(() => loadProfile(sql, { id: viewer.id })),
+    timed(() => loadGames(sql)),
+    searchParams,
+  ]);
+  if (!profile) notFound();
+  const error =
+    typeof query.error === "string" ? ERRORS[query.error] : undefined;
+  const saved =
+    typeof query.saved === "string" ? SAVED[query.saved] : undefined;
+  const mainGame = profile.games.find((g) => g.isMain) ?? profile.games[0];
+  const game = games.find((g) => g.id === mainGame?.gameId);
+  const characters = profile.characters.filter((c) => c.gameId === game?.id);
+  const style = profile.style ?? { competitive: 50, talkative: 50, silly: 50 };
+  const yn = (v: boolean | null) => (v === null ? [] : [v ? "yes" : "no"]);
+  const YES_NO = [
+    { value: "yes", label: "Yes" },
+    { value: "no", label: "No" },
+  ];
+
+  return (
+    <>
+      {error ? (
+        <p role="alert" className="glass mt-5 border-orange-400/40 p-4">
+          {error}
+        </p>
+      ) : null}
+      {saved && !error ? (
+        <p
+          role="status"
+          className="glass mt-5 border-green-400/40 p-4 text-green-300"
+        >
+          {saved}
+        </p>
+      ) : null}
+
+      {game && mainGame ? (
+        <section id="characters" className="glass mt-5 scroll-mt-4 p-6">
+          <p className="text-xs font-semibold tracking-[0.12em] text-muted">
+            TIER 2 · {game.name.toUpperCase()}
+          </p>
+          <h2 className="text-xl font-bold">Characters</h2>
+          <p className="mt-1 text-muted">
+            Your main decides the class and role other players see first. Alts
+            are optional.
+          </p>
+          {characters.length > 0 ? (
+            <ul className="mt-4 flex flex-col gap-2.5">
+              {characters.map((c) => (
+                <li
+                  key={c.id}
+                  className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-400/10 bg-slate-950/40 px-3.5 py-3"
+                >
+                  <span className="min-w-0 flex-1 basis-48">
+                    <span className="block font-semibold break-words">
+                      {characterName(c)}
+                      {c.isMain ? (
+                        <span className="ml-2 text-xs font-semibold tracking-wider text-green-400">
+                          MAIN
+                        </span>
+                      ) : null}
+                    </span>
+                    <span className="block text-sm text-muted">
+                      {characterLine(game, c.details)}
+                    </span>
+                  </span>
+                  <span className="flex flex-wrap gap-2">
+                    {!c.isMain ? (
+                      <form action={makeMain}>
+                        <input type="hidden" name="character_id" value={c.id} />
+                        <button type="submit" className="btn-secondary text-sm">
+                          Make main
+                        </button>
+                      </form>
+                    ) : null}
+                    <form action={removeCharacter}>
+                      <input type="hidden" name="character_id" value={c.id} />
+                      <button
+                        type="submit"
+                        aria-label={`Remove ${characterName(c)}`}
+                        className="inline-flex min-h-11 items-center rounded-full border border-slate-400/25 px-4 text-sm text-muted hover:text-ink"
+                      >
+                        Remove
+                      </button>
+                    </form>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+
+          <form
+            action={addCharacter}
+            className="mt-5 border-t border-slate-400/10 pt-2"
+          >
+            <input type="hidden" name="game_id" value={game.id} />
+            <h3 className="mt-3 text-lg font-semibold">
+              {characters.length === 0
+                ? "Add your main character"
+                : "Add another character"}
+            </h3>
+            <div className="flex flex-wrap gap-3">
+              <div className="min-w-0 flex-1 basis-40">
+                <Field label="First name">
+                  <input
+                    type="text"
+                    name="first_name"
+                    required
+                    minLength={2}
+                    maxLength={24}
+                    className={inputClass}
+                    aria-label="Character first name"
+                  />
+                </Field>
+              </div>
+              <div className="min-w-0 flex-1 basis-40">
+                <Field label="Surname (optional)">
+                  <input
+                    type="text"
+                    name="surname"
+                    maxLength={24}
+                    className={inputClass}
+                    aria-label="Character surname"
+                  />
+                </Field>
+              </div>
+            </div>
+            {game.fields
+              .filter((f) => f.scope === "character")
+              .map((f) => (
+                <GameFieldInput key={f.key} field={f} />
+              ))}
+            <SaveButton>Add character</SaveButton>
+          </form>
+        </section>
+      ) : null}
+
+      {game && mainGame ? (
+        <section id="game" className="glass mt-5 scroll-mt-4 p-6">
+          <p className="text-xs font-semibold tracking-[0.12em] text-muted">
+            TIER 2 · {game.name.toUpperCase()}
+          </p>
+          <h2 className="text-xl font-bold">Game details</h2>
+          <form action={saveGame}>
+            <input type="hidden" name="game_id" value={game.id} />
+            {game.fields
+              .filter((f) => f.scope === "game" && f.key === "region")
+              .map((f) => (
+                <div key={f.key}>
+                  <GameFieldInput field={f} answer={mainGame.details[f.key]} />
+                  <HideToggle
+                    field="region"
+                    label="region"
+                    hidden={profile.hidden}
+                  />
+                </div>
+              ))}
+            <Field
+              label="Experience in this game"
+              hint="Your own judgement. Shown as your own claim."
+            >
+              <Chips
+                name="experience"
+                options={EXPERIENCE}
+                selected={mainGame.experience ? [mainGame.experience] : []}
+              />
+              <ul className="mt-2 text-sm text-muted">
+                {EXPERIENCE.map((e) => (
+                  <li key={e.value}>
+                    <span className="text-ink">{e.label}:</span> {e.hint}
+                  </li>
+                ))}
+              </ul>
+            </Field>
+            <HideToggle
+              field="experience"
+              label="experience"
+              hidden={profile.hidden}
+            />
+            <Field label="Looking for">
+              <Chips
+                name="looking_for"
+                options={LOOKING_FOR}
+                selected={mainGame.lookingFor}
+                multiple
+              />
+            </Field>
+            <HideToggle
+              field="looking_for"
+              label="looking-for list"
+              hidden={profile.hidden}
+            />
+            {game.fields
+              .filter((f) => f.scope === "game" && f.key !== "region")
+              .map((f) => (
+                <GameFieldInput
+                  key={f.key}
+                  field={f}
+                  answer={mainGame.details[f.key]}
+                />
+              ))}
+            <SaveButton>Save game details</SaveButton>
+          </form>
+        </section>
+      ) : null}
+
+      <section id="about" className="glass mt-5 scroll-mt-4 p-6">
+        <p className="text-xs font-semibold tracking-[0.12em] text-muted">
+          TIER 2
+        </p>
+        <h2 className="text-xl font-bold">About you</h2>
+        <form action={saveAbout}>
+          <Field
+            label="Gender"
+            hint="Separate from pronouns. Hidden from other players unless you choose to show it."
+          >
+            <Chips
+              name="gender"
+              options={GENDER}
+              selected={profile.gender ? [profile.gender] : []}
+            />
+          </Field>
+          <HideToggle field="gender" label="gender" hidden={profile.hidden} />
+          <Field
+            label="Age range"
+            hint={`Other players can only ever see a range${profile.ageBracket ? ` (yours is ${profile.ageBracket})` : ""}, never your date of birth.`}
+          >
+            <HideToggle
+              field="age_bracket"
+              label="age range"
+              hidden={profile.hidden}
+            />
+          </Field>
+          <Field label="Play style" hint="Drag each one to where you sit.">
+            <Scale
+              name="style_competitive"
+              left="Competitive"
+              right="Casual"
+              value={style.competitive}
+            />
+            <Scale
+              name="style_talkative"
+              left="Quiet"
+              right="Talkative"
+              value={style.talkative}
+            />
+            <Scale
+              name="style_silly"
+              left="Serious"
+              right="Silly"
+              value={style.silly}
+            />
+            <label className="mt-1 flex min-h-11 cursor-pointer items-center gap-3 text-sm text-muted">
+              <input
+                type="checkbox"
+                name="style_set"
+                defaultChecked={!!profile.style}
+                className="h-5 w-5 shrink-0 accent-blue-500"
+              />
+              <span>I&apos;ve set my play style (untick to clear it)</span>
+            </label>
+          </Field>
+          <HideToggle
+            field="play_style"
+            label="play style"
+            hidden={profile.hidden}
+          />
+          <SaveButton>Save about you</SaveButton>
+        </form>
+      </section>
+
+      <section id="extras" className="glass mt-5 scroll-mt-4 p-6">
+        <p className="text-xs font-semibold tracking-[0.12em] text-muted">
+          TIER 3 · ACROSS ALL GAMES
+        </p>
+        <h2 className="text-xl font-bold">Extras</h2>
+        <form action={saveExtras}>
+          <Field label="Short bio" hint="Up to 280 characters.">
+            <textarea
+              name="bio"
+              rows={3}
+              maxLength={280}
+              defaultValue={profile.bio ?? ""}
+              className={inputClass}
+              aria-label="Short bio"
+            />
+          </Field>
+          <HideToggle field="bio" label="bio" hidden={profile.hidden} />
+          <Field label="I enjoy">
+            <Chips
+              name="enjoys"
+              options={ENJOYS}
+              selected={profile.enjoys}
+              multiple
+            />
+          </Field>
+          <Field label="Group size">
+            <Chips
+              name="group_sizes"
+              options={GROUP_SIZES}
+              selected={profile.groupSizes}
+              multiple
+            />
+          </Field>
+          <Field label="Willing to teach newer players?">
+            <Chips
+              name="mentor_teach"
+              options={YES_NO}
+              selected={yn(profile.mentorTeach)}
+            />
+          </Field>
+          <Field label="Looking for a mentor?">
+            <Chips
+              name="mentor_learn"
+              options={YES_NO}
+              selected={yn(profile.mentorLearn)}
+            />
+          </Field>
+          <Field label="Voice chat">
+            <Chips
+              name="voice"
+              options={VOICE}
+              selected={profile.voice ? [profile.voice] : []}
+            />
+          </Field>
+          <HideToggle
+            field="voice"
+            label="voice chat preference"
+            hidden={profile.hidden}
+          />
+          <Field label="Pronouns (optional)">
+            <input
+              type="text"
+              name="pronouns"
+              maxLength={24}
+              defaultValue={profile.pronouns ?? ""}
+              className={inputClass}
+              aria-label="Pronouns"
+            />
+          </Field>
+          <HideToggle
+            field="pronouns"
+            label="pronouns"
+            hidden={profile.hidden}
+          />
+          <Field label="Discord handle (optional)">
+            <input
+              type="text"
+              name="discord"
+              maxLength={40}
+              defaultValue={profile.discord ?? ""}
+              className={inputClass}
+              aria-label="Discord handle"
+            />
+          </Field>
+          <HideToggle
+            field="discord"
+            label="Discord handle"
+            hidden={profile.hidden}
+          />
+          <Field label="Alts">
+            <HideToggle field="alts" label="alts" hidden={profile.hidden} />
+          </Field>
+          <SaveButton>Save extras</SaveButton>
+        </form>
+      </section>
+    </>
+  );
+}

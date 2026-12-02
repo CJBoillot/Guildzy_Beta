@@ -26,8 +26,15 @@ describe.skipIf(!sql)("accounts", () => {
     await sql!`insert into invites (email, role) values (${mail("boss")}, 'super_admin')`;
     const id = randomUUID();
     const account = await claimAccount(sql!, id, mail("boss").toUpperCase());
-    expect(account).toEqual({ id, email: mail("boss"), role: "super_admin" });
-    const [invite] = await sql!`select uses from invites where email = ${mail("boss")}`;
+    expect(account).toMatchObject({
+      id,
+      email: mail("boss"),
+      role: "super_admin",
+      joined: false,
+      ageChecked: false,
+    });
+    const [invite] =
+      await sql!`select uses from invites where email = ${mail("boss")}`;
     expect(invite.uses).toBe(1);
   });
 
@@ -38,7 +45,8 @@ describe.skipIf(!sql)("accounts", () => {
     const second = await claimAccount(sql!, id, mail("regular"));
     expect(second).toEqual(first);
     expect(first?.role).toBe("player");
-    const [invite] = await sql!`select uses from invites where email = ${mail("regular")}`;
+    const [invite] =
+      await sql!`select uses from invites where email = ${mail("regular")}`;
     expect(invite.uses).toBe(1);
   });
 

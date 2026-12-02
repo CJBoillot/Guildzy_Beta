@@ -4,7 +4,10 @@ const port = 3210;
 
 export default defineConfig({
   testDir: "./e2e",
-  fullyParallel: true,
+  testMatch: /.*\.spec\.ts/,
+  globalSetup: "./e2e/global-setup.ts",
+  // The flow tests change the seeded accounts, so run in order.
+  workers: 1,
   reporter: "list",
   use: {
     baseURL: `http://localhost:${port}`,
@@ -17,6 +20,9 @@ export default defineConfig({
     url: `http://localhost:${port}`,
     reuseExistingServer: false,
     timeout: 120_000,
-    env: { E2E_VIEWER_EMAIL: "layout-test@example.test" },
+    env: {
+      ...(process.env as Record<string, string>),
+      E2E_VIEWER_EMAIL: "on",
+    },
   },
 });

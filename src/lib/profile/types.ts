@@ -1,0 +1,61 @@
+import type { Role } from "@/db/schema";
+
+export type Answers = Record<string, string | string[]>;
+
+export type GameOption = { value: string; label: string; hidden: boolean };
+export type GameField = {
+  key: string;
+  label: string;
+  scope: "game" | "character";
+  kind: "single" | "multi";
+  required: boolean;
+  options: GameOption[];
+};
+export type GameDef = {
+  id: string;
+  slug: string;
+  name: string;
+  fields: GameField[];
+};
+
+export type Character = {
+  id: string;
+  gameId: string;
+  firstName: string;
+  surname: string | null;
+  isMain: boolean;
+  details: Answers;
+};
+
+export type PlayerGame = {
+  gameId: string;
+  isMain: boolean;
+  experience: string | null;
+  lookingFor: string[];
+  details: Answers;
+};
+
+export type Profile = {
+  id: string;
+  role: Role;
+  displayName: string;
+  handle: string;
+  joinedAt: string;
+  /** Present only for the owner. */
+  dateOfBirth: string | null;
+  ageBracket: string | null;
+  gender: string | null;
+  style: { competitive: number; talkative: number; silly: number } | null;
+  bio: string | null;
+  pronouns: string | null;
+  voice: string | null;
+  discord: string | null;
+  enjoys: string[];
+  groupSizes: string[];
+  mentorTeach: boolean | null;
+  mentorLearn: boolean | null;
+  hidden: string[];
+  completeness: number;
+  games: PlayerGame[];
+  characters: Character[];
+};

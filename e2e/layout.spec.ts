@@ -1,27 +1,24 @@
-import { expect, test, type BrowserContext } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import { signInForTest } from "./helpers";
 
 // Every page, at phone, large phone, tablet and desktop widths.
 const WIDTHS = [320, 390, 768, 1280];
 const SIGNED_OUT = ["/", "/sign-in", "/sign-in?error=not-invited"];
-const SIGNED_IN = ["/discover", "/profile"];
-const PAGES = [...SIGNED_OUT, ...SIGNED_IN];
+const MEMBER = ["/discover", "/profile", "/profile/edit", "/u/other-player"];
+const NEWCOMER = ["/join"];
 
-// Only the development server honours this cookie; see src/lib/auth.ts.
-async function signInForTest(context: BrowserContext) {
-  await context.addCookies([
-    { name: "e2e-viewer", value: "1", url: "http://localhost:3210" },
-  ]);
-}
-
-for (const path of PAGES) {
+for (const path of [...SIGNED_OUT, ...MEMBER, ...NEWCOMER]) {
   for (const width of WIDTHS) {
     test(`${path} at ${width}px: no sideways scroll, tap targets are big enough`, async ({
       page,
       context,
     }) => {
-      if (SIGNED_IN.includes(path)) await signInForTest(context);
+      if (MEMBER.includes(path)) await signInForTest(context, "member");
+      if (NEWCOMER.includes(path)) await signInForTest(context, "new");
       await page.setViewportSize({ width, height: 800 });
       await page.goto(path);
+      await page.waitForLoadState("networkidle");
+      await expect(page.locator("h1")).toHaveCount(1);
       await expect(page.locator("h1")).toBeVisible();
       expect(new URL(page.url()).pathname).toBe(path.split("?")[0]);
 
@@ -39,11 +36,17 @@ for (const path of PAGES) {
       expect(overflow.doc).toBeLessThanOrEqual(overflow.view);
 
       const small = await page.evaluate(() =>
-        [...document.querySelectorAll("main a, main button, nav a, nav button")]
+        [
+          ...document.querySelectorAll(
+            "main a, main button, nav a, nav button, main label span.chip",
+          ),
+        ]
+          // Skip anything not drawn at this width (display: none).
+          .filter((el) => el.getClientRects().length > 0)
           .filter((el) => el.getBoundingClientRect().height < 44)
           .map((el) => (el.textContent ?? "").trim()),
       );
-      expect(small, "buttons and links under 44px tall").toEqual([]);
+      expect(small, "buttons, links and choices under 44px tall").toEqual([]);
     });
   }
 }
@@ -62,7 +65,7 @@ test("phones get a bottom bar and desktops a sidebar", async ({
   page,
   context,
 }) => {
-  await signInForTest(context);
+  await signInForTest(context, "member");
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto("/discover");
   const nav = page.getByRole("navigation", { name: "Main" });

@@ -41,7 +41,7 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
-const APP_PATHS = ["/discover", "/profile"];
+const APP_PATHS = ["/discover", "/profile", "/join", "/u"];
 
 function isAppPath(pathname: string) {
   return APP_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));

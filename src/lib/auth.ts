@@ -16,12 +16,14 @@ import { getSupabase } from "@/lib/supabase/server";
 export const getViewer = cache(async (): Promise<Account | null> => {
   // Who is signed in is only known per request; never bake it into a build.
   await connection();
-  const testViewer = await devTestViewer();
-  if (testViewer) return testViewer;
-  const supabase = await getSupabase();
   const sql = getSql();
-  if (!supabase || !sql) return null;
+  if (!sql) return null;
 
+  const testId = await devTestViewerId();
+  if (testId) return timed(() => findAccount(sql, testId));
+
+  const supabase = await getSupabase();
+  if (!supabase) return null;
   const { data, error } = await supabase.auth.getClaims();
   const userId = data?.claims?.sub;
   if (error || !userId) return null;
@@ -29,27 +31,39 @@ export const getViewer = cache(async (): Promise<Account | null> => {
   return timed(() => findAccount(sql, userId));
 });
 
+/** Signed in, at any stage of joining. */
 export async function requireViewer(): Promise<Account> {
   const viewer = await getViewer();
   if (!viewer) redirect("/sign-in");
   return viewer;
 }
 
+/** Signed in and finished Tier 1. Anyone else is sent to finish joining. */
+export async function requireMember(): Promise<
+  Account & { displayName: string; handle: string }
+> {
+  const viewer = await requireViewer();
+  if (!viewer.joined || !viewer.displayName || !viewer.handle)
+    redirect("/join");
+  return viewer as Account & { displayName: string; handle: string };
+}
+
+/** Fixed ids for the test accounts the browser tests seed. */
+export const E2E_VIEWERS = {
+  member: "00000000-0000-4000-8000-000000000001",
+  new: "00000000-0000-4000-8000-000000000002",
+} as const;
+
 /**
- * Layout tests need a signed-in page without a real Google account. This is
+ * Browser tests need signed-in pages without a real Google account. This is
  * honoured only by the development server: production builds replace
  * NODE_ENV at build time, so this branch is removed from them entirely.
  */
-async function devTestViewer(): Promise<Account | null> {
+async function devTestViewerId(): Promise<string | null> {
   if (process.env.NODE_ENV === "production") return null;
-  const email = process.env.E2E_VIEWER_EMAIL;
-  if (!email) return null;
+  if (!process.env.E2E_VIEWER_EMAIL) return null;
   // The test opts in per request, so signed-out pages can be tested too.
-  if (!(await cookies()).has("e2e-viewer")) return null;
-  return {
-    id: "00000000-0000-4000-8000-000000000000",
-    email,
-    role:
-      process.env.E2E_VIEWER_ROLE === "super_admin" ? "super_admin" : "player",
-  };
+  const who = (await cookies()).get("e2e-viewer")?.value;
+  if (who === "member" || who === "new") return E2E_VIEWERS[who];
+  return null;
 }

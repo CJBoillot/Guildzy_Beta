@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: #0f172a;
+  --color-card: #1e293b;
+  --color-line: #334155;
+  --color-accent: #ff6700;
+  --color-ink: #f8fafc;
+  --color-muted: #94a3b8;
+  --color-match: #22c55e;
+}
+
+html,
+body {
+  /* No horizontal scrolling, anywhere. */
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}

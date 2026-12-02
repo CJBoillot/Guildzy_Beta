@@ -1,0 +1,52 @@
+import { connection } from "next/server";
+import { getSql } from "@/db/client";
+import { judgeLatency } from "@/lib/budgets";
+import { serverTiming, timed, withQueryStats } from "@/lib/query-stats";
+
+const SAMPLES = 6;
+
+/**
+ * The Phase 0 latency gate: run one trivial query several times from the
+ * deployed app and report how long each took. No data is read.
+ */
+export async function GET() {
+  await connection();
+  const region = process.env.VERCEL_REGION ?? "local";
+  const sql = getSql();
+
+  if (!sql) {
+    return Response.json(
+      { ok: false, database: "not configured", region },
+      { status: 503, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
+  try {
+    const { result: samplesMs, stats } = await withQueryStats(async () => {
+      const samples: number[] = [];
+      for (let i = 0; i < SAMPLES; i++) {
+        const start = performance.now();
+        await timed(() => sql`select 1`);
+        samples.push(Math.round((performance.now() - start) * 10) / 10);
+      }
+      return samples;
+    });
+    const latency = judgeLatency(samplesMs);
+    return Response.json(
+      { ok: latency.withinBudget, database: "connected", region, latency },
+      {
+        status: 200,
+        headers: {
+          "Cache-Control": "no-store",
+          "Server-Timing": serverTiming(stats),
+        },
+      },
+    );
+  } catch {
+    // Never echo driver errors: they can contain the connection string.
+    return Response.json(
+      { ok: false, database: "unreachable", region },
+      { status: 503, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+}
